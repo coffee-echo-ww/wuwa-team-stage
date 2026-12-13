@@ -1,0 +1,2638 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鳴潮　編成舞台（ベータ版）</title>
+<meta name="description" content="鳴潮のファンが個人で作った非公式の編成ツールのベータ版です。迎えた共鳴者を登録すると、3人の編成で味方にかかるバフを一覧で確かめられます。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="鳴潮　編成舞台">
+<meta property="og:title" content="鳴潮　編成舞台（ベータ版）">
+<meta property="og:description" content="鳴潮のファンが個人で作った非公式の編成ツールのベータ版です。迎えた共鳴者を登録すると、3人の編成で味方にかかるバフを一覧で確かめられます。">
+<meta property="og:url" content="https://coffee-echo-ww.github.io/wuwa-team-stage/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://coffee-echo-ww.github.io/wuwa-team-stage/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="鳴潮　編成舞台（ベータ版）。エイメス、リンネー、モーニエの立ち絵と、編成でかかるバフの数字">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{
+  --abyss:#06090f;--night:#0b1220;--panel-solid:#0b111c;
+  --fg:#eef1f2;--fg-dim:#c9d0d6;--muted:#8d99a4;--faint:#56616c;
+  --line:rgba(220,232,242,.14);--line-strong:rgba(220,232,242,.32);
+  --gold:#d9b86c;--gold-hi:#f3e2ae;--gold-glow:rgba(217,184,108,.45);
+  --pill:#f1f1ec;--pill-ink:#11161d;--r5:#f0c766;--r4:#b993f2;
+  --el-glacio:#86d8f2;--el-fusion:#f0705e;--el-electro:#b58af2;--el-aero:#62e0b6;--el-spectro:#f1d97c;--el-havoc:#d65ba4;--el-none:#c7ccd2;
+  --f-num:'Saira Semi Condensed','Zen Kaku Gothic New',sans-serif;
+  --f-body:'Zen Kaku Gothic New','Saira Semi Condensed',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:#040507;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit}
+#app{position:fixed;left:0;top:0;width:1280px;height:720px;overflow:hidden;transform-origin:0 0;background:#07080c;--c:var(--el-glacio);user-select:none}
+.lay{position:absolute;inset:0}
+.ph{background-repeat:no-repeat;background-color:#0c0f14}
+.grey{filter:grayscale(1) brightness(.62)}
+
+.tbar{position:absolute;top:14px;right:22px;z-index:10;display:flex;gap:8px;align-items:center}
+.seg{display:flex;background:rgba(10,12,16,.8);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:3px 14px;border-radius:999px;font-size:13px;color:#aab3bc;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#f4f6f8;color:#111;font-weight:700}
+.pill{font-size:.88rem;font-weight:500;letter-spacing:.06em;padding:5px 18px;border-radius:999px;border:0;cursor:pointer;background:var(--pill);color:var(--pill-ink)}
+.pill.ghost{background:rgba(241,241,236,.08);color:var(--fg-dim);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.pill:disabled{opacity:.35;cursor:default}
+select.pill{appearance:none;max-width:290px;padding-right:32px;background:rgba(10,12,16,.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23c9d0d6'/%3E%3C/svg%3E") no-repeat right 13px center;color:var(--fg-dim);font-size:13px;box-shadow:inset 0 0 0 1px var(--line-strong)}
+select.pill option{background:#0b1220;color:var(--fg)}
+.lang{position:relative}
+.lbtn{display:flex;align-items:center;gap:7px;padding:5px 30px 5px 13px;background:rgba(10,12,16,.8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23c9d0d6'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--fg-dim);font-size:13px;box-shadow:inset 0 0 0 1px var(--line-strong)}
+.lbtn svg{flex:none}
+.lmenu{position:absolute;top:calc(100% + 6px);right:0;z-index:12;min-width:190px;padding:6px;border-radius:10px;background:#12161c;box-shadow:0 20px 40px rgba(0,0,0,.55),inset 0 0 0 1px var(--line);display:none;flex-direction:column;gap:2px}
+.lmenu.on{display:flex}
+.lmenu button{display:flex;align-items:baseline;justify-content:space-between;gap:14px;text-align:left;border:0;background:none;border-radius:6px;padding:7px 12px;font-size:14px;color:var(--fg);cursor:pointer}
+.lmenu button:hover:not(:disabled){background:#262c36}
+.lmenu button[aria-selected="true"]{background:#f4f6f8;color:#111;font-weight:700}
+.lmenu button:disabled{opacity:.42;cursor:default}
+.lmenu small{font-size:11px;color:#8a949e}
+.mpre{display:flex;flex-direction:column;gap:4px;padding:2px 2px 6px;font-size:11px;color:#7d8792}
+.mpre select.pill{max-width:none;width:100%}
+.mmo{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 6px;font-size:11px;color:#7d8792}
+.menu .mmo .sw{display:flex;gap:2px;padding:2px;border-radius:999px;background:#1b2028}
+.menu .mmo .sw button{background:none;border-radius:999px;padding:4px 14px;font-size:12px;color:var(--fg-dim);text-align:center}
+.menu .mmo .sw button:hover{background:#262c36}
+.menu .mmo .sw button[aria-pressed="true"]{background:var(--pill);color:var(--pill-ink)}
+.credit{position:absolute;right:16px;bottom:3px;z-index:9;font-size:11px;line-height:1.4;letter-spacing:.04em;color:#6c7580;pointer-events:none}
+.credit .beta{display:inline-block;margin-right:8px;padding:0 6px;border-radius:3px;background:var(--gold);color:#17130a;font-size:10px;font-weight:700;line-height:15px;letter-spacing:.08em;vertical-align:1px}
+.betanote{position:absolute;right:24px;bottom:22px;z-index:12;width:500px;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 16px;border-radius:6px;background:#161a21;box-shadow:inset 3px 0 0 var(--gold),0 10px 30px rgba(0,0,0,.45);font-size:12px;line-height:1.55;color:var(--fg-dim);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.betanote.on{opacity:1;transform:none;pointer-events:auto}
+.betanote p{margin:0;flex:1}
+.betanote p b{color:var(--gold-hi);font-weight:700}
+.betanote a{color:var(--gold-hi)}
+.betanote button{flex:none;border:1px solid var(--line-strong);background:none;color:var(--fg);border-radius:999px;padding:3px 12px;font:inherit;font-size:12px;cursor:pointer}
+.betanote button.go{background:var(--pill);color:var(--pill-ink);border-color:transparent}
+.en .hcard .u{text-orientation:mixed}
+.en .hcard b{font-size:13px;letter-spacing:.02em}
+.mbtn{width:32px;height:32px;border-radius:50%;border:0;background:rgba(10,12,16,.8);box-shadow:inset 0 0 0 1px var(--line-strong);cursor:pointer;display:grid;place-items:center;color:var(--fg-dim)}
+.menu{position:absolute;top:54px;right:22px;z-index:11;width:260px;padding:10px;border-radius:10px;background:#12161c;box-shadow:0 20px 40px rgba(0,0,0,.55),inset 0 0 0 1px var(--line);display:none;flex-direction:column;gap:6px}
+.menu.on{display:flex}
+.menu button{text-align:left;border:0;background:#1b2028;border-radius:6px;padding:7px 12px;font-size:13px;cursor:pointer}
+.menu button:hover{background:#262c36}
+.menu button:disabled{opacity:.35;cursor:default}
+.menu small{color:#7d8792;font-size:11px;line-height:1.6;padding:2px 4px 0}
+
+.A-heroes{position:absolute;inset:0}
+.A-hero{position:absolute;left:0;top:0;width:620px;height:720px;clip-path:polygon(0 0,100% 0,78% 100%,0 100%);cursor:pointer;transition:filter .7s}
+.A-hero.well{background:#0f1218;display:flex;align-items:center;padding-left:120px}
+.A-hero.well span{display:flex;flex-direction:column;align-items:flex-start;gap:14px;font-size:26px;font-weight:700;color:#8d99a4}
+.A-hero.well i{width:44px;height:44px;transform:rotate(45deg);border:3px solid #8d99a4}
+.A-hero.well:hover span{color:#f4f6f8}
+.A-band{position:absolute;left:0;top:0;width:640px;height:720px;background:var(--c);clip-path:polygon(97% 0,100% 0,78.5% 100%,75.5% 100%);transition:background-color .6s;pointer-events:none}
+.A-wipe{position:absolute;top:0;left:0;width:560px;height:720px;background:var(--c);clip-path:polygon(34% 0,100% 0,66% 100%,0 100%);transform:translateX(1500px);z-index:4;pointer-events:none}
+.A-name{position:absolute;left:44px;bottom:118px;z-index:2;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.85);max-width:560px}
+.A-name b{display:block;line-height:1;font-weight:700;letter-spacing:.04em}
+.A-name span{display:inline-block;margin:12px 8px 0 0;padding:3px 14px;background:var(--c);color:#0b0d11;font-weight:700;font-size:15px;text-shadow:none;transition:background-color .6s}
+.A-name span.st{background:#f4f6f8}
+.A-name span.st.wait{background:rgba(10,12,16,.82);color:#f4f6f8;box-shadow:inset 0 0 0 2px #f4f6f8}
+.A-no{position:absolute;left:640px;top:30px;font-family:var(--f-num);font-weight:700;line-height:.8;overflow:hidden;padding-bottom:6px}
+.A-no small{display:block;font-size:16px;letter-spacing:.4em;color:var(--c);margin-bottom:10px;transition:color .6s}
+.A-no em{display:block;font-style:normal;font-size:150px;color:var(--c);transition:color .6s}
+.A-title{position:absolute;left:830px;top:62px;width:420px;z-index:4}
+.A-title h2{margin:0;font-size:28px;line-height:1.3}
+.t-row{display:flex;align-items:center;gap:10px;margin-top:8px;min-height:28px}
+.t-row .nbtn{margin-top:0}
+.t-sp{flex:1}
+.tbtn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 13px;border:0;border-radius:999px;background:none;box-shadow:inset 0 0 0 1.5px rgba(244,246,248,.55);color:#f4f6f8;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tbtn:hover{background:rgba(255,255,255,.1)}
+.t-more{position:relative}
+.tdots{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;padding:0;background:#1c2028;color:#c9d0d6;cursor:pointer}
+.tdots:hover,.tdots[aria-expanded="true"]{background:#2e3540;color:#fff}
+.tmenu{position:absolute;right:0;top:36px;min-width:170px;padding:6px;border-radius:10px;background:#141820;box-shadow:0 0 0 1px var(--line),0 16px 36px rgba(0,0,0,.6);display:none;flex-direction:column}
+.tmenu.on{display:flex}
+.tmenu button{border:0;background:none;text-align:left;padding:8px 12px;border-radius:6px;font-size:13px;color:#e6eaee;cursor:pointer;white-space:nowrap}
+.tmenu button:hover{background:rgba(255,255,255,.07)}
+.tmenu button:disabled{color:#5d6670;cursor:default;background:none}
+.tmenu button.danger{color:#ff9585}
+.A-title p{margin:6px 0 0;font-size:14px;color:#b4bcc4;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.A-name .syn{display:flex;align-items:flex-start;gap:8px;margin-top:10px;padding:4px 12px;width:fit-content;max-width:540px;background:rgba(8,10,14,.82);color:var(--gold-hi);font-size:14px;line-height:1.5;text-shadow:none}
+.A-name .syn::before{content:'';flex:none;width:12px;height:12px;margin-top:5px;background:var(--gold);clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%)}
+.A-title .nbtn{margin-top:8px;display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0 0 1px;border-bottom:2px solid var(--c);color:#f4f6f8;font-size:13px;font-weight:700;cursor:pointer}
+.A-subs{position:absolute;left:660px;top:214px;display:flex;gap:16px}
+.A-sub{position:relative;width:200px;height:236px;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);cursor:pointer;background:#0f1218;overflow:hidden}
+.A-sub .ph{position:absolute;inset:0;transition:filter .7s,transform .8s var(--ease)}
+.A-sub:hover .ph{transform:scale(1.04)}
+.A-sub .role{position:absolute;left:30px;top:10px;font-size:12px;color:#d7dce1;text-shadow:0 1px 6px #000;letter-spacing:.12em}
+.A-sub b{position:absolute;left:34px;bottom:12px;font-size:20px;text-shadow:0 2px 10px #000}
+.A-sub i{position:absolute;right:16px;top:10px;font-style:normal;font-size:12px;padding:2px 10px;background:#f4f6f8;color:#111;font-weight:700}
+.A-sub::after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--sc,transparent)}
+.A-sub .sw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#8d99a4;font-size:15px;font-weight:700}
+.A-sub .sw i{position:static;width:22px;height:22px;padding:0;background:none;transform:rotate(45deg);border:2.5px solid #8d99a4}
+.A-sub:hover .sw{color:#f4f6f8}
+.A-pts{position:absolute;left:672px;top:470px;width:580px;display:grid;gap:8px}
+.A-pt{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:14px}
+.A-pt em{font-style:normal;font-family:var(--f-num);font-weight:700;font-size:44px;line-height:1;color:var(--c);text-align:right;transition:color .6s}
+.A-pt em.q{font-size:24px;font-family:var(--f-body)}
+.A-pt span{font-size:16px;line-height:1.4}
+.A-pt span small{display:block;color:#9aa4ae;font-size:13px}
+.A-empty{margin-top:28px;font-size:15px;color:#9aa4ae}
+.A-dock{position:absolute;left:0;right:0;bottom:0;height:86px;background:#111419;display:flex;align-items:center;gap:8px;padding:0 24px;z-index:3}
+.dchip{display:flex;align-items:center;gap:8px;height:54px;padding:0 14px 0 5px;border:0;border-radius:999px;background:#1c2028;font-family:var(--f-num);font-weight:600;font-size:17px;color:#aab3bc;cursor:pointer;transition:background-color .4s,color .4s,padding .4s}
+.dchip .ic{width:44px;height:44px;border-radius:50%;background-size:cover;background-color:#2a303a}
+.dchip .ic.none{box-shadow:inset 0 0 0 2px #56616c}
+.dchip b{font-family:var(--f-body);font-size:14px;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .4s}
+.dchip.on{background:var(--c);color:#0b0d11;padding-right:20px}
+.dchip.on b{max-width:124px}
+.dchip.add{width:54px;padding:0;justify-content:center;font-size:24px;font-weight:500}
+.dchip.add:disabled{opacity:.3;cursor:default}
+.sweepA{position:absolute;top:0;height:634px;width:200px;left:0;background:#fff;opacity:0;mix-blend-mode:screen;transform:skewX(-18deg);z-index:5;pointer-events:none}
+.burst{position:absolute;border-radius:50%;border:6px solid var(--c);z-index:5;pointer-events:none;opacity:0}
+
+.npanel{position:absolute;top:0;right:0;bottom:86px;width:640px;z-index:6;background:rgba(12,15,20,.97);box-shadow:-30px 0 60px rgba(0,0,0,.5);transform:translateX(103%);transition:transform .5s var(--ease);overflow:auto;padding:62px 40px 30px;user-select:text}
+.npanel.on{transform:none}
+.npanel .nclose{position:absolute;left:24px;top:18px;border:0;background:none;color:#aab3bc;font-size:13px;cursor:pointer;padding:0;border-bottom:1px solid #56616c}
+.npanel h3{margin:0;font-size:24px}
+.npanel .aim{color:#c9d0d6;margin:8px 0 18px;font-size:15px}
+.npanel .pt{padding-left:14px;border-left:3px solid var(--c);margin-bottom:16px}
+.npanel .pt b{display:block;font-size:16px;margin-bottom:4px}
+.npanel p{margin:0;font-size:14px;color:#c9d0d6;line-height:1.85}
+.npanel .foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:12px}
+.npanel .foot b{display:block;font-size:14px;color:var(--c);margin-bottom:2px}
+.npanel .src{margin-top:16px;font-size:12px;color:#6d7783}
+.npanel .wk{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.npanel .wk .fxh{margin-bottom:12px}
+.npanel .pt b small{font-weight:400;font-size:12px;color:#8a949e;margin-left:10px}
+.npanel .pt p small{display:inline-block;font-size:12px;color:#8a949e;margin-right:10px}
+.npanel .pt p + p{margin-top:4px}
+.npanel .fig{display:block;margin-top:4px;font-family:var(--f-num);font-weight:700;font-size:15px;color:var(--fg)}
+.npanel .fxs{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.npanel .sg{margin-top:14px;padding:16px 18px 16px 20px;border-radius:12px;background:#151a22;box-shadow:inset 4px 0 0 var(--mc,var(--c))}
+.npanel .sg-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.npanel .sg-h em{font-style:normal;font-family:var(--f-num);font-weight:700;font-size:20px;color:var(--c)}
+.npanel .sg-h b{font-size:13px;color:#9aa4ae;letter-spacing:.06em}
+.npanel .sg-mem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.npanel .sg-m{display:flex;align-items:center;gap:8px;min-width:0}
+.npanel .sg-m .ic{flex:none;width:44px;height:44px;border-radius:50%;background-size:cover;background-color:#2a303a;box-shadow:0 0 0 2px var(--ec,#56616c)}
+.npanel .sg-m span{min-width:0}
+.npanel .sg-m b{display:block;font-size:14px;line-height:1.3;margin:0}
+.npanel .sg-m small{display:block;font-size:11px;color:#8a949e;line-height:1.4}
+.npanel .sg-m small i{font-style:normal;color:var(--gold-hi)}
+.npanel .sg-why{margin:0 0 8px}
+.npanel .sg-fx{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:2px}
+.npanel .sg-fx li{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:baseline;font-size:13px;line-height:1.6;color:#c9d0d6}
+.npanel .sg-fx em{font-style:normal;font-family:var(--f-num);font-weight:700;font-size:17px;text-align:right;color:var(--fg)}
+.npanel .sg-fx small{color:#8a949e;margin-left:6px}
+.npanel .sg-use:disabled{opacity:.45;cursor:default;background:none}
+.A-pts .sgo{margin-top:16px}
+.dbody.about a{color:var(--gold-hi)}
+.dbody.about .bye{margin-top:18px;font-weight:700;color:var(--gold-hi);letter-spacing:.06em}
+.dbody.about .betaabout{padding:10px 14px;border-radius:4px;background:rgba(217,184,108,.08);box-shadow:inset 3px 0 0 var(--gold)}
+.npanel .fxh{margin:0 0 6px;font-size:15px;display:flex;align-items:baseline;gap:8px;color:var(--c)}
+.npanel .fxh.off{margin-top:20px;color:#9aa4ae}
+.npanel .fxh small{font-family:var(--f-num);font-size:14px;color:#9aa4ae}
+.npanel .fx{display:grid;grid-template-columns:80px 1fr;gap:14px;align-items:start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.npanel .fx em{font-style:normal;font-family:var(--f-num);font-weight:700;font-size:22px;line-height:1.25;text-align:right;color:var(--fg)}
+.npanel .fx.off em{color:#5d6670;text-decoration:line-through;text-decoration-thickness:2px}
+.npanel .fx.off b{color:#9aa4ae}
+.npanel .fx b{display:block;font-size:14.5px;line-height:1.5}
+.npanel .fx b i{font-style:normal;font-size:11px;margin-left:8px;padding:1px 6px;border-radius:3px;background:rgba(255,255,255,.12);color:#d9dee3;vertical-align:2px}
+.npanel .fx p{font-size:13px;line-height:1.7}
+.npanel .fxnote{margin-top:12px;font-size:12px;color:#8a949e;line-height:1.7}
+
+.hand{position:absolute;inset:0;z-index:7;pointer-events:none}
+.hand.on{pointer-events:auto}
+.h-scrim{position:absolute;inset:0;background:rgba(3,5,9,.62);opacity:0;transition:opacity .35s}
+.hand.on .h-scrim{opacity:1}
+.h-tray{position:absolute;left:0;right:0;top:428px;bottom:0;background:linear-gradient(180deg,rgba(5,7,10,0) 0,rgba(5,7,10,.95) 34px);transform:translateY(105%);transition:transform .45s var(--ease)}
+.hand.on .h-tray{transform:none}
+.h-target{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none;opacity:0;transition:opacity .3s}
+.hand.on .h-target{opacity:1}
+.h-prev{position:absolute;width:360px;margin-left:-180px;display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(14px) scale(.94);transition:opacity .2s,transform .32s var(--ease)}
+.h-prev.on{opacity:1;transform:none}
+.h-prev .pv{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:360px;padding:12px 24px 14px;border-radius:12px;background:rgba(8,11,16,.94);box-shadow:0 0 0 4px var(--pc),0 18px 44px rgba(0,0,0,.6)}
+.h-prev em{font-style:normal;font-family:var(--f-num);font-weight:700;font-size:60px;line-height:1;color:var(--pc)}
+.h-prev span{font-size:18px;font-weight:700;line-height:1.35;margin-top:8px;color:#f1f1ec}
+.h-prev small{font-size:13px;line-height:1.5;color:#aeb6be;margin-top:4px}
+.h-prev .mt{margin-top:8px;padding:3px 10px;border-radius:4px;background:rgba(217,184,108,.16);color:var(--gold-hi);font-size:12.5px;line-height:1.5}
+.h-prev.off .pv{box-shadow:0 0 0 4px #4b535c,0 18px 44px rgba(0,0,0,.6)}
+.h-prev.off em{color:#6b747e;text-decoration:line-through;text-decoration-thickness:5px}
+.h-head{position:absolute;left:28px;right:28px;top:458px;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(24px);transition:opacity .3s,transform .45s var(--ease)}
+.hand.on .h-head{opacity:1;transform:none}
+.h-row{display:flex;align-items:center;gap:10px}
+.h-row h3{margin:0;font-size:20px;line-height:1.3}
+.h-row h3 small{font-family:var(--f-num);letter-spacing:.24em;color:var(--c);font-size:13px;margin-right:10px}
+.h-row .sp{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.h-sort{align-self:center;margin-left:auto;font-size:12px;color:#9aa3ad;letter-spacing:.04em;white-space:nowrap}
+.chip{padding:2px 12px;border-radius:999px;border:0;cursor:pointer;font-size:.8rem;color:var(--muted);background:rgba(241,241,236,.06);box-shadow:inset 0 0 0 1px var(--line);transition:all .25s}
+.chip:hover{color:var(--fg)}
+.chip[aria-pressed="true"]{color:var(--pill-ink);background:var(--pill);box-shadow:none}
+.chip.elc[aria-pressed="true"]{background:color-mix(in srgb,var(--c) 85%,#fff);color:#0b1220}
+.hcard{position:absolute;left:0;top:0;width:118px;height:158px;border-radius:10px;border:3px solid #f4f1e8;box-shadow:0 8px 20px rgba(0,0,0,.55);cursor:pointer;overflow:hidden;background:#0c0f14;
+  transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .35s var(--ease),box-shadow .25s}
+.hcard{pointer-events:none}
+.hcard.lift{transform:translate(var(--x),calc(var(--y) - 42px)) rotate(var(--r)) scale(1.08);z-index:200 !important;box-shadow:0 0 0 4px var(--cc),0 18px 36px rgba(0,0,0,.6)}
+#hHits{position:absolute;inset:0;z-index:300;pointer-events:none}
+.hhit{position:absolute;left:0;top:0;width:118px;height:158px;border-radius:10px;transform:translate(var(--x),var(--y)) rotate(var(--r));cursor:pointer}
+.hand.on .hhit{pointer-events:auto}
+.hcard .hp{position:absolute;inset:0}
+.hcard.fut .hp{filter:grayscale(1) brightness(.6)}
+.hcard .hs{position:absolute;left:4px;top:6px;display:flex;gap:3px;align-items:flex-start}
+.hcard b{writing-mode:vertical-rl;font-size:15px;line-height:1.15;letter-spacing:.04em;text-shadow:0 1px 3px #000,0 0 10px #000,0 0 4px #000;white-space:nowrap}
+.hcard .col{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hcard .u{writing-mode:vertical-rl;text-orientation:upright;font-size:10.5px;line-height:1.2;padding:5px 2px;border-radius:3px;background:rgba(6,9,15,.86);color:#e6eaee;white-space:nowrap;letter-spacing:.02em}
+.hcard .u.cur{background:var(--cc);color:#0b0d11;font-weight:700}
+.hcard.pair{border-color:var(--gold)}
+.hcard .u.mt{background:var(--gold);color:#17130a;font-weight:700}
+.hcard .gain{position:absolute;left:4px;bottom:20px;padding:2px 6px 3px;border-radius:4px;background:rgba(6,9,15,.9);border-left:3px solid var(--cc);display:flex;align-items:center;gap:6px;line-height:1.15}
+.hcard .gain em{font-style:normal;font-family:var(--f-num);font-weight:700;font-size:15px;color:#fff;white-space:nowrap}
+.hcard .gain span{display:none;flex:1;font-size:9.5px;color:#d5dbe0}
+.hcard.lift .gain{right:4px}
+.hcard.lift .gain span{display:block}
+.h-info{flex:1;margin:0 10px;font-size:13px;line-height:1.5;color:#c3cad1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.h-info b{color:var(--c);font-weight:700}
+.h-empty{position:absolute;left:0;right:0;top:600px;text-align:center;color:#9aa4ae}
+.flyer{position:absolute;left:-59px;top:-79px;width:118px;height:158px;border-radius:10px;border:3px solid #f4f1e8;z-index:60;pointer-events:none;box-shadow:0 0 0 4px var(--cc),0 20px 40px rgba(0,0,0,.6)}
+
+
+.vroster{position:absolute;inset:0;z-index:9;overflow:auto;padding:20px 32px 48px;background:#090c11;display:none;user-select:text}
+#app.roster .vroster{display:block}
+.topbar{display:flex;align-items:center;gap:16px;min-height:40px}
+.screen-title{display:flex;align-items:center;gap:12px;font-size:1.05rem;font-weight:500;letter-spacing:.12em}
+.screen-title::before{content:'';width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--fg)}
+.screen-title small{font-family:var(--f-num);font-size:.77rem;color:var(--muted);letter-spacing:.24em}
+.notice{display:inline-block;padding:3px 16px;border-radius:999px;background:rgba(241,241,236,.1);color:var(--muted);font-size:.8rem;letter-spacing:.06em}
+.filters{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:16px;margin-top:18px}
+.rcard{position:relative;aspect-ratio:3/4.2;border-radius:3px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#0d1420;box-shadow:inset 0 0 0 1px var(--line);text-align:left;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease);animation:up .7s var(--ease) both;animation-delay:var(--d,0s)}
+.rcard .pic{position:absolute;inset:0;background-repeat:no-repeat;transition:transform .9s var(--ease)}
+#grid.still .rcard{animation:none}
+.rcard::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,9,15,.15) 0%,rgba(6,9,15,0) 30%,rgba(6,9,15,.95) 100%)}
+.rcard::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;z-index:2;background:var(--c)}
+.rcard:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--line-strong),0 14px 30px rgba(0,0,0,.4)}
+.rcard:hover .pic{transform:scale(1.06)}
+.rcard .top{position:absolute;top:9px;left:10px;right:10px;z-index:2;display:flex;justify-content:space-between;align-items:center}
+.stars-mini{font-size:.75rem;letter-spacing:.05em}
+.rcard .own{font-size:.73rem;padding:0 8px;border-radius:999px;background:rgba(6,9,15,.65);color:var(--fg-dim);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.rcard .bot{position:absolute;left:12px;right:12px;bottom:12px;z-index:2}
+.rcard .bot b{display:block;font-size:1.05rem;letter-spacing:.05em;line-height:1.3;text-shadow:0 1px 8px #000}
+.rcard .bot span{font-size:.77rem;color:var(--fg-dim)}
+.rcard.none .pic{filter:grayscale(1) brightness(.55)}
+.star5{color:var(--r5)}.star4{color:var(--r4)}
+.el{display:inline-flex;align-items:center;gap:5px;padding:0 10px 0 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c);font-size:.8rem;background:color-mix(in srgb,var(--c) 9%,transparent);white-space:nowrap}
+.el::before{content:'';width:6px;height:6px;transform:rotate(45deg);background:var(--c)}
+.ava{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px;border:0;background:transparent;color:var(--fg-dim);font-size:.8rem;font-weight:600;white-space:nowrap;cursor:pointer}
+.ring{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--c);flex:none;background:color-mix(in srgb,var(--c) 14%,transparent);overflow:hidden}
+.ring::before{content:'';width:10px;height:10px;transform:rotate(45deg);background:var(--c);opacity:.85}
+.ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ring.has-img::before{display:none}
+.empty-msg{color:var(--faint);font-size:.88rem}
+.scrim{position:absolute;inset:0;z-index:40;background:rgba(3,5,9,.6);opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.scrim.on{opacity:1;pointer-events:auto}
+.detail{position:absolute;inset:0;z-index:50;display:grid;place-items:center;padding:20px 30px;pointer-events:none}
+.detail .box{position:relative;width:min(1080px,100%);max-height:680px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);border-radius:4px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(12,19,31,.98),rgba(7,11,18,.98));box-shadow:0 0 0 1px var(--line),0 40px 80px rgba(0,0,0,.6);opacity:0;transform:translateY(20px) scale(.98);transition:all .45s var(--ease)}
+.detail.on{pointer-events:auto}
+.detail.on .box{opacity:1;transform:none}
+.dart{position:relative;min-height:520px;overflow:hidden;background:radial-gradient(70% 60% at 50% 40%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%)}
+.dart::after{content:'';position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,transparent,rgba(7,11,18,.85));pointer-events:none}
+.dart .img{position:absolute;inset:0;background-repeat:no-repeat;background-size:contain;background-position:center bottom}
+.glint{display:none}
+.dbody{overflow:auto;padding:30px 34px 34px;max-height:680px;user-select:text}
+.dclose{position:absolute;top:14px;right:14px;z-index:3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(6,9,15,.6);border:1px solid var(--line-strong);color:var(--fg-dim);cursor:pointer}
+.dmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted)}
+.dname{margin:6px 0 2px;font-size:1.9rem;font-weight:700;letter-spacing:.08em;line-height:1.3}
+.dline{color:var(--fg-dim);font-size:.98rem;margin:6px 0 0}
+.dsec{margin-top:22px}
+.dsec h4{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:.86rem;font-weight:500;letter-spacing:.16em;color:var(--muted)}
+.dsec h4::before{content:'';width:6px;height:6px;transform:rotate(45deg);background:var(--gold)}
+.dsec h4::after{content:'';flex:1;height:1px;background:var(--line)}
+.dsec p{margin:0;font-size:.95rem;color:var(--fg-dim);line-height:1.85}
+.dsec ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.dsec li{position:relative;padding-left:16px;font-size:.95rem;color:var(--fg-dim);line-height:1.8}
+.dsec li::before{content:'';position:absolute;left:2px;top:.72em;width:5px;height:5px;transform:rotate(45deg);border:1px solid var(--muted)}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:.8rem;padding:1px 10px;border-radius:999px;color:var(--fg-dim);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.mates{display:flex;gap:14px;flex-wrap:wrap}
+.mine{padding:12px 14px;border-radius:3px;background:rgba(241,241,236,.04);box-shadow:inset 0 0 0 1px var(--line)}
+.src{font-size:.8rem;color:var(--faint);line-height:1.7}
+.toast{position:absolute;left:50%;bottom:104px;z-index:60;transform:translate(-50%,20px);opacity:0;padding:6px 22px;border-radius:999px;background:var(--pill);color:var(--pill-ink);font-size:.9rem;transition:all .4s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){html:not(.full) *,html:not(.full) *::before,html:not(.full) *::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.regbar{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:10px 14px;border-radius:3px;background:rgba(241,241,236,.05);box-shadow:inset 0 0 0 1px var(--line);font-size:.86rem;color:var(--fg-dim)}
+.regbar p{flex:1;margin:0;line-height:1.6}
+.regbar .chip,.regbar .pill{flex:none}
+.reg .rrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.reg .rrow > span{min-width:4.8em;color:var(--muted);font-size:.8rem}
+.reg label{display:flex;align-items:center;gap:8px;margin:2px 0 6px;font-size:.86rem;cursor:pointer}
+.reg .hint{margin:4px 0 0;color:var(--muted);font-size:.8rem;line-height:1.6}
+.rcard:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rcard .tr{display:flex;align-items:center;gap:6px}
+.rcard .tr .own{white-space:nowrap}
+.rcard .ri{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:50%;padding:0;background:rgba(6,9,15,.72);box-shadow:inset 0 0 0 1px var(--line-strong);color:var(--fg);font-family:var(--f-num);font-weight:700;font-size:13px;cursor:pointer}
+.rcard .ri:hover{background:var(--pill);color:var(--pill-ink)}
+.rcard.none .bot b{color:#9aa3ad}
+.detail .box.about{grid-template-columns:1fr;width:min(660px,100%)}
+.about p{margin:0 0 12px;line-height:1.85}
+.about .src{color:var(--muted);font-size:.84rem}
+.hand.two .h-tray{top:268px}
+.hand.two .h-head{top:298px}
+.hand.three .h-tray{top:236px}
+.hand.three .h-head{top:262px}
+.detail .box.shot{grid-template-columns:1fr;width:min(960px,100%)}
+.shot .simg{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 0 0 1px var(--line)}
+.shot .srow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 0}
+.shot .srow .sp{flex:1}
+.shot a.pill{text-decoration:none}
+.shot .fxnote{margin:10px 0 0}
+
+#app.port .tbar{top:10px;right:10px;gap:6px}
+#app.port .seg button{padding:3px 10px;font-size:12px}
+#app.port .lbtn{padding:5px 26px 5px 10px;font-size:12px;background-position:right 10px center}
+#app.port .mbtn{width:30px;height:30px}
+#app.port .menu{top:48px;right:10px;width:250px}
+#app.port .credit{right:8px;bottom:66px;font-size:10px;padding:0 6px;border-radius:4px;background:rgba(7,8,12,.78)}
+#app.port .betanote{left:8px;right:8px;width:auto;bottom:92px;flex-wrap:wrap;justify-content:flex-end}
+#app.port .betanote p{flex-basis:100%}
+#app.port.roster .credit{bottom:4px}
+#app.port .hand.on ~ .credit{display:none}
+#app.port .toast{bottom:96px;max-width:390px;text-align:center}
+#app.port .layA{display:flex;flex-direction:column;gap:12px;padding:calc(var(--ph) + 4px) 16px 84px}
+#app.port .A-hero{width:430px;height:var(--ph);clip-path:polygon(0 0,100% 0,100% 86%,0 100%)}
+#app.port .A-hero.well{padding-left:0;justify-content:center}
+#app.port .A-hero.well span{font-size:20px;align-items:center}
+#app.port .A-band{top:calc(var(--ph) * .86 - 3px);width:430px;height:calc(var(--ph) * .14 + 6px);clip-path:polygon(0 calc(100% - 6px),100% 0,100% 6px,0 100%)}
+#app.port .A-wipe{height:var(--ph)}
+#app.port .A-name{left:16px;right:16px;bottom:calc(var(--ah) - var(--ph) * .86 + 14px);max-width:none}
+#app.port .A-name span{margin-top:8px;font-size:13px;padding:2px 10px}
+#app.port .A-name .syn{max-width:398px;font-size:12px;margin-top:6px;padding:3px 10px}
+#app.port .A-no{left:14px;top:10px}
+#app.port .A-no small{font-size:11px;margin-bottom:6px}
+#app.port .A-no em{font-size:64px}
+#app.port .A-title,#app.port .A-subs,#app.port .A-pts{position:relative;left:auto;top:auto;width:auto}
+#app.port .A-title h2{font-size:21px}
+#app.port .A-title p{font-size:13px;margin-top:4px}
+#app.port .t-row{gap:6px;margin-top:6px}
+#app.port .tbtn{padding:0 10px;font-size:12px;gap:5px}
+#app.port .A-subs{display:flex;gap:12px}
+#app.port .A-sub{flex:1;width:auto;height:150px}
+#app.port .A-sub b{left:26px;bottom:10px;font-size:16px}
+#app.port .A-sub .role{left:24px;font-size:11px}
+#app.port .A-sub .sw{font-size:13px;gap:10px}
+#app.port .A-pts{gap:6px}
+#app.port .A-pt{grid-template-columns:92px 1fr;gap:10px}
+#app.port .A-pt em{font-size:30px}
+#app.port .A-pt em.q{font-size:18px}
+#app.port .A-pt span{font-size:14px}
+#app.port .A-pt span small{font-size:11.5px}
+#app.port .A-empty{margin-top:2px;font-size:13px}
+#app.port .A-pts .sgo{margin-top:10px}
+#app.port .sweepA{height:var(--ph)}
+#app.port .A-dock{height:64px;padding:0 10px;gap:6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#app.port .A-dock::-webkit-scrollbar{display:none}
+#app.port .dchip{flex:none;height:46px;font-size:15px;padding:0 12px 0 4px}
+#app.port .dchip .ic{width:38px;height:38px}
+#app.port .dchip.add{width:46px}
+#app.port .npanel{left:0;width:auto;bottom:64px;padding:54px 16px 24px}
+#app.port .npanel h3{font-size:20px}
+#app.port .npanel .aim{font-size:14px}
+#app.port .npanel .sg{padding:14px 12px 14px 14px}
+#app.port .npanel .sg-mem{gap:6px}
+#app.port .npanel .sg-m{gap:6px}
+#app.port .npanel .sg-m .ic{width:34px;height:34px}
+#app.port .npanel .sg-m b{font-size:12.5px}
+#app.port .npanel .fx{grid-template-columns:64px 1fr;gap:10px}
+#app.port .npanel .fx em{font-size:18px}
+#app.port .h-target,#app.port .h-prev{display:none}
+#app.port .h-tray{top:calc(var(--ah) * .34)}
+#app.port .h-head{left:12px;right:12px;top:calc(var(--ah) * .34 + 14px);gap:6px}
+#app.port .h-row{flex-wrap:wrap;gap:6px}
+#app.port .h-row h3{flex:1 1 auto;font-size:17px}
+#app.port .h-row .pill{font-size:12px;padding:4px 12px}
+#app.port .h-info{order:9;flex:1 1 100%;margin:0;font-size:12px;height:54px;-webkit-line-clamp:3}
+#app.port .chip{font-size:12px;padding:2px 10px}
+#app.port #hCards{position:absolute;left:0;right:0;bottom:0;overflow-x:hidden;overflow-y:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:126px;gap:10px;padding:8px 12px 28px;align-content:start}
+#app.port .hcard{position:relative;width:auto;height:126px;transform:none;z-index:auto !important;pointer-events:auto}
+#app.port #hHits{display:none}
+#app.port .hcard:hover{transform:none;box-shadow:0 0 0 3px var(--cc),0 8px 20px rgba(0,0,0,.55)}
+#app.port .hcard b{font-size:13px}
+#app.port .hcard .u{font-size:9.5px}
+#app.port .hcard .gain em{font-size:13px}
+#app.port .h-empty{position:static;grid-column:1/-1;padding-top:40px}
+#app.port .vroster{padding:56px 12px 40px}
+#app.port .filters{gap:8px;margin-top:10px}
+#app.port .grid{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#app.port .rcard .top{left:6px;right:6px;top:6px}
+#app.port .rcard .bot{left:8px;right:8px;bottom:8px}
+#app.port .rcard .bot b{font-size:.9rem}
+#app.port .rcard .bot span{font-size:.68rem}
+#app.port .regbar{flex-wrap:wrap}
+#app.port .detail{padding:8px}
+#app.port .detail .box{grid-template-columns:1fr;max-height:calc(var(--ah) - 16px);overflow:auto}
+#app.port .dart{min-height:0;height:250px}
+
+#app.port .dbody{max-height:none;overflow:visible;padding:18px 18px 26px}
+#app.port .dname{font-size:1.5rem}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="lay layA" id="layA">
+    <div class="A-heroes" id="aHeroes"></div>
+    <div class="A-band"></div>
+    <div class="A-name" id="aName"></div>
+    <div class="A-no"><small>TEAM</small><em id="aNo">01</em></div>
+    <div class="A-title" id="aTitle"></div>
+    <div class="A-subs"><div class="A-sub" id="aSub1" role="button" tabindex="0" aria-label="サブを選ぶ" data-aria-en="Choose Sub DPS"></div><div class="A-sub" id="aSub2" role="button" tabindex="0" aria-label="回復・支援を選ぶ" data-aria-en="Choose Support"></div></div>
+    <div class="A-pts" id="aPts"></div>
+    <div class="sweepA" id="sweepA"></div>
+    <div class="A-wipe" id="aWipe"></div>
+    <div class="A-dock" id="aDock"></div>
+  </div>
+  <aside class="npanel" id="npanel" aria-label="詳細解説" data-aria-en="Breakdown"></aside>
+
+  <div class="hand" id="hand">
+    <div class="h-scrim" id="hScrim"></div>
+    <svg class="h-target" id="hTarget" viewBox="0 0 1280 720"></svg>
+    <div class="h-prev" id="hPrev"></div>
+    <div class="h-tray"></div>
+    <div class="h-head">
+      <div class="h-row"><h3 id="hTitle"></h3><p class="h-info" id="hInfo"></p><button class="pill ghost" id="hRoster" data-en="Choose your roster">手持ちを選ぶ</button><button class="pill ghost" id="hClear" data-en="Clear slot">この枠を空ける</button><button class="pill ghost" id="hClose" data-en="Close">閉じる</button></div>
+      <div class="chips" id="hChips"></div>
+    </div>
+    <div id="hCards"></div>
+    <div id="hHits"></div>
+  </div>
+
+  <section class="vroster" id="vRoster">
+    <header class="topbar"><div class="screen-title"><span data-en="Roster">共鳴者</span><small>RESONATORS</small></div><span class="notice" id="rcount"></span></header>
+    <div class="filters"><div class="chips" id="f-own"></div><div class="chips" id="f-role"></div><div class="chips" id="f-el"></div></div>
+    <div class="regbar" id="regbar"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <div class="tbar">
+    <div class="seg"><button id="goTeam" aria-pressed="true" data-en="Teams">編成</button><button id="goRoster" aria-pressed="false" data-en="Resonators">共鳴者</button></div>
+    <div class="lang" id="lang"><button class="pill lbtn" id="lbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="言語" data-aria-en="Language"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.6 3.9 9.2s-1.3 6.6-3.9 9.2M12 2.8c-2.6 2.6-3.9 5.6-3.9 9.2s1.3 6.6 3.9 9.2"/></g></svg><span id="lcur"></span></button><div class="lmenu" id="lmenu" role="listbox"></div></div>
+    <button class="mbtn" id="mbtn" aria-label="メニュー" data-aria-en="Menu"><svg width="14" height="12" viewBox="0 0 14 12"><path d="M0 1h14M0 6h14M0 11h14" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  </div>
+  <div class="menu" id="menu">
+    <label class="mpre"><span data-en="Team plan">編成案</span><select class="pill" id="preset" aria-label="編成案" data-aria-en="Team plan"></select></label>
+    <div class="mmo" role="group" aria-label="演出" data-aria-en="Motion"><span data-en="Motion">演出</span><div class="sw"><button data-mo="full" aria-pressed="true" data-en="Full">あり</button><button data-mo="calm" aria-pressed="false" data-en="Reduced">控えめ</button></div></div>
+    <button id="saveBtn" data-en="Save these teams">この編成を保存</button>
+    <button id="copyBtn" data-en="Copy teams as text">編成をテキストでコピー</button>
+    <button id="shotAll" data-en="All teams as an image">全部の編成を画像にする</button>
+    <button id="delSaved" data-en="Delete saved teams">保存した編成を消す</button>
+    <button id="aboutBtn" data-en="About this tool">このツールについて</button>
+    <small id="ver"></small>
+    <small data-en="Your roster, your current teams, saved teams, and motion setting stay only in this browser. Your current teams are saved automatically, so you pick up where you left off. ← and → switch teams.">登録した手持ち、いまの編成、保存した編成、演出の設定は、このブラウザの中にだけ残ります。いまの編成は自動で保存し、次に開いたときに続きから始めます。←と→で編成を切り替えます。</small>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="共鳴者の詳細" data-aria-en="Resonator details"><div class="box" id="dbox"></div></div>
+  <div class="toast" id="toast"></div>
+  <div class="betanote" id="betanote" role="status" aria-live="polite"></div>
+  <div class="credit" id="credit" data-en="<b class='beta'>BETA</b>Unofficial fan-made tool　Source: Japanese Wuthering Waves wiki (wikiwiki.jp/w-w)"><b class="beta">ベータ版</b>非公式のファンツール　出典：鳴潮Wiki</div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M6 6l12 12M18 6 6 18"/></symbol>
+</defs></svg>
+
+<script src="data/chars.js"></script>
+<script>
+const APP_VERSION = 'v0.24';
+const APP_NAME_JA = '鳴潮　編成舞台', APP_NAME_EN = 'Wuthering Waves Team Stage';
+const UPDATED = '2026/12/13';
+
+const LANGS = [{k:'ja', label:'日本語'}, {k:'en', label:'English'}, {k:'zh', label:'简体中文', soon:true}, {k:'ko', label:'한국어', soon:true}, {k:'es', label:'Español', soon:true}];
+const LANG_KEY = 'wuwa_stage_lang';
+let LANG = (() => { try { const v = localStorage.getItem(LANG_KEY); return LANGS.some(l => l.k === v && !l.soon) ? v : 'ja'; } catch(e){ return 'ja'; } })();
+const EN = () => LANG === 'en';
+const tx = (ja, en) => EN() && en != null ? en : ja;
+const TERMS = window.WUWA_TERMS || {};
+const TERM_EN_EXTRA = { 震撃協和:'Tune Rupture', 密集協和:'Tune Strain', 音骸スキル:'Echo Skill', 異常効果:'Negative Status',
+  同奏:'Unison', 同奏増幅:'Unison Boon', ハック:'Hack', 斉爆:'Fusion Burst', 結霜:'Glacio Chafe', 音骸:'Echo', 電磁:'Electro Flare' };
+const termEn = ja => TERM_EN_EXTRA[ja] || (TERMS[ja] && TERMS[ja].en) || ja;
+const anomEn = a => termEn(a).replace(/ Effect$/, '');
+function nameOf(c){
+  if(!EN()) return c.name;
+  if(TERMS[c.name]) return TERMS[c.name].en;
+  const m = /^(.+)（(.+)）$/.exec(c.name);
+  return m ? `${termEn(m[1])} (${termEn(m[2])})` : c.name;
+}
+const joinEn = a => a.length <= 2 ? a.join(' and ') : a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1];
+
+const EL = { glacio:['凝縮','--el-glacio'], fusion:['焦熱','--el-fusion'], electro:['電導','--el-electro'], aero:['気動','--el-aero'], spectro:['回折','--el-spectro'], havoc:['消滅','--el-havoc'] };
+const ROLE_JA = { main:'メイン', sub:'サブ', support:'回復・支援', unknown:'未確認' };
+const ROLE_EN = { main:'Main DPS', sub:'Sub DPS', support:'Support', unknown:'Unknown' };
+const ROLE = new Proxy({}, { get:(o, k) => (EN() ? ROLE_EN : ROLE_JA)[k] });
+
+const PRE = [
+  { id:'anna', name:'アンナ', el:null, weapon:null, star:5, role:'unknown', ver:'4.0',
+    line:'実装前のため、性能は未確認です。V4.0前半に実装される予定です。', line_en:'Not released yet, so the kit is unknown. Planned for V4.0 Phase 1.' },
+  { id:'luchelle', name:'ルシェル', el:null, weapon:null, star:5, role:'unknown', ver:'4.0',
+    line:'実装前のため、性能は未確認です。V4.0後半に実装される予定です。', line_en:'Not released yet, so the kit is unknown. Planned for V4.0 Phase 2.' }
+];
+
+const PRESETS = [
+  { name:'編成例（メモつき）その1', en:'Example teams with notes 1', teams:[
+    ['aemeath','lynae','mornye'],
+    ['hiyuki','chisa','hoho'],
+    ['iuno','rover_aero','shorekeeper'],
+    ['encore','sanhua','verina'] ] },
+  { name:'編成例（メモつき）その2', en:'Example teams with notes 2', teams:[
+    ['hiyuki','lucilla','chisa'],
+    ['aemeath','lynae','shorekeeper'],
+    ['iuno','rover_aero','verina'] ] },
+  { name:'空の5編成', en:'Five empty teams', teams:[
+    [null,null,null], [null,null,null], [null,null,null], [null,null,null], [null,null,null] ] }
+];
+const NOTES = {
+  'aemeath,lynae,mornye':{
+    aim:'エイメスを震撃協和で戦わせ、リンネーとモーニエがダメージを上乗せする編成です。',
+    points:[
+      {h:'モーニエの干渉マークで、全員の与ダメージが最大40%上がる',
+       d:'チーム内のキャラが協和破壊を起こすと、モーニエが敵に8秒の干渉マークを付けます。敵が震撃協和インターフェアの状態なら、チーム全員の与ダメージが上がります。上がり幅はモーニエの共鳴効率で決まり、260%で最大になります。エイメスが自分でオフセットを付けられるので、この効果を無凸で使えます。'},
+      {h:'リンネーの終奏で、エイメスの共鳴解放ダメージが25%上がる',
+       d:'リンネーの終奏で、次に出たエイメスは全ダメージブースト15%と共鳴解放ダメージブースト25%を14秒受け取ります。エイメスの主な攻撃は共鳴解放ダメージなので、リンネーのバフをすべて使えます。リンネーの共鳴解放は、チーム全員のダメージを30秒、24%上げます。'},
+      {h:'モーニエの終奏で、全員の全ダメージが30秒、25%上がる',
+       d:'モーニエの共鳴解放のフィールドでは、HPの回復、中断耐性、不協和値の溜まる速さが上がります。Wikiは、不協和値が早く溜まるので毎回のローテーションで協和破壊を起こせるとしています。エイメスの終奏は、エイメス以外の2人の全ダメージを20秒、10%上げ、オフセットを付けられるリンネーの分は20%になります。'}
+    ],
+    order:'モーニエ、リンネー、エイメスの順に出します。リンネーの終奏の効果は次に出たキャラだけに付き、交代すると消えるためです。',
+    memo:'Wikiは、協和破壊を強化共鳴スキル1回目の直前に起こすと、干渉マークの8秒のうちに共鳴解放まで撃ち終えられるとしています。'
+  },
+  'chisa,hiyuki,lucilla':{
+    aim:'結霜効果のダメージを最も伸ばす型です。緋雪が付ける結霜効果を、ルシラーと千咲が強くします。',
+    points:[
+      {h:'ルシラーの終奏で、結霜効果ダメージが30秒、60%上がる',
+       d:'ルシラーは固有スキルで、敵の凝縮耐性も8%下げます。ルシラーは共鳴解放のあと、ほかの登場キャラが結霜効果を付けるたびに、周りの敵に結霜効果を2回付け足します。このため、緋雪が出ている間もルシラーの効果が働きます。'},
+      {h:'千咲の終奏で、結霜効果の上限が3つ増える',
+       d:'緋雪は結霜効果を厳霜効果に強化し、付けるたびに上限のスタック数でダメージを出します。緋雪は1周で約45回結霜効果を付けるので、上限が増えた分が45回すべてのダメージに加わります。'},
+      {h:'千咲の終奏の「虚ろなる線」で、敵の防御力を18%無視できる',
+       d:'千咲の終奏の効果は交代しても消えません。緋雪の固有スキルは味方が結霜効果か虚滅効果を付けると発動するので、千咲がいると緋雪自身のダメージも上がります。'}
+    ],
+    memo:'千咲のWikiは、結霜効果のダメージが全体の約30%を占め、異常効果のダメージの割合が最も大きい編成と紹介しています。一方で緋雪のWikiは、2凸以上の緋雪には「リンネーと千咲」の型が有利になりやすいとしています。'
+  },
+  'chisa,hiyuki,hoho':{
+    aim:'穂穂の山霧で緋雪の攻撃力を上げ、千咲と穂穂の2人で結霜効果の上限を上げる編成です。',
+    points:[
+      {h:'穂穂の山霧で、緋雪の攻撃力が最大50%上がる',
+       d:'山霧を持つ緋雪が霜縛りで厳霜効果を消費すると、攻撃力が6秒上がり、霜縛りを起こすたびに延びて最大14秒続きます。Wikiは、緋雪は基本のローテーションどおりに動けばこの効果を保てるとし、異常効果で戦うアタッカーのうち、穂穂の攻撃力アップを最も使えるとしています。上がり幅は穂穂の共鳴効率で決まり、260%で最大になります。'},
+      {h:'千咲と穂穂の効果が重なり、結霜効果の上限が6つ増える',
+       d:'千咲の終奏と穂穂の共鳴解放の範囲で、結霜効果の上限がそれぞれ3つ増え、2つの効果は重なります。緋雪は付けるたびに上限のスタック数でダメージを出すので、上限が増えた分だけ毎回のダメージが増えます。千咲の終奏の「虚ろなる線」で、敵の防御力も18%無視できます。'},
+      {h:'穂穂の終奏で、全員の全ダメージが30秒、25%上がる',
+       d:'穂穂の共鳴解放の範囲では、6秒ごとにHPが回復します。穂穂は固有スキルで、ほかのキャラが倒れるダメージを受けたときに、10分に1回、倒れずに済ませます。'}
+    ],
+    order:'穂穂、千咲、緋雪の順に出します。穂穂の終奏から6秒たった時点で千咲が出ていると、千咲の終奏で交代した緋雪が山霧を受け取ります。',
+    memo:'山霧を渡すには、穂穂が終奏の時点で草花のリズムを600Pt以上持っている必要があります。山霧は、緋雪から交代すると消えます。'
+  },
+  'hiyuki,hoho,lynae':{
+    aim:'リンネーと穂穂のバフで、緋雪自身の共鳴解放ダメージを伸ばす編成です。',
+    points:[
+      {h:'リンネーの終奏で、緋雪の共鳴解放ダメージが25%上がる',
+       d:'リンネーの終奏で、次に出た緋雪は全ダメージブースト15%と共鳴解放ダメージブースト25%を14秒受け取ります。緋雪の通常攻撃の居合は共鳴解放ダメージとして扱われるので、居合もブーストの対象になります。'},
+      {h:'穂穂の山霧で、緋雪の攻撃力が最大50%上がる',
+       d:'穂穂の終奏から6秒たった時点でリンネーが出ていると、リンネーの終奏で交代した緋雪が山霧を受け取ります。緋雪が霜縛りを起こすたびに、攻撃力アップの時間が延びます。'},
+      {h:'リンネーのダメージアップと穂穂のダメージブーストが掛け合わさる',
+       d:'リンネーの共鳴解放はチーム全員のダメージを30秒、24%上げ、穂穂の終奏はチーム全員の全ダメージを30秒、25%上げます。Wikiによると、ダメージアップとダメージブーストは別の枠で掛け合わされます。穂穂の共鳴解放の範囲では、結霜効果の上限も3つ増えます。'}
+    ],
+    order:'穂穂、リンネー、緋雪の順に出します。リンネーのブーストと山霧は、どちらも次に出たキャラだけに付くためです。',
+    memo:'緋雪のWikiは、2凸以上の緋雪には「リンネーと千咲」の型が有利になりやすいとしており、この編成はそのうち千咲を穂穂に替えた形です。'
+  },
+  'iuno,rover_aero,shorekeeper':{
+    aim:'気動属性のユーノに、漂泊者（気動）とショアキーパーのバフを重ねる編成です。',
+    points:[
+      {h:'ショアキーパーの星域で、会心率が12.5%、会心ダメージが25%上がる',
+       d:'効果が最大のときの値で、星域の範囲内の味方に付きます。上がり幅はショアキーパーの共鳴効率に比例します。最大にするには、ショアキーパーの共鳴解放のあと短い時間に、変奏スキルを2回出します。'},
+      {h:'ショアキーパーの終奏で、全員の全ダメージが30秒、15%上がる',
+       d:'この効果は交代しても消えません。ショアキーパーの終奏は、被弾して吹き飛んだあとでも、回避を5回まで成功扱いにします。そのあと回避反撃も出せます。'},
+      {h:'漂泊者（気動）の血の盟約で、気動ダメージが26%上がる',
+       d:'Wikiによると、漂泊者（気動）が血の盟約を調律ランク5で装備していると、登場キャラに気動ダメージブースト26%を付けます。このブーストは交代しても消えないので、気動属性のユーノのダメージにも加わります。ユーノは三日月の状態で、攻撃のほとんどが共鳴解放ダメージになります。'}
+    ],
+    order:'ショアキーパー、漂泊者（気動）、ユーノの順に出します。ショアキーパーの共鳴解放のあと、漂泊者（気動）とユーノの変奏スキルで2回になるためです。',
+    memo:'漂泊者（気動）は風蝕効果を自分では付けられないので、この編成では、漂泊者（気動）の終奏の風蝕効果の上限アップは使われません。Wikiが、ユーノを主役にした編成でダメージを最も上げる相方に挙げているのは、リンネーです。'
+  },
+  'anna,lily,luchelle':{
+    aim:'アンナ（V4.0前半）とルシェル（V4.0後半）が実装されたら組める編成です。2人は実装前で性能が未確認のため、ここではリリーの効果を書いています。',
+    points:[
+      {h:'リリーの終奏で、全員の全ダメージが30秒、25%上がる',
+       d:'リリーは固有スキルで、出場中のキャラのHPが50%以上なら、被ダメージを10%減らします。'},
+      {h:'リリーの夢の花で、全員の攻撃力が最大28%上がる',
+       d:'リリーが共鳴解放を出したあと、味方が変奏スキルを出すたびに1スタック増えます。攻撃力は1スタックで最大7%、4スタックで最大28%上がり、効果は25秒続きます。'},
+      {h:'同奏と音骸スキルで戦うキャラは、色褪せた夢も受け取れる',
+       d:'リリーの終奏のあと、出場中のキャラは、同奏増幅のスタックに応じて攻撃力が最大28%上がり、音骸スキルの会心率が最大10%、会心ダメージが最大20%上がります。アンナとルシェルがこの効果を使えるかは、実装後にわかります。'}
+    ],
+    order:'リリーを最初に出します。Wikiは、リリーは変奏スキルなしでも約6.5秒で終奏まで出せるので、1番目に出すキャラに向いているとしています。'
+  },
+  'encore,sanhua,verina':{
+    aim:'通常攻撃で戦うアンコに、散華とヴェリーナのバフを重ねる編成です。',
+    points:[
+      {h:'散華の終奏で、アンコの通常攻撃ダメージが14秒、38%上がる',
+       d:'アンコの主なダメージは強化通常攻撃なので、このブーストの対象になります。Wikiは、確定で手に入る散華をアンコの相方に挙げています。'},
+      {h:'ヴェリーナの終奏で、全員の全ダメージが30秒、15%上がる',
+       d:'この効果は交代しても消えません。ヴェリーナは固有スキルで、チーム全員の攻撃力も20%上げます。'},
+      {h:'ヴェリーナは出場時間が短く、アンコが戦う時間を長く取れる',
+       d:'Wikiは、ヴェリーナは協奏効率が高く、短い時間で終奏まで出せるとしています。ヴェリーナは終奏で次のキャラのHPを6秒回復し、空中攻撃でもチーム全員のHPを回復できます。'}
+    ],
+    order:'ヴェリーナ、散華、アンコの順に出します。散華の終奏の効果は次に出たキャラだけに付き、交代すると消えるためです。',
+    memo:'アンコは中断耐性アップを持たないので、のけぞりや吹き飛びで攻撃の機会が減ります。'
+  },
+  'aemeath,lynae,shorekeeper':{
+    aim:'エイメスを震撃協和で戦わせ、リンネーとショアキーパーがバフを重ねる編成です。',
+    points:[
+      {h:'リンネーの終奏で、エイメスの共鳴解放ダメージが25%上がる',
+       d:'リンネーの終奏で、次に出たエイメスは全ダメージブースト15%と共鳴解放ダメージブースト25%を14秒受け取ります。リンネーの共鳴解放は、チーム全員のダメージを30秒、24%上げます。'},
+      {h:'ショアキーパーの星域で、会心率が12.5%、会心ダメージが25%上がる',
+       d:'効果が最大のときの値です。最大にするには、ショアキーパーの共鳴解放のあと短い時間に、変奏スキルを2回出します。ショアキーパーの終奏は、チーム全員の全ダメージを30秒、15%上げます。'},
+      {h:'エイメスの終奏で、リンネーの全ダメージが20秒、20%上がる',
+       d:'エイメスの終奏は、エイメス以外の2人の全ダメージを10%上げます。リンネーは震撃協和のオフセットを付けられるので、リンネーの分は20%になります。'}
+    ],
+    memo:'モーニエと組む編成と比べると、干渉マークによる与ダメージ最大40%アップはなく、代わりにショアキーパーの星域の会心アップが付きます。ショアキーパーのWikiのページには、震撃協和にレスポンスする効果の記載がありません。'
+  },
+  'iuno,rover_aero,verina':{
+    aim:'気動属性のユーノに、漂泊者（気動）とヴェリーナのバフを重ねる編成です。',
+    points:[
+      {h:'ヴェリーナの終奏で、全員の全ダメージが30秒、15%上がる',
+       d:'この効果は交代しても消えません。ヴェリーナは固有スキルで、チーム全員の攻撃力も20%上げます。'},
+      {h:'ヴェリーナは出場時間が短く、ユーノが戦う時間を長く取れる',
+       d:'Wikiは、ヴェリーナは協奏効率が高く、短い時間で終奏まで出せるとしています。'},
+      {h:'漂泊者（気動）の血の盟約で、気動ダメージが26%上がる',
+       d:'Wikiによると、漂泊者（気動）が血の盟約を調律ランク5で装備していると、登場キャラに気動ダメージブースト26%を付けます。このブーストは交代しても消えないので、気動属性のユーノのダメージにも加わります。'}
+    ],
+    memo:'ショアキーパーと組む編成と比べると、星域の会心アップ（会心率12.5%、会心ダメージ25%）はなく、代わりにヴェリーナの攻撃力20%アップが付きます。'
+  },
+  'baizhi,hiyuki,sanhua':{
+    aim:'緋雪に散華と白芷を合わせた形です。',
+    points:[
+      {h:'散華は協奏効率が高く、緋雪の1周を短くできる',
+       d:'Wikiは、散華の終奏の通常攻撃ダメージブーストは緋雪には効果がないが、協奏効率が高いので緋雪のローテーションを短くしやすいとしています。散華の6凸の効果や、音骸の月を窺う軽雲の攻撃力アップと合わせて、代わりの相方に使えるとしています。'},
+      {h:'白芷の終奏で、次に出たキャラの全ダメージが15%上がる',
+       d:'白芷の終奏は次に出たキャラのHPを30秒回復し続け、回復を受けている間は全ダメージが15%上がります。白芷の天の音を拾ったキャラは、攻撃力が20秒、15%上がります。'},
+      {h:'白芷の6凸の効果で、全員の凝縮ダメージが上がる',
+       d:'緋雪は凝縮属性なので、Wikiは6凸の白芷はヴェリーナよりバフが多く相性が良いとしています。この効果も、天の音を拾わないと付きません。'}
+    ],
+    memo:'白芷の6凸の効果は、6凸の白芷がいるときだけ付きます。'
+  },
+  'lynae,sanhua,verina':{
+    aim:'リンネーをメインで戦わせる編成です。',
+    points:[
+      {h:'散華の終奏で、リンネーの通常攻撃ダメージが14秒、38%上がる',
+       d:'Wikiは、リンネーをメインで使うときに、散華かロココの通常攻撃ダメージブーストを入れるとしています。'},
+      {h:'ヴェリーナの終奏で、全員の全ダメージが30秒、15%上がる',
+       d:'この効果は交代しても消えません。ヴェリーナは固有スキルで、チーム全員の攻撃力も20%上げます。'},
+      {h:'リンネーの共鳴解放で、全員のダメージが30秒、24%上がる',
+       d:'リンネーの共鳴解放の効果はチーム全員に付くので、メインで戦うリンネー自身もダメージが上がります。'}
+    ],
+    order:'ヴェリーナ、散華、リンネーの順に出します。散華の終奏の効果は次に出たキャラだけに付き、交代すると消えるためです。'
+  }
+};
+const SLOT_LABELS_JA = ['メイン','サブ','回復・支援'], SLOT_LABELS_EN = ['Main DPS','Sub DPS','Support'];
+const SLOT_LABELS = new Proxy([], { get:(o, k) => (EN() ? SLOT_LABELS_EN : SLOT_LABELS_JA)[k] });
+const STORE_KEY = 'wuwa_party_board_v03';
+const IMG_DIR = 'assets/chars/';
+const REL_AT = Object.fromEntries((window.WUWA_RELEASE || []).map((r, i) => [r.name, i]));
+const relOf = c => REL_AT[c.name] ?? 9999;
+const NAME_ID = Object.fromEntries(Object.values(window.WUWA_CHARS || {}).map(d => [d.name, d.id]));
+const fromWD = d => ({
+  id:d.id, name:d.name, el:d.element, weapon:d.weapon_type, star:d.rarity, role:d.role, ver:d.version, have:true,
+  line:d.role_text, tags:d.style_tags || [], outro:d.outro, buffs:d.team_effects || [],
+  mates:(d.mates || []).map(m => NAME_ID[m.name]).filter(Boolean) });
+const ALL = Object.values(window.WUWA_CHARS || {}).map(fromWD).concat(PRE.map(c => ({ ...c, have:true, tags:[], buffs:[], mates:[] })))
+  .sort((a, b) => (relOf(a) - relOf(b)) || a.name.localeCompare(b.name, 'ja'));
+const HAND = () => ALL.filter(c => c.have);
+const IMG_FILE = id => id.startsWith('rover_') ? '漂泊者' : ALL.find(c => c.id === id).name;
+const IMG_META = {"chisa": {"fx": 0.53, "fy": 0.15, "r": 1.333, "alpha": false}, "hiyuki": {"fx": 0.51, "fy": 0.215, "r": 1.333, "alpha": false}, "rover_aero": {"fx": 0.48, "fy": 0.17, "r": 1.25, "alpha": true, "z": 0.7}, "rover_spectro": {"fx": 0.48, "fy": 0.17, "r": 1.25, "alpha": true, "z": 0.7}, "rover_havoc": {"fx": 0.48, "fy": 0.17, "r": 1.25, "alpha": true, "z": 0.7}, "rover_electro": {"fx": 0.48, "fy": 0.17, "r": 1.25, "alpha": true, "z": 0.7}, "sanhua": {"fx": 0.515, "fy": 0.205, "r": 1.25, "alpha": true}, "iuno": {"fx": 0.43, "fy": 0.19, "r": 1.333, "alpha": false}, "lily": {"fx": 0.48, "fy": 0.21, "r": 1.333, "alpha": false}, "lynae": {"fx": 0.45, "fy": 0.18, "r": 1.333, "alpha": false}, "luchelle": {"fx": 0.52, "fy": 0.2, "r": 1.333, "alpha": false}, "lucilla": {"fx": 0.49, "fy": 0.19, "r": 1.333, "alpha": false}, "mornye": {"fx": 0.51, "fy": 0.205, "r": 1.333, "alpha": false}, "verina": {"fx": 0.53, "fy": 0.21, "r": 1.25, "alpha": true}, "aemeath": {"fx": 0.48, "fy": 0.205, "r": 1.333, "alpha": false}, "shorekeeper": {"fx": 0.59, "fy": 0.235, "r": 1.25, "alpha": true}, "encore": {"fx": 0.505, "fy": 0.255, "r": 1.25, "alpha": true}, "anna": {"fx": 0.5, "fy": 0.185, "r": 1.333, "alpha": false}, "buling": {"fx": 0.415, "fy": 0.195, "r": 1.333, "alpha": false}, "chixia": {"fx": 0.595, "fy": 0.245, "r": 1.25, "alpha": true}, "mortefi": {"fx": 0.51, "fy": 0.185, "r": 1.25, "alpha": true}, "baizhi": {"fx": 0.575, "fy": 0.325, "r": 1.25, "alpha": true}, "calcharo": {"fx": 0.42, "fy": 0.115, "r": 1.25, "alpha": true}, "hoho": {"fx": 0.495, "fy": 0.205, "r": 1.333, "alpha": false}, "aalto": {"fx": 0.53, "fy": 0.115, "r": 1.25, "alpha": true}, "augusta": {"fx": 0.52, "fy": 0.19, "r": 1.333, "alpha": false}, "galbrena": {"fx": 0.51, "fy": 0.145, "r": 1.333, "alpha": false}, "cartethyia": {"fx": 0.505, "fy": 0.215, "r": 1.333, "alpha": true}, "carlotta": {"fx": 0.46, "fy": 0.235, "r": 1.333, "alpha": true}, "cantarella": {"fx": 0.58, "fy": 0.29, "r": 1.333, "alpha": true}, "zani": {"fx": 0.37, "fy": 0.19, "r": 1.333, "alpha": true}, "sigrika": {"fx": 0.535, "fy": 0.175, "r": 1.333, "alpha": false}, "ciaccona": {"fx": 0.455, "fy": 0.22, "r": 1.333, "alpha": true}, "denia": {"fx": 0.495, "fy": 0.215, "r": 1.333, "alpha": false}, "camellya": {"fx": 0.46, "fy": 0.17, "r": 1.25, "alpha": true}, "brant": {"fx": 0.47, "fy": 0.245, "r": 1.333, "alpha": true}, "phoebe": {"fx": 0.5, "fy": 0.19, "r": 1.333, "alpha": true}, "phrolova": {"fx": 0.52, "fy": 0.175, "r": 1.333, "alpha": true}, "luuk_herssen": {"fx": 0.5, "fy": 0.165, "r": 1.333, "alpha": false}, "lupa": {"fx": 0.39, "fy": 0.23, "r": 1.333, "alpha": true}, "lucy": {"fx": 0.49, "fy": 0.215, "r": 1.333, "alpha": false}, "rebecca": {"fx": 0.45, "fy": 0.275, "r": 1.333, "alpha": false}, "roccia": {"fx": 0.47, "fy": 0.33, "r": 1.333, "alpha": true}, "danjin": {"fx": 0.465, "fy": 0.16, "r": 1.25, "alpha": true}, "qiuyuan": {"fx": 0.42, "fy": 0.215, "r": 1.333, "alpha": false}, "jinhsi": {"fx": 0.485, "fy": 0.185, "r": 1.25, "alpha": true}, "lingyang": {"fx": 0.57, "fy": 0.275, "r": 1.25, "alpha": true}, "yinlin": {"fx": 0.55, "fy": 0.265, "r": 1.25, "alpha": true}, "xin": {"fx": 0.515, "fy": 0.185, "r": 1.333, "alpha": false}, "jiyan": {"fx": 0.47, "fy": 0.165, "r": 1.25, "alpha": true}, "zhezhi": {"fx": 0.56, "fy": 0.21, "r": 1.25, "alpha": true}, "jingran": {"fx": 0.56, "fy": 0.215, "r": 1.333, "alpha": false}, "taoqi": {"fx": 0.48, "fy": 0.16, "r": 1.25, "alpha": true}, "yuanwu": {"fx": 0.59, "fy": 0.185, "r": 1.25, "alpha": true}, "qingxiao": {"fx": 0.505, "fy": 0.19, "r": 1.333, "alpha": false}, "lumi": {"fx": 0.525, "fy": 0.21, "r": 1.333, "alpha": true}, "xiangli_yao": {"fx": 0.48, "fy": 0.155, "r": 1.25, "alpha": true}, "yangyang_xuanling": {"fx": 0.505, "fy": 0.235, "r": 1.333, "alpha": false}, "youhu": {"fx": 0.465, "fy": 0.265, "r": 1.25, "alpha": true}, "suoming": {"fx": 0.485, "fy": 0.245, "r": 1.333, "alpha": false}, "jianxin": {"fx": 0.5, "fy": 0.215, "r": 1.25, "alpha": true}, "changli": {"fx": 0.49, "fy": 0.215, "r": 1.25, "alpha": true}};
+const IMG = Object.fromEntries(Object.entries(IMG_META).filter(([id]) => id.startsWith('rover_') || ALL.some(c => c.id === id)).map(([id, m]) => [id, Object.assign({}, m, {
+  icon: encodeURI(`${IMG_DIR}icon/${IMG_FILE(id)}.webp`),
+  art:  encodeURI(`${IMG_DIR}art/${IMG_FILE(id)}.webp`) })]));
+
+const STAGE = {
+  'aemeath,lynae,mornye':{ title:'エイメスの震撃協和', big:[
+    ['40%','全員の与ダメージ（最大）','モーニエの干渉マーク。共鳴効率260%で最大'],
+    ['25%','エイメスの共鳴解放ダメージ','リンネーの終奏（14秒）'],
+    ['25%','全員の全ダメージ','モーニエの終奏（30秒）'] ] },
+  'chisa,hiyuki,lucilla':{ title:'結霜効果を最も伸ばす型', big:[
+    ['60%','結霜効果ダメージ','ルシラーの終奏（30秒）'],
+    ['+3','結霜効果の上限','千咲の終奏'],
+    ['18%','敵の防御力を無視','千咲の終奏の「虚ろなる線」'] ] },
+  'chisa,hiyuki,hoho':{ title:'山霧と結霜効果の上限', big:[
+    ['50%','緋雪の攻撃力（最大）','穂穂の山霧。共鳴効率260%で最大'],
+    ['+6','結霜効果の上限','千咲の終奏と穂穂の共鳴解放で3つずつ'],
+    ['25%','全員の全ダメージ','穂穂の終奏（30秒）'] ] },
+  'hiyuki,hoho,lynae':{ title:'緋雪の編成', big:[
+    ['25%','緋雪の共鳴解放ダメージ','リンネーの終奏（14秒）。居合も対象'],
+    ['50%','緋雪の攻撃力（最大）','穂穂の山霧'],
+    ['24%','全員のダメージ','リンネーの共鳴解放（30秒）。穂穂の25%と別の枠'] ] },
+  'iuno,rover_aero,shorekeeper':{ title:'ユーノと漂泊者（気動）', big:[
+    ['25%','会心ダメージ（最大）','ショアキーパーの星域。会心率も12.5%上がる'],
+    ['15%','全員の全ダメージ','ショアキーパーの終奏（30秒）'],
+    ['26%','気動ダメージ','漂泊者（気動）の血の盟約（調律ランク5）'] ] },
+  'anna,lily,luchelle':{ title:'V4.0の新しい共鳴者とリリー', big:[
+    ['25%','全員の全ダメージ','リリーの終奏（30秒）'],
+    ['28%','全員の攻撃力（最大）','リリーの夢の花（25秒）'],
+    ['未確認','アンナとルシェルの性能','実装前のため、性能は未確認'] ] },
+  'encore,sanhua,verina':{ title:'アンコの通常攻撃', big:[
+    ['38%','アンコの通常攻撃ダメージ','散華の終奏（14秒）'],
+    ['15%','全員の全ダメージ','ヴェリーナの終奏（30秒）'],
+    ['20%','全員の攻撃力','ヴェリーナの固有スキル'] ] },
+  'aemeath,lynae,shorekeeper':{ title:'ショアキーパーと組むエイメス', big:[
+    ['25%','エイメスの共鳴解放ダメージ','リンネーの終奏（14秒）'],
+    ['25%','会心ダメージ（最大）','ショアキーパーの星域。会心率も12.5%上がる'],
+    ['20%','リンネーの全ダメージ','エイメスの終奏（20秒）'] ] },
+  'iuno,rover_aero,verina':{ title:'ヴェリーナと組むユーノ', big:[
+    ['15%','全員の全ダメージ','ヴェリーナの終奏（30秒）'],
+    ['20%','全員の攻撃力','ヴェリーナの固有スキル'],
+    ['26%','気動ダメージ','漂泊者（気動）の血の盟約（調律ランク5）'] ] },
+  'baizhi,hiyuki,sanhua':{ title:'散華と白芷で組む緋雪', big:[
+    ['15%','次に出たキャラの全ダメージ','白芷の終奏'],
+    ['15%','天の音を拾ったキャラの攻撃力','白芷の天の音（20秒）'],
+    ['6凸','全員の凝縮ダメージ','白芷の6凸の効果'] ] },
+  'lynae,sanhua,verina':{ title:'リンネーがメインの編成', big:[
+    ['38%','リンネーの通常攻撃ダメージ','散華の終奏（14秒）'],
+    ['15%','全員の全ダメージ','ヴェリーナの終奏（30秒）'],
+    ['24%','全員のダメージ','リンネーの共鳴解放（30秒）'] ] }
+};
+
+const NOTES_EN = {
+  'aemeath,lynae,mornye':{
+    aim:'Aemeath fights with Tune Rupture while Lynae and Mornye stack extra damage on top.',
+    points:[
+      {h:"Mornye's mark raises the whole team's DMG dealt by up to 40%",
+       d:"When a teammate triggers Tune Break, Mornye puts an 8s mark on the enemy. While the enemy is in the Tune Rupture - Interfered state, the whole team deals more damage. The bonus scales with Mornye's Energy Regen and peaks at 260%. Aemeath can apply Shifting on her own, so this works at S0."},
+      {h:"Lynae's Outro Skill raises Aemeath's Resonance Liberation DMG by 25%",
+       d:"With Lynae's Outro Skill, the next Resonator, Aemeath, gets 15% All DMG Amplification and 25% Resonance Liberation DMG Amplification for 14s. Most of Aemeath's damage is Resonance Liberation DMG, so she uses all of Lynae's buffs. Lynae's Resonance Liberation raises the whole team's DMG by 24% for 30s."},
+      {h:"Mornye's Outro Skill raises the whole team's All DMG by 25% for 30s",
+       d:"Mornye's Resonance Liberation field boosts HP recovery, Interruption Resistance, and Off-Tune buildup. The wiki says the faster Off-Tune buildup lets the team trigger Tune Break every rotation. Aemeath's Outro Skill raises the other two members' All DMG by 10% for 20s, and by 20% for Lynae, who can apply Shifting."}
+    ],
+    order:"Mornye, then Lynae, then Aemeath. Lynae's Outro buff goes only to the next Resonator and ends on swap.",
+    memo:"The wiki says that triggering Tune Break right before the first enhanced Resonance Skill lets Aemeath finish her Resonance Liberation within the mark's 8 seconds."
+  },
+  'chisa,hiyuki,lucilla':{
+    aim:'The build that pushes Glacio Chafe furthest. Lucilla and Chisa strengthen the Glacio Chafe that Hiyuki applies.',
+    points:[
+      {h:"Lucilla's Outro Skill raises Glacio Chafe DMG by 60% for 30s",
+       d:"Lucilla's Inherent Skill also lowers the enemy's Glacio RES by 8%. After her Resonance Liberation, each time another active Resonator applies Glacio Chafe, Lucilla applies Glacio Chafe twice more to nearby enemies. So her effects keep working while Hiyuki is on the field."},
+      {h:"Chisa's Outro Skill raises the Glacio Chafe stack cap by 3",
+       d:"Hiyuki enhances Glacio Chafe and deals damage based on the stack cap each time she applies it. She applies Glacio Chafe about 45 times per rotation, so the higher cap adds to all 45 hits."},
+      {h:"Chisa's Outro Skill lets the team ignore 18% of the enemy's DEF",
+       d:"Chisa's Outro effect stays after swapping. Hiyuki's Inherent Skill triggers when an ally applies Glacio Chafe or Havoc Bane, so Chisa also raises Hiyuki's own damage."}
+    ],
+    memo:"Chisa's wiki page says Glacio Chafe makes up about 30% of this team's damage, the largest Negative Status share of any team. Hiyuki's page, however, says the Lynae and Chisa version tends to suit Hiyuki better at S2 or higher."
+  },
+  'chisa,hiyuki,hoho':{
+    aim:"Suisui's mist buff raises Hiyuki's ATK, and Chisa and Suisui both raise the Glacio Chafe stack cap.",
+    points:[
+      {h:"Suisui's mist buff raises Hiyuki's ATK by up to 50%",
+       d:"When Hiyuki, holding the mist buff, consumes enhanced Glacio Chafe, her ATK rises for 6s, extended each time up to 14s. The wiki says Hiyuki keeps this buff just by following her basic rotation, and names her the Negative Status attacker who uses Suisui's ATK buff best. The bonus scales with Suisui's Energy Regen and peaks at 260%."},
+      {h:"Chisa and Suisui together raise the Glacio Chafe cap by 6",
+       d:"Chisa's Outro Skill and Suisui's Resonance Liberation area each raise the Glacio Chafe cap by 3, and the two stack. Hiyuki deals damage based on the cap each time she applies it, so every hit grows. Chisa's Outro Skill also lets the team ignore 18% of the enemy's DEF."},
+      {h:"Suisui's Outro Skill raises the whole team's All DMG by 25% for 30s",
+       d:"Inside Suisui's Resonance Liberation area, HP recovers every 6s. Suisui's Inherent Skill also saves another teammate from a fatal hit once every 10 minutes."}
+    ],
+    order:"Suisui, then Chisa, then Hiyuki. If Chisa is on the field 6s after Suisui's Outro Skill, Hiyuki receives the mist buff when Chisa's Outro Skill swaps her in.",
+    memo:"To pass on the mist buff, Suisui needs at least 600 points of her Forte resource when her Outro Skill triggers. The mist buff ends when Hiyuki swaps out."
+  },
+  'hiyuki,hoho,lynae':{
+    aim:"Lynae's and Suisui's buffs raise Hiyuki's own Resonance Liberation DMG.",
+    points:[
+      {h:"Lynae's Outro Skill raises Hiyuki's Resonance Liberation DMG by 25%",
+       d:"With Lynae's Outro Skill, the next Resonator, Hiyuki, gets 15% All DMG Amplification and 25% Resonance Liberation DMG Amplification for 14s. Hiyuki's Basic Attack iai slashes count as Resonance Liberation DMG, so they are amplified too."},
+      {h:"Suisui's mist buff raises Hiyuki's ATK by up to 50%",
+       d:"If Lynae is on the field 6s after Suisui's Outro Skill, Hiyuki receives the mist buff when Lynae's Outro Skill swaps her in. Each time Hiyuki consumes enhanced Glacio Chafe, the ATK buff lasts longer."},
+      {h:"Lynae's DMG Bonus and Suisui's DMG Amplification multiply",
+       d:"Lynae's Resonance Liberation raises the whole team's DMG by 24% for 30s, and Suisui's Outro Skill raises the whole team's All DMG by 25% for 30s. According to the wiki, DMG Bonus and DMG Amplification are separate multipliers. Inside Suisui's Resonance Liberation area, the Glacio Chafe cap also rises by 3."}
+    ],
+    order:"Suisui, then Lynae, then Hiyuki. Lynae's amplification and the mist buff both go only to the next Resonator.",
+    memo:"Hiyuki's wiki page says the Lynae and Chisa version tends to suit Hiyuki better at S2 or higher, and this team swaps Chisa for Suisui."
+  },
+  'iuno,rover_aero,shorekeeper':{
+    aim:'Iuno, who is Aero, stacks buffs from Rover (Aero) and The Shorekeeper.',
+    points:[
+      {h:"The Shorekeeper's star field raises Crit. Rate by 12.5% and Crit. DMG by 25%",
+       d:"These are max values, applied to allies inside the field. The bonus scales with The Shorekeeper's Energy Regen. To reach the max, use two Intro Skills shortly after The Shorekeeper's Resonance Liberation."},
+      {h:"The Shorekeeper's Outro Skill raises the whole team's All DMG by 15% for 30s",
+       d:"This effect stays after swapping. The Shorekeeper's Outro Skill also counts up to 5 dodges as successful even right after a knockback, and a Dodge Counter can follow."},
+      {h:"Rover (Aero)'s weapon raises Aero DMG by 26%",
+       d:"According to the wiki, when Rover (Aero) has this weapon at Rank 5, Rover (Aero) gives the incoming Resonator 26% Aero DMG Amplification. It stays after swapping, so it also boosts Iuno, who is Aero. In her crescent state, most of Iuno's attacks are Resonance Liberation DMG."}
+    ],
+    order:"The Shorekeeper, then Rover (Aero), then Iuno. After The Shorekeeper's Resonance Liberation, the Intro Skills of Rover (Aero) and Iuno make the two needed.",
+    memo:"Rover (Aero) can't apply Aero Erosion alone, so the cap increase from Rover (Aero)'s Outro Skill goes unused here. The wiki names Lynae as the partner who raises an Iuno team's damage the most."
+  },
+  'anna,lily,luchelle':{
+    aim:'A team buildable once Anna (V4.0 Phase 1) and Lucielle (V4.0 Phase 2) are released. Their kits are unknown until release, so this covers Lily\'s effects.',
+    points:[
+      {h:"Lily's Outro Skill raises the whole team's All DMG by 25% for 30s",
+       d:"Lily's Inherent Skill reduces DMG taken by 10% while the active Resonator's HP is at 50% or more."},
+      {h:"Lily's flower buff raises the whole team's ATK by up to 28%",
+       d:"After Lily's Resonance Liberation, each ally Intro Skill adds a stack. ATK rises by up to 7% per stack and up to 28% at 4 stacks, lasting 25s."},
+      {h:"Resonators who fight with Echo Skills get a second buff",
+       d:"After Lily's Outro Skill, the active Resonator gains up to 28% ATK based on their amplification stacks, plus up to 10% Echo Skill Crit. Rate and up to 20% Echo Skill Crit. DMG. Whether Anna and Lucielle can use it will be known after release."}
+    ],
+    order:"Lily goes first. The wiki says Lily reaches her Outro Skill in about 6.5s without an Intro Skill, which suits the first slot."
+  },
+  'encore,sanhua,verina':{
+    aim:'Encore fights with Basic Attacks while Sanhua and Verina stack their buffs on her.',
+    points:[
+      {h:"Sanhua's Outro Skill raises Encore's Basic Attack DMG by 38% for 14s",
+       d:"Encore's main damage comes from enhanced Basic Attacks, so this amplification applies. The wiki names Sanhua, whom every player can obtain, as Encore's partner."},
+      {h:"Verina's Outro Skill raises the whole team's All DMG by 15% for 30s",
+       d:"This effect stays after swapping. Verina's Inherent Skill also raises the whole team's ATK by 20%."},
+      {h:"Verina's short field time leaves Encore more time to fight",
+       d:"The wiki says Verina builds Concerto Energy fast and reaches her Outro Skill quickly. Her Outro Skill heals the next Resonator for 6s, and her Mid-Air Attack also heals the whole team."}
+    ],
+    order:"Verina, then Sanhua, then Encore. Sanhua's Outro buff goes only to the next Resonator and ends on swap.",
+    memo:"Encore has no Interruption Resistance boost, so staggers and knockbacks cost her chances to attack."
+  },
+  'aemeath,lynae,shorekeeper':{
+    aim:'Aemeath fights with Tune Rupture while Lynae and The Shorekeeper stack buffs on top.',
+    points:[
+      {h:"Lynae's Outro Skill raises Aemeath's Resonance Liberation DMG by 25%",
+       d:"With Lynae's Outro Skill, the next Resonator, Aemeath, gets 15% All DMG Amplification and 25% Resonance Liberation DMG Amplification for 14s. Lynae's Resonance Liberation raises the whole team's DMG by 24% for 30s."},
+      {h:"The Shorekeeper's star field raises Crit. Rate by 12.5% and Crit. DMG by 25%",
+       d:"These are max values. To reach the max, use two Intro Skills shortly after The Shorekeeper's Resonance Liberation. The Shorekeeper's Outro Skill raises the whole team's All DMG by 15% for 30s."},
+      {h:"Aemeath's Outro Skill raises Lynae's All DMG by 20% for 20s",
+       d:"Aemeath's Outro Skill raises the other two members' All DMG by 10%. Lynae can apply Tune Rupture - Shifting, so her share is 20%."}
+    ],
+    memo:"Compared with the Mornye version, there is no mark that raises DMG dealt by up to 40%, but The Shorekeeper's Crit. buff is added instead. The Shorekeeper's wiki page lists no effect that responds to Tune Rupture."
+  },
+  'iuno,rover_aero,verina':{
+    aim:'Iuno, an Aero DPS, with buffs from Rover (Aero) and Verina stacked on top.',
+    points:[
+      {h:"Verina's Outro Skill raises the whole team's All DMG by 15% for 30s",
+       d:"This effect stays after swapping. Verina's Inherent Skill also raises the whole team's ATK by 20%."},
+      {h:"Verina's short field time leaves Iuno more time to fight",
+       d:"The wiki says Verina builds Concerto Energy fast and reaches her Outro Skill quickly."},
+      {h:"Rover (Aero)'s weapon raises Aero DMG by 26%",
+       d:"According to the wiki, when Rover (Aero) has this weapon at Rank 5, Rover (Aero) gives the incoming Resonator 26% Aero DMG Amplification. It stays after swapping, so it also boosts Iuno, who is Aero."}
+    ],
+    memo:"Compared with The Shorekeeper version, there is no Crit. buff (12.5% Crit. Rate, 25% Crit. DMG), but Verina's 20% ATK buff is added instead."
+  },
+  'baizhi,hiyuki,sanhua':{
+    aim:'Hiyuki paired with Sanhua and Baizhi.',
+    points:[
+      {h:"Sanhua's fast Concerto Energy shortens Hiyuki's rotation",
+       d:"The wiki says Sanhua's Outro Basic Attack amplification does nothing for Hiyuki, but her fast Concerto Energy shortens Hiyuki's rotation. With Sanhua's S6 effect or the ATK buff from the Moonlit Clouds set, she works as an alternative partner."},
+      {h:"Baizhi's Outro Skill raises the next Resonator's All DMG by 15%",
+       d:"Baizhi's Outro Skill keeps healing the next Resonator for 30s, and All DMG rises by 15% while the healing lasts. Resonators who pick up Baizhi's drop gain 15% ATK for 20s."},
+      {h:"Baizhi's S6 effect raises the whole team's Glacio DMG",
+       d:"Hiyuki is Glacio, so the wiki says an S6 Baizhi gives more buffs than Verina and pairs better. This effect also needs the drop to be picked up."}
+    ],
+    memo:"Baizhi's S6 effect applies only with an S6 Baizhi."
+  },
+  'lynae,sanhua,verina':{
+    aim:'A team with Lynae as the main DPS.',
+    points:[
+      {h:"Sanhua's Outro Skill raises Lynae's Basic Attack DMG by 38% for 14s",
+       d:"The wiki says to bring Basic Attack DMG amplification from Sanhua or Roccia when Lynae is the main DPS."},
+      {h:"Verina's Outro Skill raises the whole team's All DMG by 15% for 30s",
+       d:"This effect stays after swapping. Verina's Inherent Skill also raises the whole team's ATK by 20%."},
+      {h:"Lynae's Resonance Liberation raises the whole team's DMG by 24% for 30s",
+       d:"Lynae's Resonance Liberation applies to the whole team, so Lynae herself, fighting as the main DPS, also deals more damage."}
+    ],
+    order:"Verina, then Sanhua, then Lynae. Sanhua's Outro buff goes only to the next Resonator and ends on swap."
+  }
+};
+const STAGE_EN = {
+  'aemeath,lynae,mornye':{ title:"Aemeath's Tune Rupture", big:[
+    ['40%','Team DMG dealt (max)',"Mornye's mark. Max at 260% Energy Regen"],
+    ['25%',"Aemeath's Resonance Liberation DMG","Lynae's Outro Skill (14s)"],
+    ['25%','Team All DMG',"Mornye's Outro Skill (30s)"] ] },
+  'chisa,hiyuki,lucilla':{ title:'Max Glacio Chafe build', big:[
+    ['60%','Glacio Chafe DMG',"Lucilla's Outro Skill (30s)"],
+    ['+3','Glacio Chafe cap',"Chisa's Outro Skill"],
+    ['18%','Enemy DEF ignored',"Chisa's Outro Skill"] ] },
+  'chisa,hiyuki,hoho':{ title:'Mist buff and Glacio Chafe cap', big:[
+    ['50%',"Hiyuki's ATK (max)","Suisui's mist buff. Max at 260% Energy Regen"],
+    ['+6','Glacio Chafe cap',"Chisa's Outro Skill and Suisui's Liberation, 3 each"],
+    ['25%','Team All DMG',"Suisui's Outro Skill (30s)"] ] },
+  'hiyuki,hoho,lynae':{ title:'Hiyuki team', big:[
+    ['25%',"Hiyuki's Resonance Liberation DMG","Lynae's Outro Skill (14s). Covers iai slashes"],
+    ['50%',"Hiyuki's ATK (max)","Suisui's mist buff"],
+    ['24%','Team DMG',"Lynae's Liberation (30s). Separate from Suisui's 25%"] ] },
+  'iuno,rover_aero,shorekeeper':{ title:'Iuno and Rover (Aero)', big:[
+    ['25%','Crit. DMG (max)',"The Shorekeeper's star field. Crit. Rate +12.5% too"],
+    ['15%','Team All DMG',"The Shorekeeper's Outro Skill (30s)"],
+    ['26%','Aero DMG',"Rover (Aero)'s weapon (Rank 5)"] ] },
+  'anna,lily,luchelle':{ title:'New V4.0 Resonators and Lily', big:[
+    ['25%','Team All DMG',"Lily's Outro Skill (30s)"],
+    ['28%','Team ATK (max)',"Lily's flower buff (25s)"],
+    ['TBD',"Anna's and Lucielle's kits",'Unknown until release'] ] },
+  'encore,sanhua,verina':{ title:"Encore's Basic Attacks", big:[
+    ['38%',"Encore's Basic Attack DMG","Sanhua's Outro Skill (14s)"],
+    ['15%','Team All DMG',"Verina's Outro Skill (30s)"],
+    ['20%','Team ATK',"Verina's Inherent Skill"] ] },
+  'aemeath,lynae,shorekeeper':{ title:'Aemeath with The Shorekeeper', big:[
+    ['25%',"Aemeath's Resonance Liberation DMG","Lynae's Outro Skill (14s)"],
+    ['25%','Crit. DMG (max)',"The Shorekeeper's star field. Crit. Rate +12.5% too"],
+    ['20%',"Lynae's All DMG","Aemeath's Outro Skill (20s)"] ] },
+  'iuno,rover_aero,verina':{ title:'Iuno with Verina', big:[
+    ['15%','Team All DMG',"Verina's Outro Skill (30s)"],
+    ['20%','Team ATK',"Verina's Inherent Skill"],
+    ['26%','Aero DMG',"Rover (Aero)'s weapon (Rank 5)"] ] },
+  'baizhi,hiyuki,sanhua':{ title:'Hiyuki with Sanhua and Baizhi', big:[
+    ['15%',"Next Resonator's All DMG","Baizhi's Outro Skill"],
+    ['15%','ATK for whoever picks up the drop',"Baizhi's drop (20s)"],
+    ['S6','Team Glacio DMG',"Baizhi's S6 effect"] ] },
+  'lynae,sanhua,verina':{ title:'Lynae as main DPS', big:[
+    ['38%',"Lynae's Basic Attack DMG","Sanhua's Outro Skill (14s)"],
+    ['15%','Team All DMG',"Verina's Outro Skill (30s)"],
+    ['24%','Team DMG',"Lynae's Resonance Liberation (30s)"] ] }
+};
+
+const byId = Object.fromEntries(ALL.map(c => [c.id, c]));
+const $ = s => document.querySelector(s);
+const app = $('#app');
+let saved = loadSaved();
+const CUR_KEY = 'wuwa_stage_current_v1';
+const restored = (() => {
+  try { const t = JSON.parse(localStorage.getItem(CUR_KEY));
+    return Array.isArray(t) && t.length && t.every(r => Array.isArray(r) && r.length === 3 && r.every(x => x === null || byId[x])) ? t : null; }
+  catch(e){ return null; }
+})();
+let teams = restored || clone(PRESETS[0].teams);
+let presetKey = restored ? 'c' : 'p0';
+let curSig = JSON.stringify(teams);
+function saveCurrent(){
+  const sig = JSON.stringify(teams); if(sig === curSig) return;
+  curSig = sig; try { localStorage.setItem(CUR_KEY, sig); } catch(e){}
+}
+setInterval(saveCurrent, 1500);
+addEventListener('pagehide', saveCurrent);
+let team = 0;
+const MAX_TEAMS = 10;
+let pick = null;
+let busy = false;
+let rv = 0;
+const pf = { el:'all', all:false };
+const rf = { own:'all', role:'all', el:'all' };
+
+function clone(t){ return t.map(r => r.slice()); }
+function loadSaved(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch(e){ return []; } }
+function writeSaved(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); return true; } catch(e){ return false; } }
+const elVar = c => c && c.el ? `var(${EL[c.el][1]})` : 'var(--el-none)';
+const elName = c => c && c.el ? tx(EL[c.el][0], termEn(EL[c.el][0])) : tx('属性未確認', 'Attribute unknown');
+const wpName = c => c.weapon ? tx(c.weapon, termEn(c.weapon)) : '';
+function elTag(el){ return el ? `<span class="el" style="--c:var(${EL[el][1]})">${tx(EL[el][0], termEn(EL[el][0]))}</span>` : `<span class="el" style="--c:var(--el-none)">${tx('未確認', 'Unknown')}</span>`; }
+function ringHTML(c, size){
+  const im = IMG[c.id];
+  const st = size ? `width:${size}px;height:${size}px;` : '';
+  return `<span class="ring ${im?'has-img':''}" style="${st}--c:${elVar(c)}">${im ? `<img src="${im.icon}" alt="">` : ''}</span>`;
+}
+function picStyle(id, zoom, faceY, aspect){
+  const im = IMG[id]; if(!im) return '';
+  const s = zoom * (im.z || 1), r = im.r, H = aspect;
+  const px = s===1 ? 50 : ((0.5 - s*im.fx) / (1 - s)) * 100;
+  const imgH = s * r;
+  const py = (H - imgH) === 0 ? 50 : ((faceY*H - imgH*im.fy) / (H - imgH)) * 100;
+  const clamp = v => Math.max(0, Math.min(100, v));
+  return `background-image:url(${im.art});background-size:${s*100}% auto;background-position:${clamp(px)}% ${clamp(py)}%`;
+}
+function placePic(el){
+  const m = IMG[el.dataset.c]; if(!m) return;
+  const W = el.offsetWidth, H = el.offsetHeight;
+  let bw = W * (+el.dataset.z || 1.3) * (m.z || 1);
+  if (bw * m.r < H) bw = H / m.r;
+  if (bw < W) bw = W;
+  const bh = bw * m.r;
+  const x = Math.min(0, Math.max(W - bw, W/2 - m.fx*bw));
+  const y = Math.min(0, Math.max(H - bh, (+el.dataset.fy || .34)*H - m.fy*bh));
+  el.style.backgroundImage = `url(${m.art})`;
+  el.style.backgroundSize = `${bw}px ${bh}px`;
+  el.style.backgroundPosition = `${x}px ${y}px`;
+}
+const placeAll = root => root.querySelectorAll('[data-c]').forEach(placePic);
+function usage(){
+  const m = {};
+  teams.forEach((row,r) => row.forEach(id => { if(id){ (m[id] = m[id] || []).push(r); } }));
+  return m;
+}
+function isMate(a, b){
+  if(!a || !b || a===b) return false;
+  const A = byId[a], B = byId[b];
+  return (A.mates||[]).includes(b) || (B.mates||[]).includes(a);
+}
+const ROSTER_KEY = 'wuwa_stage_roster_v1';
+const WEAPON_FX = { rover_aero:'血の盟約' };
+let EQUIP = {}, SEQ = {};
+const WD_IDS = new Set(Object.keys(window.WUWA_CHARS || {}));
+let ROSTER = (() => { try { const o = JSON.parse(localStorage.getItem(ROSTER_KEY)); return o && o.chars ? o : null; } catch(e){ return null; } })();
+let regDirty = false;
+function applyRoster(){
+  EQUIP = {}; SEQ = {};
+  ALL.forEach(c => {
+    const r = ROSTER ? ROSTER.chars[c.id] : null;
+    c.have = !ROSTER || !!(r && r.st === 'own');
+    if(r && r.st === 'own'){ if(r.seq != null) SEQ[c.id] = r.seq; if(r.wp && WEAPON_FX[c.id]) EQUIP[c.id] = WEAPON_FX[c.id]; }
+  });
+}
+function saveRoster(){
+  try { if(ROSTER) localStorage.setItem(ROSTER_KEY, JSON.stringify(ROSTER)); else localStorage.removeItem(ROSTER_KEY); }
+  catch(e){ toast(tx('このブラウザでは保存できませんでした', "Couldn't save in this browser")); }
+}
+function startRoster(){
+  if(ROSTER) return;
+  ROSTER = { v:1, chars:{} };
+  ALL.forEach(c => { if(c.id.startsWith('rover_')) ROSTER.chars[c.id] = { st:'own' }; });
+}
+function setAll(own){
+  startRoster();
+  ALL.forEach(c => {
+    if(c.id.startsWith('rover_')) return;
+    const r = ROSTER.chars[c.id];
+    if(!own) delete ROSTER.chars[c.id];
+    else if(WD_IDS.has(c.id) && !(r && r.st === 'own')) ROSTER.chars[c.id] = { st:'own' };
+  });
+  saveRoster(); applyRoster(); regDirty = true; dockSig = '';
+}
+function setReg(id, patch){
+  startRoster();
+  const next = { ...(ROSTER.chars[id] || {}), ...patch };
+  if(next.st === 'none') delete ROSTER.chars[id]; else ROSTER.chars[id] = next;
+  saveRoster(); applyRoster(); regDirty = true; dockSig = '';
+}
+applyRoster();
+const FROM_EN = { 終奏:'Outro Skill', 固有スキル:'Inherent Skill', 共鳴回路:'Forte Circuit', 共鳴解放:'Resonance Liberation', 共鳴チェーン:'Resonance Chain', 共鳴スキル:'Resonance Skill', 変奏:'Intro Skill' };
+const fromOf = e => EN() ? (e.from === '武器' ? 'weapon' : e.seq ? `S${e.seq} effect` : (FROM_EN[e.from] || e.from))
+  : e.from === '武器' ? `武器「${e.needs.weapon}」` : e.seq ? `${e.seq}凸の効果` : e.from;
+const WD = window.WUWA_CHARS || {};
+const HAS_WD = Object.keys(WD).length > 0;
+const WEN = (window.WUWA_EN && window.WUWA_EN.chars) || {};
+const TAG_EN = (window.WUWA_EN && window.WUWA_EN.style_tags) || {};
+Object.entries(WD).forEach(([id, d]) => {
+  const e = WEN[id]; if(!e) return;
+  const sy = d.synergy || {};
+  (sy.gives || []).forEach((g, i) => { const x = (e.gives || [])[i] || {}; g.text_en = x.text; g.note_en = x.note; });
+  (sy.wants || []).forEach((w, i) => { const x = (e.wants || [])[i] || {}; w.text_en = x.text; });
+  (d.wiki_teams || []).forEach((t, i) => { t.en = (e.wiki_teams || [])[i] || null; });
+});
+const enOf = id => (EN() && WEN[id]) || null;
+const mateWhyText = (page, mate) => { const e = enOf(page); const ja = (((WD[page] || {}).mates || []).find(m => m.name === byId[mate].name) || {}).why; return (e && e.mates && e.mates[byId[mate].name]) || ja; };
+const synOf = id => (id && WD[id] && WD[id].synergy) || null;
+const ANOM = ['結霜効果','虚滅効果','風蝕効果','電磁効果','騒光効果','斉爆効果'];
+const CONVERTIBLE = ['騒光効果','虚滅効果','斉爆効果','結霜効果','電磁効果'];
+const ATK_TYPES = ['共鳴解放','通常攻撃','重撃','共鳴スキル','音骸スキル','協同攻撃'];
+const EL_BY_NAME = { 凝縮:'glacio', 焦熱:'fusion', 電導:'electro', 気動:'aero', 回折:'spectro', 消滅:'havoc' };
+const nm = id => nameOf(byId[id]);
+const pctOf = v => { const m = /^\+?([\d.]+)%?$/.exec(v || ''); return m ? +m[1] : NaN; };
+const valOf = e => e.kind === '攻撃力' && /^[\d.]+$/.test(e.value || '') ? '+' + e.value : e.value;
+const pctSort = v => /%$/.test(v || '') ? pctOf(v) : 0;
+const TRAIT_WHY_JA = {
+  'シールドを獲得': n => `${n}はシールドを得ず、味方にシールドを張るキャラもいない`,
+  '同奏レスポンス': n => `${n}は同奏にレスポンスしない`,
+  '漂泊者': () => 'チームに漂泊者がいない',
+  '異常効果を消費': n => `${n}は異常効果のスタックを消費しない`
+};
+const TRAIT_WHY_EN = {
+  'シールドを獲得': n => `${n} gets no shield, and no ally gives one`,
+  '同奏レスポンス': n => `${n} doesn't respond to Unison`,
+  '漂泊者': () => 'There is no Rover on the team',
+  '異常効果を消費': n => `${n} doesn't consume Negative Status stacks`
+};
+const TRAIT_WHY = new Proxy({}, { get:(o, k) => (EN() ? TRAIT_WHY_EN : TRAIT_WHY_JA)[k] });
+const applyEn = a => a === 'anomaly' ? 'a Negative Status' : ANOM.includes(a) ? anomEn(a) : termEn(a);
+const orJa = a => a.join('か'), orEn = a => a.map(applyEn).join(' or ');
+
+function doesApply(id, what, ids){
+  const s = synOf(id); if(!s) return false;
+  if(what === 'anomaly') return ANOM.some(a => doesApply(id, a, ids));
+  if(s.applies.includes(what)) return true;
+  if(what === '風蝕効果' && s.applies.includes('風蝕効果*'))
+    return ids.some(o => o !== id && CONVERTIBLE.some(a => (synOf(o) || {applies:[]}).applies.includes(a)));
+  return false;
+}
+function receiversOf(g, gi, e, row){
+  const ids = row.filter(Boolean);
+  if(e.to === 'next') return gi === 0 ? row.slice(1).filter(Boolean) : (row[0] ? [row[0]] : []);
+  if(e.to === 'others') return ids.filter(x => x !== g);
+  return ids;
+}
+function gate(g, e, r, ids){
+  const s = synOf(r), rn = nm(r), n = e.needs || {};
+  const none = {st:'none', why:tx(`${rn}は実装前のため、計算に入れていない`, `${rn} isn't released yet, so it isn't counted`)};
+  if(e.seq && !(SEQ[g] >= e.seq)) return {st:'off', why:SEQ[g] == null ? tx(`${nm(g)}の凸数が登録されていない`, `${nm(g)}'s Sequence isn't registered`) : tx(`${nm(g)}は${SEQ[g]}凸で、${e.seq}凸に届いていない`, `${nm(g)} is S${SEQ[g]}, below S${e.seq}`)};
+  if(n.weapon && EQUIP[g] !== n.weapon) return {st:'off', why:tx(`${nm(g)}が${n.weapon}を装備している登録がない`, `${nm(g)} has no registered team-buff weapon`)};
+  if(n.team_applies && !ids.some(x => n.team_applies.some(a => doesApply(x, a, ids))))
+    return {st:'off', why:tx(`${orJa(n.team_applies)}を付けるキャラがいない`, `No one applies ${orEn(n.team_applies)}`)};
+  if(n.other_applies && !ids.some(x => x !== g && n.other_applies.some(a => doesApply(x, a, ids))))
+    return {st:'off', why:tx(`${nm(g)}のほかに${orJa(n.other_applies)}を付けるキャラがいない`, `No one besides ${nm(g)} applies ${orEn(n.other_applies)}`)};
+  if(!s && (n.receiver_trait || n.receiver_applies || n.receiver_deals)) return none;
+  if(n.receiver_trait){
+    const t = n.receiver_trait;
+    const ok = s.traits.includes(t) || (t === 'シールドを獲得' && ids.some(x => (synOf(x) || {traits:[]}).traits.includes('シールドを付与')));
+    if(!ok) return {st:'off', why:(TRAIT_WHY[t] || (x => tx(`${x}は条件に合わない`, `${x} doesn't meet the condition`)))(rn)};
+  }
+  if(n.receiver_applies && !n.receiver_applies.some(a => doesApply(r, a, ids)))
+    return {st:'off', why:tx(`${rn}は${n.receiver_applies.map(a => a === 'anomaly' ? '異常効果' : a).join('か')}を付けない`, `${rn} doesn't apply ${orEn(n.receiver_applies)}`)};
+  if(n.receiver_deals && !s.deals.includes(n.receiver_deals))
+    return {st:'off', why:tx(`${rn}は${n.receiver_deals}ダメージをほとんど出さない`, `${rn} deals little ${termEn(n.receiver_deals)} DMG`)};
+  const k = e.kind;
+  const atk = ATK_TYPES.find(t => k === t + 'ダメージ');
+  if(atk){
+    if(!s) return none;
+    if(s.deals[0] === atk) return {st:'on'};
+    if(s.deals.includes(atk)) return {st:'part', why:tx(`${atk}ダメージは、${rn}の主なダメージではない`, `${termEn(atk)} DMG isn't ${rn}'s main damage`)};
+    return {st:'off', why:s.deals.length ? tx(`${rn}の主なダメージは${s.deals.map(d => d + 'ダメージ').join('と')}`, `${rn}'s main damage is ${joinEn(s.deals.map(d => termEn(d) + ' DMG'))}`) : tx(`${rn}はダメージをあまり出さない`, `${rn} deals little damage`)};
+  }
+  const em = /^(凝縮|焦熱|電導|気動|回折|消滅)(ダメージ|耐性ダウン)$/.exec(k);
+  if(em && !byId[r].el) return none;
+  if(em) return byId[r].el === EL_BY_NAME[em[1]] ? {st:'on'} : {st:'off', why:tx(`${rn}は${elName(byId[r])}属性`, `${rn} is ${elName(byId[r])}`)};
+  const an = /^(.+効果)ダメージ$/.exec(k);
+  if(an && ANOM.includes(an[1])){
+    if(!ids.some(x => doesApply(x, an[1], ids))) return {st:'off', why:tx(`${an[1]}を付けるキャラがいない`, `No one applies ${anomEn(an[1])}`)};
+    return doesApply(r, an[1], ids) ? {st:'on'} : {st:'off', why:tx(`${rn}は${an[1]}を付けない`, `${rn} doesn't apply ${anomEn(an[1])}`)};
+  }
+  if(k === '異常効果の上限'){
+    const hit = (e.targets || []).filter(a => ids.some(x => doesApply(x, a, ids)));
+    if(!hit.length) return {st:'off', why:e.targets.length === 1 ? tx(`${e.targets[0]}を付けるキャラがいない`, `No one applies ${anomEn(e.targets[0])}`) : tx('上限が上がる異常効果を付けるキャラがいない', 'No one applies a Negative Status whose cap this raises')};
+    return {st:'on', hit};
+  }
+  return {st:'on'};
+}
+
+function synergy(row){
+  const ids = row.filter(Boolean), items = [];
+  const missing = ids.filter(id => !synOf(id));
+  row.forEach((g, gi) => {
+    const s = synOf(g); if(!s) return;
+    s.gives.forEach((e, ei) => {
+      const R = receiversOf(g, gi, e, row); if(!R.length) return;
+      const res = R.map(r => Object.assign({id:r}, gate(g, e, r, ids))).filter(x => x.st !== 'none');
+      if(!res.length) return;
+      const got = res.filter(x => x.st === 'on' || x.st === 'part');
+      const st = got.some(x => x.st === 'on') ? 'on' : got.length ? 'part' : 'off';
+      const main = res.find(x => x.id === row[0] && x.id !== g) || res[0];
+      const why = st === 'off' ? main.why : st === 'part' ? (got.find(x => x.st === 'part') || {}).why : '';
+      const hit = (res.find(x => x.hit) || {}).hit;
+      const base = {g, gi, e, st, why, hit, all:res.map(x => x.id), value:valOf(e)};
+      const up = e.bonus ? got.filter(x => e.bonus.receiver_applies.some(a => doesApply(x.id, a, ids))).map(x => x.id) : [];
+      const rest = got.map(x => x.id).filter(x => !up.includes(x));
+      if(up.length) items.push(Object.assign({}, base, {key:`${g}|${ei}b`, recv:up, value:e.bonus.value, bonusOf:e.value}));
+      if(rest.length || !up.length) items.push(Object.assign({}, base, {key:`${g}|${ei}`, recv:rest}));
+    });
+    (s.wants || []).forEach((w, wi) => {
+      const n = w.needs || {};
+      const meets = x => (n.other_applies || []).some(a => doesApply(x, a, ids)) || (!!n.other_trait && ((synOf(x) || {traits:[]}).traits.includes(n.other_trait)));
+      const who = ids.filter(x => x !== g && synOf(x) && meets(x));
+      const lv = Math.min(w.max, (w.self_counts && meets(g) ? 1 : 0) + who.length);
+      const L = w.levels[Math.max(0, lv - 1)], top = w.levels[w.max - 1];
+      items.push({key:`${g}|w${wi}`, g, gi, want:w, lv, who, st:lv ? 'on' : 'off', all:[g], recv:lv ? [g] : [],
+        e:{from:'固有スキル', kind:L.kind, value:L.value, note:L.note}, value:L.value,
+        why:lv ? '' : tx(`${(n.other_applies || []).join('か')}を付けるキャラがいない`, `No one applies ${orEn(n.other_applies || [])}`),
+        more:lv < w.max ? tx(`条件を満たす味方があと${w.max - lv}人いると、${top.kind}が${top.value}になる`, `With ${w.max - lv} more qualifying all${w.max - lv === 1 ? 'y' : 'ies'}, ${kindEn(top.kind)} becomes ${top.value}`) : ''});
+    });
+  });
+  items.forEach(it => it.toMain = !!row[0] && it.recv.includes(row[0]));
+  return {items, missing, ids, row};
+}
+
+const ENEMY_KIND = k => k === '異常効果の上限' || k === '防御ダウン' || (/効果ダメージ$/.test(k) && ANOM.includes(k.replace(/ダメージ$/, '')));
+const TRAIT_WHO = { 'シールドを獲得':'シールドを得たキャラ', '同奏レスポンス':'同奏にレスポンスするキャラ', '漂泊者':'漂泊者' };
+const TRAIT_WHO_EN = { 'シールドを獲得':'Shielded allies', '同奏レスポンス':'Unison responders', '漂泊者':'Rover' };
+const KIND_EN = { 全ダメージ:'All DMG', 会心ダメージ:'Crit. DMG', 会心率:'Crit. Rate', 共鳴効率:'Energy Regen', 攻撃力:'ATK', 被ダメージ軽減:'DMG Reduction',
+  不協和値蓄積効率:'Off-Tune Buildup Rate', ダメージアップ:'DMG Dealt', 防御ダウン:'DEF Down', 防御無視:'DEF Ignore', 厳霜効果ダメージ:'enhanced Glacio Chafe DMG', 結霜効果を厳霜効果に強化:'Glacio Chafe enhancement' };
+function kindEn(k){
+  if(KIND_EN[k]) return KIND_EN[k];
+  let m;
+  if((m = /^(.+)耐性ダウン$/.exec(k))) return `${termEn(m[1])} RES Down`;
+  if((m = /^(.+)ダメージ$/.exec(k))) return `${ANOM.includes(m[1]) ? anomEn(m[1]) : termEn(m[1])} DMG`;
+  return k;
+}
+function toText(it, R){
+  const ids = R.ids, t = (it.e.needs || {}).receiver_trait;
+  if(it.want) return nm(it.g);
+  if(EN()){
+    if(ENEMY_KIND(it.e.kind) || /耐性ダウン$/.test(it.e.kind)) return 'Enemy';
+    if(it.st === 'off' && TRAIT_WHO_EN[t]) return TRAIT_WHO_EN[t];
+    if(it.st === 'off' && (it.e.needs || {}).receiver_deals) return `${termEn(it.e.needs.receiver_deals)} DMG dealers`;
+    const L = it.st === 'off' ? it.all : it.recv;
+    return L.length === ids.length && ids.length > 1 ? 'Team' : joinEn(L.map(nm));
+  }
+  if(ENEMY_KIND(it.e.kind) || /耐性ダウン$/.test(it.e.kind)) return '敵';
+  if(it.st === 'off' && TRAIT_WHO[t]) return TRAIT_WHO[t];
+  if(it.st === 'off' && (it.e.needs || {}).receiver_deals) return `${it.e.needs.receiver_deals}ダメージを出すキャラ`;
+  const list = it.st === 'off' ? it.all : it.recv;
+  if(list.length === ids.length && ids.length > 1) return '全員';
+  return list.map(nm).join('と');
+}
+function kindText(it){
+  const e = it.e;
+  if(e.kind === '異常効果の上限'){
+    const t = it.hit && it.hit.length ? it.hit : e.targets;
+    if(EN()) return t.length <= 2 ? `Max ${t.map(anomEn).join(' & ')} stacks` : 'Max Negative Status stacks';
+    return t.length <= 2 ? `${t.join('と')}の上限` : '異常効果の上限';
+  }
+  if(EN()) return (e.needs || {}).receiver_deals && it.st !== 'off' ? `${kindEn(e.kind)} on ${termEn(e.needs.receiver_deals)} DMG` : kindEn(e.kind);
+  if(e.kind === '防御ダウン') return '防御力ダウン';
+  if(e.kind === 'ダメージアップ') return '与ダメージ';
+  if((e.needs || {}).receiver_deals && it.st !== 'off') return `${e.needs.receiver_deals}ダメージの${e.kind}`;
+  if(e.kind === '防御無視') return '防御力の無視';
+  if(e.kind === '結霜効果を厳霜効果に強化') return '結霜効果の強化（厳霜効果）';
+  return e.kind;
+}
+function fxLabel(it, R){
+  if(it.e.kind === '結霜効果を厳霜効果に強化') return tx('味方が付ける結霜効果が厳霜効果になる', "Allies' Glacio Chafe becomes enhanced");
+  if(EN()){ const who = toText(it, R), k = kindText(it); return who === 'Team' || who === 'Enemy' ? `${who} ${k}` : `${who}${/s$/.test(who) ? "'" : "'s"} ${k}`; }
+  return `${toText(it, R)}の${kindText(it)}`;
+}
+function fxSource(it, short){
+  const e = it.e, g = nm(it.g);
+  if(EN()){
+    if(it.want) return short ? `${g}'s Inherent Skill, stage ${it.lv}` : `${g}'s Inherent Skill. ${it.lv} qualifying Resonator${it.lv === 1 ? '' : 's'}${it.lv ? `, stage ${it.lv}` : ''}`;
+    const te = [e.sec ? `${e.sec}s` : '', e.keep === false ? 'ends on swap' : ''].filter(Boolean).join(', ');
+    return `${g}'s ${fromOf(e)}${te ? ` (${te})` : ''}`;
+  }
+  if(it.want && short) return `${g}の固有スキル「${it.want.name}」${it.lv}段階目`;
+  if(it.want) return `${g}の固有スキル「${it.want.name}」。条件を満たすキャラが${it.lv}人${it.lv ? `で${it.lv}段階目` : ''}`;
+  const from = fromOf(e);
+  const t = [e.sec ? `${e.sec}秒` : '', e.keep === false ? '交代で消える' : ''].filter(Boolean).join('、');
+  return `${g}の${from}${t ? `（${t}）` : ''}`;
+}
+const fxPrio = it => {
+  const k = it.e.kind;
+  if(/^(共鳴解放|通常攻撃|重撃|共鳴スキル|音骸スキル)ダメージ$|^(凝縮|焦熱|電導|気動|回折|消滅)(ダメージ|耐性ダウン)$|効果ダメージ$|異常効果の上限/.test(k)) return 0;
+  if(k === '全ダメージ' || k === 'ダメージアップ') return 1;
+  if(/^会心/.test(k)) return 2;
+  if(k === '攻撃力') return 3;
+  if(/^防御/.test(k)) return 4;
+  return 9;
+};
+const fxSort = (a, b) => (b.toMain - a.toMain) || (fxPrio(a) - fxPrio(b)) || ((pctSort(b.value) || 0) - (pctSort(a.value) || 0));
+function synTop(R){
+  return R.items.filter(it => it.st === 'on' && fxPrio(it) < 9 && !isNaN(pctOf(it.value))).sort(fxSort).slice(0, 3);
+}
+function synBig(R){
+  return synTop(R).map(it => [it.value, fxLabel(it, R) + (it.e.max ? tx('（最大）', ' (max)') : ''), fxSource(it, true)]);
+}
+function synCount(R){
+  const on = R.items.filter(it => it.st !== 'off').length;
+  return {on, off:R.items.length - on};
+}
+
+function synPanelHTML(row, withNote){
+  if(!HAS_WD) return `<div class="fxs"><p class="fxnote">${tx('データを読み込めなかったので、乗る効果を計算できません。ページを読み込み直してください。', "Couldn't load the data, so effects can't be calculated. Please reload the page.")}</p></div>`;
+  const R = synergy(row), on = R.items.filter(x => x.st !== 'off').sort(fxSort), off = R.items.filter(x => x.st === 'off').sort(fxSort);
+  const li = it => {
+    const up = it.bonusOf ? tx(`条件を満たすので、${it.bonusOf}が${it.value}に上がる`, `Condition met, so ${it.bonusOf} rises to ${it.value}`) : '';
+    const d = [fxSource(it), EN() ? it.e.note_en : it.e.note, up, it.why, it.more].filter(Boolean).join(tx('。', '. '));
+    return `<div class="fx ${it.st}"><em>${EN() && it.value === '厳霜' ? 'On' : it.value}</em><div><b>${fxLabel(it, R)}${it.e.max ? tx('（最大）', ' (max)') : ''}${it.st === 'part' ? `<i>${tx('一部に乗る', 'Partial')}</i>` : ''}</b><p>${d}${tx('。', '.')}</p></div></div>`;
+  };
+  return `<div class="fxs"><h4 class="fxh">${withNote ? tx('バフ一覧', 'Buffs') : tx('乗る効果', 'Active effects')}<small>${on.length}</small></h4>${on.map(li).join('') || `<p class="fxnote">${tx('乗る効果はありません。', 'No active effects.')}</p>`}`
+    + (off.length ? `<h4 class="fxh off">${tx('乗らない効果', 'Inactive effects')}<small>${off.length}</small></h4>${off.map(li).join('')}` : '')
+    + (R.missing.length ? `<p class="fxnote">${tx(`${R.missing.map(nm).join('と')}は実装前のため、渡す効果を計算に入れていません。`, `${joinEn(R.missing.map(nm))} ${R.missing.length > 1 ? "aren't" : "isn't"} released yet, so their effects aren't counted.`)}</p>` : '')
+    + `<p class="fxnote">${tx('終奏の「次の登場キャラ」は、サブと回復・支援からはメインに、メインからはほかの2人に渡るとして計算しています。「最大」とある値は、共鳴効率やスタックの条件を満たしたときの値です。', 'Outro effects for "the next Resonator" are counted as going from the Sub DPS and Support to the Main DPS, and from the Main DPS to the other two. Values marked "max" assume the Energy Regen or stack conditions are met.')}</p></div>`;
+}
+function giveText(g, e){
+  if(EN()){
+    const to = ENEMY_KIND(e.kind) || /耐性ダウン$/.test(e.kind) ? 'Enemy' : ({next:'Next Resonator', team:'Whole team', others:`Everyone but ${nm(g)}`}[e.to] || '');
+    const kind = e.kind === '異常効果の上限' ? (e.targets.length > 2 ? 'Max Negative Status stacks' : `Max ${e.targets.map(anomEn).join(' & ')} stacks`) : kindEn(e.kind);
+    const te = [fromOf(e), e.sec ? `${e.sec}s` : '', e.keep === false ? 'ends on swap' : ''].filter(Boolean).join(', ');
+    const head = e.kind === '結霜効果を厳霜効果に強化' ? "Allies' Glacio Chafe becomes enhanced" : `${to}: ${kind} ${e.max ? 'up to ' : ''}${valOf(e)}`;
+    return `<b>${head}</b> (${te})${e.note_en ? `. ${e.note_en}` : ''}`;
+  }
+  const to = ENEMY_KIND(e.kind) ? '敵' : ({next:'次の登場キャラ', team:'チーム全員', others:`${nm(g)}以外の全員`}[e.to] || '');
+  const kind = e.kind === '異常効果の上限' ? `${e.targets.length > 2 ? '異常効果' : e.targets.join('と')}の上限` : e.kind === 'ダメージアップ' ? '与ダメージ' : e.kind;
+  const t = [fromOf(e), e.sec ? `${e.sec}秒` : '', e.keep === false ? '交代で消える' : ''].filter(Boolean).join('、');
+  const head = e.kind === '結霜効果を厳霜効果に強化' ? '味方が付ける結霜効果が厳霜効果になる' : `${to}の${kind}　${e.max ? '最大' : ''}${valOf(e)}`;
+  return `<b>${head}</b>（${t}）${e.note ? `。${e.note}` : ''}`;
+}
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2200);
+}
+const keyOf = row => row.filter(Boolean).slice().sort().join(',');
+const noteOf = row => {
+  const k = keyOf(row);
+  if(!row.every(Boolean)) return null;
+  if(NOTES[k]) return EN() && NOTES_EN[k] ? Object.assign({title:'', big:[]}, NOTES_EN[k], STAGE_EN[k]) : Object.assign({title:'', big:[]}, NOTES[k], STAGE[k]);
+  return HAS_WD ? genNote(row) : null;
+};
+const pad2 = n => String(n).padStart(2,'0');
+const colorOf = id => id ? elVar(byId[id]) : 'var(--el-none)';
+const lacks = id => !!id && !byId[id].have;
+const NOT_OWNED = () => tx('迎えていない', 'Not owned');
+
+const FX = { wipeMs:900, heroMs:780, flyMs:720, countMs:700, sweepPeak:.5 };
+const MOTION_KEY = 'wuwa_stage_motion_v1';
+const OS_RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let RM = (() => { try { const v = localStorage.getItem(MOTION_KEY); if(v === 'calm') return true; if(v === 'full') return false; } catch(e){} return OS_RM; })();
+function applyMotion(){
+  document.documentElement.classList.toggle('calm', RM);
+  document.documentElement.classList.toggle('full', !RM);
+  document.querySelectorAll('[data-mo]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.mo === 'calm') === RM)));
+}
+function setMotion(calm){
+  RM = calm;
+  try { localStorage.setItem(MOTION_KEY, calm ? 'calm' : 'full'); } catch(e){}
+  if(calm) document.getAnimations().forEach(a => { try { a.finish(); } catch(e){} });
+  applyMotion();
+}
+applyMotion();
+const EASE = 'cubic-bezier(.16,1,.3,1)';
+const anim = (el, kf, o) => el.animate(kf, RM ? {...o, duration:0, delay:0} : o);
+const sleep = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
+function countUp(el, str, instant){
+  const m = /^(\+?)([\d.]+)(%?)$/.exec(str);
+  if(!m){ el.textContent = str; el.classList.add('q'); return; }
+  el.classList.remove('q');
+  const to = +m[2], dec = (m[2].split('.')[1] || '').length, t0 = performance.now(), dur = (RM || instant) ? 0 : FX.countMs;
+  const step = now => {
+    const k = dur ? Math.min(1, (now - t0)/dur) : 1, e = 1 - Math.pow(1-k, 3);
+    el.textContent = m[1] + (to*e).toFixed(dec) + m[3];
+    if(k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const PORT_W = 430;
+let PORT = false, BOOTED = false, portSig = '';
+function fit(){
+  const de = document.documentElement, vw = Math.min(innerWidth, de.clientWidth || innerWidth), vh = Math.min(innerHeight, de.clientHeight || innerHeight);
+  const port = vw < vh * .8;
+  if(port){
+    const k = Math.min(vw / PORT_W, 1.6), H = Math.max(640, Math.round(vh / k)), ph = Math.max(220, Math.min(470, H - 500));
+    app.style.width = PORT_W + 'px'; app.style.height = H + 'px';
+    app.style.setProperty('--ah', H + 'px'); app.style.setProperty('--ph', ph + 'px');
+    app.style.transform = `translate(${(vw - PORT_W*k)/2}px,0) scale(${k})`;
+  } else {
+    app.style.width = ''; app.style.height = '';
+    const k = Math.min(vw/1280, vh/720);
+    app.style.transform = `translate(${(vw-1280*k)/2}px,${(vh-720*k)/2}px) scale(${k})`;
+  }
+  const changed = port !== PORT;
+  PORT = port; app.classList.toggle('port', port);
+  const sig = port + ',' + app.style.height;
+  if(BOOTED && sig !== portSig){
+    if(changed){ closeHand(); closeTMenu(); dockSig = ''; showTeam(team, 'none'); }
+    else placeAll($('#layA'));
+  }
+  portSig = sig;
+}
+addEventListener('resize', fit); fit();
+function lrect(el){
+  const a = app.getBoundingClientRect(), r = el.getBoundingClientRect(), k = a.width / app.offsetWidth;
+  return { x:(r.left - a.left) / k, y:(r.top - a.top) / k, w:r.width / k, h:r.height / k };
+}
+
+const FADE_UP = () => [{opacity:0, transform:'translateY(40px)'}, {opacity:1, transform:'none'}];
+const FROM_R  = d => () => [{opacity:0, transform:`translateX(${d}px)`}, {opacity:1, transform:'none'}];
+async function swapIn(el, html, delay, enter, mode, ver){
+  const quiet = mode === 'none' || RM;
+  if(!quiet && el.innerHTML.trim()){
+    await anim(el, [{opacity:1, transform:'none'}, {opacity:0, transform:'translateY(-14px)'}], {duration:170, easing:'ease-in', fill:'forwards'}).finished;
+    if(ver !== rv) return false;
+  }
+  el.getAnimations().forEach(a => a.cancel());
+  el.style.setProperty('--c', 'inherit'); void getComputedStyle(el).getPropertyValue('--c'); el.style.removeProperty('--c');
+  el.innerHTML = html; placeAll(el);
+  if(!quiet) [...el.children].forEach((c,i) => anim(c, enter(i), {duration:620, delay:delay + i*90, easing:EASE, fill:'backwards'}));
+  return true;
+}
+function heroEl(id){
+  const el = document.createElement('div');
+  el.className = 'A-hero';
+  if(id){ el.classList.add('ph'); el.dataset.c = id; el.dataset.z = 1; el.dataset.fy = .27; if(lacks(id)) el.classList.add('grey'); }
+  else { el.classList.add('well'); el.innerHTML = `<span><i></i>${tx('メインを選ぶ', 'Choose Main DPS')}</span>`; }
+  el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', tx('メインを選ぶ', 'Choose Main DPS'));
+  el.onclick = () => openHand(0);
+  return el;
+}
+function setHero(id, mode){
+  const box = $('#aHeroes'), prev = [...box.querySelectorAll('.A-hero:not(.out)')];
+  const el = heroEl(id); box.appendChild(el); if(id) placePic(el);
+  const moving = (mode === 'switch') && !RM;
+  prev.forEach(p => {
+    p.classList.add('out');
+    if(!moving) p.remove();
+    else anim(p, [{transform:'none', opacity:1}, {transform:'translateX(-200px)', opacity:0}], {duration:520, easing:'cubic-bezier(.6,0,.8,.4)', fill:'forwards'}).finished.then(() => p.remove());
+  });
+  if(moving){
+    anim($('#aWipe'), [{transform:'translateX(1500px)'}, {transform:'translateX(-760px)'}], {duration:FX.wipeMs, easing:'cubic-bezier(.7,0,.3,1)'});
+    anim(el, [{transform:'translateX(240px)', opacity:0}, {transform:'none', opacity:1}], {duration:FX.heroMs, delay:300, easing:EASE, fill:'backwards'});
+  }
+}
+function nameHTML(row){
+  const id = row[0];
+  const stTag = row.some(lacks) ? `<span class="st wait">${tx('まだ迎えていない共鳴者がいます', "Includes Resonators you don't own")}</span>` : '';
+  const pair = (a, b) => tx(`${nm(a)}と${nm(b)}`, `${nm(a)} & ${nm(b)}`);
+  const pairs = HAS_WD ? pairReasons(row).map(x => pair(x.a, x.b)) : [];
+  if(!HAS_WD) for(let i=0;i<3;i++) for(let j=i+1;j<3;j++) if(isMate(row[i], row[j])) pairs.push(pair(row[i], row[j]));
+  const foot = pairs.length ? `<div class="syn">${tx('相性が良い組み合わせ　', 'Good pairs: ')}${pairs.join(tx('、', ', '))}</div>` : '';
+  if(!id) return `${stTag ? `<div>${stTag}</div>` : ''}${foot}`;
+  const c = byId[id], nmc = nm(id), n = nmc.length;
+  const fs = PORT ? (EN() ? Math.max(30, Math.min(58, Math.floor(390 / (n * .6)))) : n <= 3 ? 58 : n <= 4 ? 52 : n <= 5 ? 46 : 38)
+    : EN() ? Math.max(52, Math.min(92, Math.floor(560 / (n * .6)))) : n <= 3 ? 92 : n <= 4 ? 84 : n <= 5 ? 76 : 64;
+  return `<b style="font-size:${fs}px">${nmc}</b><div><span>${EN() ? `Main DPS · ${elName(c)}${c.weapon ? ' · ' + wpName(c) : ''}` : `メイン　${elName(c)}${c.weapon ? '・' + c.weapon : ''}`}</span>${stTag}</div>${foot}`;
+}
+function subInner(row, s){
+  const id = row[s];
+  if(!id) return `<div class="sw"><i></i>${tx(`${SLOT_LABELS[s]}を選ぶ`, `Choose ${SLOT_LABELS[s]}`)}</div>`;
+  return `<div class="ph${lacks(id)?' grey':''}" data-c="${id}" data-z="1.35" data-fy=".34"></div><span class="role">${SLOT_LABELS[s]}</span>`
+    + (lacks(id) ? `<i>${NOT_OWNED()}</i>` : '') + `<b>${nm(id)}</b>`;
+}
+function setSub(s, mode, delay){
+  const el = $('#aSub' + s), row = teams[team];
+  el.classList.toggle('well', !row[s]);
+  el.style.setProperty('--sc', row[s] ? elVar(byId[row[s]]) : 'transparent');
+  el.innerHTML = subInner(row, s); placeAll(el);
+  if(mode !== 'none' && !RM) anim(el, [{opacity:0, transform:'translateY(60px)', clipPath:'polygon(12% 100%,100% 100%,88% 100%,0 100%)'}, {opacity:1, transform:'none', clipPath:'polygon(12% 0,100% 0,88% 100%,0 100%)'}], {duration:620, delay:delay||0, easing:EASE, fill:'backwards'});
+}
+const WIKI_TEAMS = {};
+Object.values(WD).forEach(d => (d.wiki_teams || []).forEach(t => {
+  const ids = t.members.map(m => NAME_ID[m]);
+  if(ids.some(x => !x)) return;
+  const k = ids.slice().sort().join(',');
+  (WIKI_TEAMS[k] = WIKI_TEAMS[k] || []).push(Object.assign({ page:d.name, key:k }, t));
+}));
+const wikiOf = row => row.every(Boolean) ? (WIKI_TEAMS[keyOf(row)] || []).slice().sort((x, y) => (y.page === byId[row[0]].name) - (x.page === byId[row[0]].name)) : [];
+const uniq = a => [...new Set(a)];
+const pageEn = p => p === '編成集・キャラの役割' ? 'Team guide' : NAME_ID[p] ? nm(NAME_ID[p]) : TERMS[p] ? TERMS[p].en : p;
+function pairReasons(row){
+  const out = [];
+  for(let i=0;i<3;i++) for(let j=i+1;j<3;j++){
+    const a = row[i], b = row[j];
+    if(!a || !b || a === b) continue;
+    const why = [];
+    [[a,b],[b,a]].forEach(([x,y]) => { const m = ((WD[x] || {}).mates || []).find(m => m.name === byId[y].name); if(m) why.push({ page:byId[x].name, why:mateWhyText(x, y) }); });
+    if(why.length || isMate(a, b)) out.push({ a, b, why });
+  }
+  return out;
+}
+function wikiTeamsHTML(w){
+  if(!w.length) return '';
+  return `<div class="wk"><h4 class="fxh">${tx('編成・役割', 'Teams & Roles')}<small>${w.length}</small></h4>`
+    + w.map(t0 => {
+      const e = EN() && t0.en, t = e ? Object.assign({}, t0, e) : t0;
+      const page = EN() ? pageEn(t.page) + ' page' : `${t.page}のページ`;
+      const mod = t.modality && !t.where.includes(t.modality) ? (EN() ? `, ${e ? t.modality : termEn(t.modality)} modality` : `、${t.modality}のモダリティ`) : '';
+      return `<div class="pt"><b>${page}<small>${t.where}${mod}</small></b><p>${t.why}${t.figure ? `<span class="fig">${t.figure}</span>` : ''}</p></div>`;
+    }).join('')
+    + `</div>`;
+}
+function pairsHTML(row){
+  const pr = pairReasons(row);
+  return `<div class="wk"><h4 class="fxh">${tx('2人組の相性', 'Pair synergy')}<small>${pr.length}</small></h4>`
+    + (pr.length ? pr.map(x => `<div class="pt"><b>${tx(`${nm(x.a)}と${nm(x.b)}`, `${nm(x.a)} & ${nm(x.b)}`)}</b>${x.why.length ? x.why.map(y => `<p><small>${EN() ? `${pageEn(y.page)} page` : `${y.page}のページ`}</small>${y.why}</p>`).join('') : `<p>${tx('鳴潮Wikiが、相性の良い相手に挙げています。', 'The Japanese wiki lists them as good partners.')}</p>`}</div>`).join('')
+      : `<p class="fxnote">${tx('この中には、相性が挙がっている2人組がありません。', 'No listed pairs among these Resonators.')}</p>`)
+    + `</div>`;
+}
+
+const partsOf = id => (WD[id] && WD[id].memo_parts) || null;
+const fillIn = (t, m) => t.replace(/\{(\w+)\}/g, (_, k) => m[k] || '');
+const because = w => w + (/[いうくすつぬふむゆるぐぶ]$/.test(w) ? 'ので' : 'なので');
+const joinTo = a => a.length === 2 ? a.join('と') : a.join('、');
+const NODATA = id => {
+  const line = WD[id] && WD[id].role_text;
+  if(!line) return `${nm(id)}は実装前のため、性能は未確認です。`;
+  const t = line.split('。')[0];
+  return `${nm(id)}は、${t}${/[るすくぐむぶぬつういた]$/.test(t) ? 'キャラです' : 'です'}。`;
+};
+const APPLY_KINDS = ['結霜効果','虚滅効果','風蝕効果','電磁効果','騒光効果','斉爆効果','震撃協和','密集協和','ハック'];
+const applyName = x => x === 'ハック' ? 'ハック・オフセット' : /効果$/.test(x) ? x : x + 'のオフセット';
+const toMain = (it, m) => it.st !== 'off' && it.recv.includes(m);
+
+function strongHead(it, R){
+  const g = nm(it.g), e = it.e, v = it.value, mx = e.max ? '最大' : '', sec = e.sec ? `${e.sec}秒、` : '';
+  if(it.want) return `${g}の固有スキル「${it.want.name}」が${it.lv}段階目になり、${g}の${e.kind}が${v}上がる`;
+  const src = `${g}の${fromOf(e)}で、`;
+  const k = e.kind; let m;
+  if(k === '異常効果の上限') return `${src}敵の${kindText(it)}が${sec}${v.replace('+', '')}つ増える`;
+  if((m = /^(.+)耐性ダウン$/.exec(k))) return `${src}敵の${m[1]}耐性が${sec}${mx}${v}下がる`;
+  if(k === '防御ダウン') return `${src}敵の防御力が${sec}${mx}${v}下がる`;
+  if(k === '防御無視') return `${src}${toText(it, R)}が敵の防御力を${sec}${v}無視する`;
+  return `${src}${fxLabel(it, R)}が${sec}${mx}${v}上がる`;
+}
+function strongBody(it){
+  const out = [], t = it.want ? it.want.text : it.e.text;
+  if(t) out.push(t); else if(it.e.note) out.push(`${fxSource(it)}。${it.e.note}。`);
+  if(it.want){
+    const who = (it.lv > it.who.length ? [it.g] : []).concat(it.who);
+    out.push(`この編成で条件を満たすキャラは、${joinTo(who.map(nm))}の${it.lv}人です。`);
+    if(it.more) out.push(it.more.replace(/になる$/, 'になります') + '。');
+  }
+  if(it.bonusOf) out.push(`条件を満たすので、${it.bonusOf}が${it.value}に上がります。`);
+  if(it.st === 'part' && it.why) out.push(`ただし、${because(it.why)}、一部にしか乗りません。`);
+  return out.join('');
+}
+function genAim(row){
+  const [m, a, b] = row, pm = partsOf(m), s = [pm ? pm.as_main : NODATA(m)];
+  [a, b].forEach(x => { const p = partsOf(x); s.push(p ? p.as_partner : NODATA(x)); });
+  APPLY_KINDS.forEach(x => {
+    const who = row.filter(id => doesApply(id, x, row));
+    if(who.length >= 2) s.push(`${who.length === 3 ? '3人とも' : joinTo(who.map(nm)) + 'の2人が'}${applyName(x)}を付けます。`);
+  });
+  return s.join('');
+}
+function orderPlan(row, R){
+  const m = row[0];
+  const info = [row[1], row[2]].map((p, i) => {
+    const o = (partsOf(p) || {}).order;
+    const nx = R.items.filter(it => it.g === p && it.e.to === 'next');
+    const nextOn = nx.filter(it => toMain(it, m)), nextOff = nx.filter(it => !toMain(it, m));
+    let when = 'any', why = '';
+    if(o && o.when === 'first' && (!o.if_on || R.items.some(it => it.g === p && it.e.kind === o.if_on && toMain(it, m)))){ when = 'first'; why = o.why; }
+    else if(nextOn.length) when = 'before_main';
+    return { p, i, when, why, nextOn, nextOff };
+  });
+  const rank = { first:0, any:1, before_main:2 };
+  const score = x => x.nextOn.length * 1000 + x.nextOn.reduce((t, it) => t + (pctOf(it.value) || 0), 0);
+  const seq = info.slice().sort((x, y) => (rank[x.when] - rank[y.when]) || (x.when === 'before_main' ? score(x) - score(y) : x.i - y.i));
+  return { m, info, seq };
+}
+function genOrder(row, R){
+  const { m, info, seq } = orderPlan(row, R), M = nm(m);
+  const [A, B] = seq, NA = nm(A.p), NB = nm(B.p);
+  const kinds = list => joinTo(uniq(list.map(it => kindText(it))));
+  const s = [`${NA}、${NB}、${M}の順に出します。`];
+  if(A.when === 'first') s.push(fillIn(A.why, { main:M, next:NB }));
+  if(A.when === 'first' && B.when === 'first') s.push(`${NB}も最初に出したい共鳴者なので、2人の効果をどちらも最大にする順番はありません。${NB}を先に出す場合は、次のとおりです。${fillIn(B.why, { main:M, next:NA })}`);
+  const bm = seq.filter(x => x.when === 'before_main');
+  if(bm.length === 2) s.push(`${NA}と${NB}の終奏の効果は、どちらも次に出たキャラだけに付きます。${M}が受け取れるのは直前に出た1人の分なので、ここでは${NB}を直前にしています。計算では、2人の分をどちらも${M}に乗るものとして数えています。`);
+  else if(bm.length === 1){ const x = bm[0]; s.push(`${nm(x.p)}の終奏の${kinds(x.nextOn)}の効果は、次に出たキャラだけに付く${x.nextOn.some(it => it.e.keep === false) ? 'うえ、交代すると消える' : ''}ので、${nm(x.p)}を${M}の直前に出します。`); }
+  const free = info.filter(x => x.when === 'any' && x.nextOff.length);
+  const fixed = A.when === 'first';
+  free.forEach(x => s.push(fixed ? `${nm(x.p)}の終奏の${kinds(x.nextOff)}の効果は、${M}に乗りません。` : `${nm(x.p)}の終奏の${kinds(x.nextOff)}の効果は${M}に乗らないので、${nm(x.p)}を出す順番に決まりはありません。`));
+  if(A.when === 'any' && B.when === 'any' && !free.length) s.push(`${NA}と${NB}の効果は、出す順番で変わらないので、2人の順番は入れ替えても構いません。`);
+  return s.join('');
+}
+function genMemo(row, R, w, said){
+  const m = row[0], s = [];
+  if(w.length) s.push(`鳴潮Wikiの${joinTo(uniq(w.map(t => t.page)))}のページは、この3人を編成として挙げています。`
+    + w.filter(t => t.figure).map(t => `${t.page}のページの数字は${t.figure}です。`).join(''));
+  const off = R.items.filter(it => it.st === 'off' && !said.has(it) && it.all.includes(m)).sort((a, b) => ((a.g === m) - (b.g === m)) || fxSort(a, b));
+  off.slice(0, 2).forEach(it => s.push(`${nm(it.g)}の${fromOf(it.e)}の${kindText(it)}${isNaN(pctOf(it.value)) ? '' : it.value}は、${because(it.why)}、乗りません。`));
+  if(off.length > 2) s.push(`ほかに${off.length - 2}つの効果が乗りません。下の計算に理由を並べています。`);
+  const pm = partsOf(m);
+  const tip = t => typeof t === 'string' ? t : (t.unless && row.some(id => nm(id) === t.unless) ? '' : t.text);
+  if(pm) s.push(...pm.tips_main.map(tip));
+  row.forEach(id => { const p = partsOf(id); if(p) s.push(...p.tips.map(tip)); });
+  if(R.missing.length) s.push(`${joinTo(R.missing.map(nm))}は実装前のため、渡す効果を計算に入れていません。`);
+  const none = row.filter(lacks).map(nm);
+  if(none.length) s.push(`${joinTo(none)}は、選んだ手持ちにいません。`);
+  return s.filter(Boolean).join('');
+}
+function genNote(row){ return EN() ? genNoteEn(row) : genNoteJa(row); }
+
+const partsEn = id => (WEN[id] && WEN[id].memo_parts) || null;
+const NODATA_EN = id => {
+  const r = WEN[id] && WEN[id].role_text;
+  if(!r) return `${nm(id)} isn't released yet, so the kit is unknown.`;
+  const t = r.split('. ')[0].replace(/\.$/, '');
+  return `${nm(id)} is ${t.charAt(0).toLowerCase() + t.slice(1)}.`;
+};
+const applyNameEn = x => x === 'ハック' ? 'Hack Shifting' : /効果$/.test(x) ? anomEn(x) : `${termEn(x)} Shifting`;
+const plS = (n, one, many) => n === 1 ? one : many;
+function genAimEn(row){
+  const [m, a, b] = row, pm = partsEn(m), s = [pm ? pm.as_main : NODATA_EN(m)];
+  [a, b].forEach(x => { const p = partsEn(x); s.push(p ? p.as_partner : NODATA_EN(x)); });
+  APPLY_KINDS.forEach(x => {
+    const who = row.filter(id => doesApply(id, x, row));
+    if(who.length >= 2) s.push(`${who.length === 3 ? 'All three' : `${joinEn(who.map(nm))} both`} apply ${applyNameEn(x)}.`);
+  });
+  return s.join(' ');
+}
+function strongHeadEn(it, R){
+  const g = nm(it.g), e = it.e, v = it.value, mx = e.max ? 'up to ' : '', sec = e.sec ? ` for ${e.sec}s` : '';
+  if(it.want) return `${g}'s Inherent Skill reaches stage ${it.lv}, raising ${g}'s ${kindEn(e.kind)} by ${v}`;
+  const src = `${g}'s ${fromOf(e)}`;
+  const k = e.kind; let m;
+  if(k === '異常効果の上限') return `${src} raises the enemy's ${kindText(it)} by ${v.replace('+', '')}${sec}`;
+  if((m = /^(.+)耐性ダウン$/.exec(k))) return `${src} lowers the enemy's ${termEn(m[1])} RES by ${mx}${v}${sec}`;
+  if(k === '防御ダウン') return `${src} lowers the enemy's DEF by ${mx}${v}${sec}`;
+  if(k === '防御無視') return `${src} lets ${toText(it, R)} ignore ${v} of the enemy's DEF${sec}`;
+  const who = toText(it, R), lab = who === 'Team' ? `the whole team's ${kindText(it)}` : who === 'Enemy' ? `the ${kindText(it)} enemies take` : fxLabel(it, R);
+  return `${src} raises ${lab} by ${mx}${v}${sec}`;
+}
+function strongBodyEn(it){
+  const out = [], t = it.want ? it.want.text_en : it.e.text_en;
+  if(t) out.push(t); else if(it.e.note_en) out.push(`${fxSource(it)}. ${it.e.note_en}.`);
+  if(it.want){
+    const who = (it.lv > it.who.length ? [it.g] : []).concat(it.who);
+    out.push(`On this team, ${it.lv} Resonator${it.lv === 1 ? '' : 's'} meet${it.lv === 1 ? 's' : ''} the condition: ${joinEn(who.map(nm))}.`);
+    if(it.more) out.push(it.more + '.');
+  }
+  if(it.bonusOf) out.push(`The condition is met, so ${it.bonusOf} rises to ${it.value}.`);
+  if(it.st === 'part' && it.why) out.push(`However, it only partly applies: ${it.why}.`);
+  return out.join(' ');
+}
+function genOrderEn(row, R){
+  const { m, info, seq } = orderPlan(row, R), M = nm(m);
+  const [A, B] = seq, NA = nm(A.p), NB = nm(B.p);
+  const kinds = list => joinEn(uniq(list.map(it => kindText(it))));
+  const boost = list => `${kinds(list)} ${plS(uniq(list.map(it => kindText(it))).length, 'boost', 'boosts')}`;
+  const why = x => (partsEn(x.p) || {}).order_why || '';
+  const s = [`Bring out ${NA}, then ${NB}, then ${M}.`];
+  if(A.when === 'first') s.push(fillIn(why(A), { main:M, next:NB }));
+  if(A.when === 'first' && B.when === 'first') s.push(`${NB} also wants to go first, so no order maxes both of their effects. If ${NB} goes first: ${fillIn(why(B), { main:M, next:NA })}`);
+  const bm = seq.filter(x => x.when === 'before_main');
+  if(bm.length === 2) s.push(`The Outro Skill effects of ${NA} and ${NB} both go only to the next Resonator. ${M} can only receive them from the one who swaps in right before, so ${NB} goes right before here. The calculation counts both as applying to ${M}.`);
+  else if(bm.length === 1){
+    const x = bm[0], one = uniq(x.nextOn.map(it => kindText(it))).length === 1;
+    s.push(`The ${boost(x.nextOn)} from ${nm(x.p)}'s Outro Skill ${one ? 'goes' : 'go'} only to the next Resonator${x.nextOn.some(it => it.e.keep === false) ? ` and ${one ? 'ends' : 'end'} on swap` : ''}, so ${nm(x.p)} goes right before ${M}.`);
+  }
+  const free = info.filter(x => x.when === 'any' && x.nextOff.length);
+  const fixed = A.when === 'first';
+  free.forEach(x => {
+    const one = uniq(x.nextOff.map(it => kindText(it))).length === 1;
+    s.push(`The ${boost(x.nextOff)} from ${nm(x.p)}'s Outro Skill ${one ? "doesn't" : "don't"} apply to ${M}${fixed ? '.' : `, so ${nm(x.p)} can go at any point.`}`);
+  });
+  if(A.when === 'any' && B.when === 'any' && !free.length) s.push(`The effects of ${NA} and ${NB} don't depend on order, so the two can swap places.`);
+  return s.join(' ');
+}
+function genMemoEn(row, R, w, said){
+  const m = row[0], s = [];
+  if(w.length){
+    const pages = uniq(w.map(t => pageEn(t.page)));
+    s.push(`The ${joinEn(pages)} ${plS(pages.length, 'page lists', 'pages list')} these three as a team.`
+      + w.filter(t => t.figure).map(t => ` The figure on the ${pageEn(t.page)} page is ${(t.en && t.en.figure) || t.figure}.`).join(''));
+  }
+  const off = R.items.filter(it => it.st === 'off' && !said.has(it) && it.all.includes(m)).sort((a, b) => ((a.g === m) - (b.g === m)) || fxSort(a, b));
+  off.slice(0, 2).forEach(it => s.push(`${nm(it.g)}'s ${fromOf(it.e)} ${kindText(it)}${isNaN(pctOf(it.value)) ? '' : ' ' + it.value} doesn't apply: ${it.why}.`));
+  if(off.length > 2) s.push(`${off.length - 2} more ${plS(off.length - 2, "effect doesn't", "effects don't")} apply. The calculation below lists why.`);
+  const pm = partsOf(m), pe = partsEn(m);
+  const tips = (ja, en) => (ja || []).map((t, i) => typeof t !== 'string' && t.unless && row.some(id => byId[id].name === t.unless) ? '' : (en || [])[i] || '');
+  if(pm && pe) s.push(...tips(pm.tips_main, pe.tips_main));
+  row.forEach(id => { const p = partsOf(id), e = partsEn(id); if(p && e) s.push(...tips(p.tips, e.tips)); });
+  if(R.missing.length) s.push(`${joinEn(R.missing.map(nm))} ${R.missing.length > 1 ? "aren't" : "isn't"} released yet, so their effects aren't counted.`);
+  const none = row.filter(lacks).map(nm);
+  if(none.length) s.push(`${joinEn(none)} ${none.length > 1 ? 'are' : 'is'} not in your roster.`);
+  return s.filter(Boolean).join(' ');
+}
+function genNoteEn(row){
+  const m = row[0], R = synergy(row), top = synTop(R), w = wikiOf(row);
+  const others = [row[1], row[2]].map(nm), k = R.items.filter(it => it.g !== m && toMain(it, m)).length;
+  const said = new Set(R.items.filter(it => it.e.to === 'next' && it.g !== m && !toMain(it, m)));
+  const order = genOrderEn(row, R), first = order.slice(0, order.indexOf('.') + 1);
+  const s1 = k ? `${k} ${plS(k, 'effect', 'effects')} from ${others.join(' and ')} ${plS(k, 'applies', 'apply')} to ${nm(m)}.` : `No effects from ${others.join(' and ')} apply to ${nm(m)}.`;
+  return {
+    gen:true, title:`${nm(m)} team`, big:synBig(R),
+    lead:s1 + (s1.length + first.length <= 100 ? ' ' + first : ''),
+    aim:genAimEn(row),
+    points:top.map(it => ({ h:strongHeadEn(it, R), d:strongBodyEn(it) })),
+    order, memo:genMemoEn(row, R, w, said)
+  };
+}
+function genNoteJa(row){
+  const m = row[0], R = synergy(row), top = synTop(R), w = wikiOf(row);
+  const others = [row[1], row[2]].map(nm), k = R.items.filter(it => it.g !== m && toMain(it, m)).length;
+  const said = new Set(R.items.filter(it => it.e.to === 'next' && it.g !== m && !toMain(it, m)));
+  const order = genOrder(row, R), first = order.slice(0, order.indexOf('。') + 1);
+  const s1 = k ? `${joinTo(others)}から、${nm(m)}に${k}つの効果が乗る編成です。` : `${joinTo(others)}の効果は、${nm(m)}に乗りません。`;
+  return {
+    gen:true, title:`${nm(m)}の編成`, big:synBig(R),
+    lead:s1 + (s1.length + first.length <= 58 ? first : ''),
+    aim:genAim(row),
+    points:top.map(it => ({ h:strongHead(it, R), d:strongBody(it) })),
+    order, memo:genMemo(row, R, w, said)
+  };
+}
+const countText = c => `${c.on}つの効果が乗り、${c.off ? c.off + 'つが乗りません' : '乗らない効果はありません'}`;
+function titleHTML(row){
+  const n = noteOf(row), ids = row.filter(Boolean), w = HAS_WD ? wikiOf(row) : [];
+  let h, p;
+  const auto = !n && ids.length >= 2 && HAS_WD;
+  const teamName = () => row[0] ? tx(`${nm(row[0])}の編成`, `${nm(row[0])} team`) : tx(`編成${team+1}`, `Team ${team+1}`);
+  if(n){ h = n.title; p = n.gen ? n.lead : n.aim; }
+  else if(auto){ h = teamName(); p = tx('あと1人入れると、この3人のメモを組み立てます。', 'Add one more to build a memo for these three.'); }
+  else if(ids.length === 3){ h = teamName(); p = tx('データを読み込めなかったので、この3人のメモを組み立てられません。', "Couldn't load the data, so no memo can be built for these three."); }
+  else if(ids.length){ h = teamName(); p = tx('枠を押すと手札が開き、共鳴者を選べます。', 'Click a slot to open the hand and choose a Resonator.'); }
+  else { h = tx('空いている編成', 'Empty team'); p = tx('メインの立ち絵の場所を押すと手札が開き、共鳴者を選べます。', 'Click the main portrait area to open the hand and choose a Resonator.'); }
+  const nb = n || auto ? `<button class="nbtn" id="nbtn">${tx('詳細解説', 'Breakdown')}</button>` : '';
+  const tw = EN() ? h.length * .56 : [...h].length, fs = PORT ? (tw <= 14 ? 21 : 18) : tw <= 15 ? 28 : tw <= 17.5 ? 24 : 22;
+  return `<h2 style="font-size:${fs}px">${h}</h2><p>${p}</p><div class="t-row">${nb}<span class="t-sp"></span>${toolsHTML(row)}</div>`;
+}
+const isNum = v => /^\+?[\d.]+%?$/.test(v);
+function ptsHTML(row){
+  const n = noteOf(row), ids = row.filter(Boolean);
+  const big = n ? n.big : (ids.length === 3 && HAS_WD ? synBig(synergy(row)) : null);
+  if(big && big.length) return big.map(b => `<div class="A-pt"><em data-v="${b[0]}" class="${isNum(b[0])?'':'q'}">${isNum(b[0]) ? '' : b[0]}</em><span>${b[1]}<small>${b[2]}</small></span></div>`).join('');
+  const sgo = ids.length < 3 && canSuggest(row) ? `<div><button class="tbtn sgo" id="sgo">${IC_SUG}${tx('おすすめ編成から選ぶ', 'Pick from suggestions')}</button></div>` : '';
+  return `<div class="A-empty">${ids.length === 3 ? (HAS_WD ? tx('この3人の間では、数字で示せる効果が乗りません。', 'No numeric effects apply among these three.') : tx('データを読み込めなかったので、強みの数字は出ません。', "Couldn't load the data, so no numbers are shown.")) : tx(`あと${3 - ids.length}人で3人そろいます。3人そろうと、強みの数字が出ます。`, `${3 - ids.length} more to complete the team. Numbers appear once all three are set.`)}${sgo}</div>`;
+}
+function runCounts(delay, instant){
+  $('#aPts').querySelectorAll('em[data-v]').forEach((em,i) => {
+    if(!isNum(em.dataset.v)) return;
+    setTimeout(() => countUp(em, em.dataset.v, instant), (RM || instant) ? 0 : delay + i*90);
+  });
+}
+const IC_IMG = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></g></svg>';
+const IC_SUG = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="currentColor"/></svg>';
+const canSuggest = row => !!row[0] && HAS_WD && !!synOf(row[0]);
+const IC_DOTS = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></svg>';
+function toolsHTML(row){
+  return (canSuggest(row) ? `<button class="tbtn" id="tSug">${IC_SUG}${tx('おすすめ編成', 'Suggestions')}</button>` : '')
+    + (row[0] ? `<button class="tbtn" id="tShot">${IC_IMG}${tx('画像にする', 'Make an image')}</button>` : '')
+    + `<span class="t-more"><button class="tdots" id="tMore" aria-label="${tx('編成の操作', 'Team actions')}" aria-haspopup="menu" aria-expanded="false">${IC_DOTS}</button>`
+    + `<span class="tmenu" id="tMenu" role="menu">`
+    + `<button role="menuitem" id="tUp"${team === 0 ? ' disabled' : ''}>${tx('前へ移す', 'Move earlier')}</button>`
+    + `<button role="menuitem" id="tDown"${team >= teams.length - 1 ? ' disabled' : ''}>${tx('後ろへ移す', 'Move later')}</button>`
+    + `<button role="menuitem" id="tDel" class="danger">${tx('この編成を消す', 'Delete this team')}</button></span></span>`;
+}
+function closeTMenu(){ const m = $('#tMenu'); if(m){ m.classList.remove('on'); $('#tMore').setAttribute('aria-expanded', 'false'); } }
+function bindTitle(){
+  const b = $('#nbtn'); if(b) b.onclick = openNote;
+  const sh = $('#tShot'); if(sh) sh.onclick = () => openShot('team');
+  const sg = $('#tSug'); if(sg) sg.onclick = openSuggest;
+  const more = $('#tMore'); if(!more) return;
+  more.onclick = e => { e.stopPropagation(); const on = !$('#tMenu').classList.contains('on'); $('#tMenu').classList.toggle('on', on); more.setAttribute('aria-expanded', String(on)); };
+  $('#tUp').onclick = () => { closeTMenu(); moveTeam(-1); };
+  $('#tDown').onclick = () => { closeTMenu(); moveTeam(1); };
+  $('#tDel').onclick = () => { closeTMenu(); delTeam(); };
+}
+
+function showTeam(k, mode){
+  mode = mode || 'switch';
+  team = k; const row = teams[k], ver = ++rv;
+  app.style.setProperty('--c', colorOf(row[0]));
+  closeNote(); renderDock();
+  setHero(row[0], mode);
+  const d0 = mode === 'switch' ? 320 : 60;
+  swapIn($('#aName'), nameHTML(row), d0, FADE_UP, mode, ver);
+  const no = $('#aNo'); no.textContent = pad2(k+1);
+  if(mode !== 'none') anim(no, [{transform:'translateY(110%)'}, {transform:'none'}], {duration:620, delay:d0, easing:EASE, fill:'backwards'});
+  swapIn($('#aTitle'), titleHTML(row), d0+60, FROM_R(40), mode, ver).then(ok => ok && bindTitle());
+  setSub(1, mode, d0+120); setSub(2, mode, d0+210);
+  swapIn($('#aPts'), ptsHTML(row), d0+260, FROM_R(70), mode, ver).then(ok => ok && runCounts(d0+260, mode === 'none'));
+}
+function applyChanges(before, s){
+  const row = teams[team], ver = ++rv;
+  app.style.setProperty('--c', colorOf(row[0]));
+  renderDock();
+  if(before[0] !== row[0]) setHero(row[0], 'switch');
+  [1,2].forEach(x => { if(before[x] !== row[x]) setSub(x, 'enter', x === s ? 0 : 140); });
+  if(s !== 0 && before[s] !== row[s] && row[s]) landFx(s);
+  swapIn($('#aName'), nameHTML(row), before[0] !== row[0] ? 320 : 0, FADE_UP, 'enter', ver);
+  swapIn($('#aTitle'), titleHTML(row), 80, FROM_R(40), 'enter', ver).then(ok => ok && bindTitle());
+  if(keyOf(before) !== keyOf(row) || before.every(Boolean) !== row.every(Boolean))
+    swapIn($('#aPts'), ptsHTML(row), 160, FROM_R(70), 'enter', ver).then(ok => ok && runCounts(160));
+}
+function landFx(s){
+  const r = PORT ? lrect($('#aSub' + s)) : null;
+  const cx = r ? r.x + r.w/2 : 660 + (s-1)*216 + 100, cy = r ? r.y + r.h/2 : 214 + 118, b = document.createElement('div');
+  b.className = 'burst'; Object.assign(b.style, {left:(cx-130)+'px', top:(cy-130)+'px', width:'260px', height:'260px'});
+  $('#layA').appendChild(b);
+  anim(b, [{transform:'scale(.3)', opacity:1}, {transform:'scale(1.5)', opacity:0}], {duration:720, easing:'cubic-bezier(.2,.7,.3,1)'}).finished.then(() => b.remove());
+  const sw = PORT ? [-240, 520] : [600, 1300];
+  anim($('#sweepA'), [{transform:`translateX(${sw[0]}px) skewX(-18deg)`, opacity:0}, {opacity:FX.sweepPeak, offset:.3}, {transform:`translateX(${sw[1]}px) skewX(-18deg)`, opacity:0}], {duration:820, easing:'cubic-bezier(.4,0,.2,1)'});
+}
+
+let dockSig = '';
+function renderDock(){
+  const d = $('#aDock'), sig = teams.map(r => r[0] || '-').join(',');
+  if(sig === dockSig && d.firstChild){
+    d.querySelectorAll('.dchip[data-k]').forEach(b => b.classList.toggle('on', +b.dataset.k === team));
+    return;
+  }
+  dockSig = sig;
+  d.innerHTML = teams.map((r,i) => `<button class="dchip${i===team?' on':''}" data-k="${i}" aria-label="${tx(`編成${i+1}`, `Team ${i+1}`)}"><span class="ic${r[0]?'':' none'}" style="${r[0] && IMG[r[0]] ? `background-image:url(${IMG[r[0]].icon})` : ''}"></span>${pad2(i+1)}<b>${r[0] ? nm(r[0]) : tx('空き', 'Empty')}</b></button>`).join('')
+    + `<button class="dchip add" id="addRow" aria-label="${tx('編成を足す', 'Add team')}" title="${teams.length >= MAX_TEAMS ? tx(`編成は${MAX_TEAMS}まで作れます`, `Up to ${MAX_TEAMS} teams`) : tx('編成を足す', 'Add team')}" ${teams.length >= MAX_TEAMS ? 'disabled' : ''}>＋</button>`;
+  d.querySelectorAll('.dchip[data-k]').forEach(b => b.onclick = () => { if(+b.dataset.k !== team) showTeam(+b.dataset.k); });
+  $('#addRow').onclick = () => { if(teams.length < MAX_TEAMS){ teams.push([null,null,null]); showTeam(teams.length - 1); } };
+}
+
+const SG_MAX = 3;
+const sustains = id => { const t = (synOf(id) || {traits:[]}).traits; return byId[id].role === 'support' || t.includes('回復') || t.includes('シールドを付与'); };
+function sgEval(row){
+  const R = synergy(row), m = row[0], ps = row.slice(1).filter(Boolean);
+  const on = R.items.filter(it => it.st !== 'off');
+  return { R, row,
+    toM: on.filter(it => (it.toMain && it.g !== m) || (it.want && it.g === m && it.who.length)).length,
+    team: on.filter(it => it.recv.some(r => r !== it.g)).length,
+    off: R.items.length - on.length,
+    heal: (k => k === 1 ? 2 : k > 1 ? 1 : 0)(row.filter(Boolean).filter(sustains).length),
+    mains: ps.filter(id => byId[id].role === 'main').length };
+}
+const sgCmp = (a, b) => (b.heal - a.heal) || (b.toM - a.toM) || (a.mains - b.mains) || (b.team - a.team) || (a.off - b.off);
+function sgOrder(m, a, b){
+  if(sustains(a) !== sustains(b)) return sustains(a) ? [m, b, a] : [m, a, b];
+  if((byId[a].role === 'support') !== (byId[b].role === 'support')) return byId[a].role === 'support' ? [m, b, a] : [m, a, b];
+  return [m, a, b];
+}
+function suggest(m){
+  if(!HAS_WD || !m || !synOf(m)) return [];
+  const pool = HAND().map(c => c.id).filter(id => id !== m && synOf(id) && !(isRover(m) && isRover(id)));
+  const own = new Set(pool), out = [], seen = new Set();
+  const ok = (a, b) => a !== b && !(isRover(a) && isRover(b));
+  const push = x => { const k = keyOf(x.row); if(seen.has(k) || out.length >= SG_MAX) return; seen.add(k); out.push(x); };
+  const mn = byId[m].name, wk = [];
+  Object.values(WIKI_TEAMS).forEach(L => L.forEach(t => {
+    if(t.members[0] !== mn) return;
+    const ids = t.members.map(x => NAME_ID[x]);
+    if(ids.slice(1).every(id => own.has(id)) && ok(ids[1], ids[2])) wk.push(Object.assign(sgEval(ids), {kind:'wiki', t}));
+  }));
+  wk.sort((a, b) => ((b.t.page === mn) - (a.t.page === mn)) || sgCmp(a, b)).forEach(push);
+  if(out.length >= SG_MAX) return out;
+  const duoCmp = (a, b) => (b.toM - a.toM) || (a.mains - b.mains) || (b.team - a.team) || (a.off - b.off);
+  const duo = pool.map(id => sgEval([m, id, null])).sort(duoCmp).map(x => x.row[1]);
+  const cand = uniq(duo.slice(0, 14).concat(duo.filter(sustains).slice(0, 6)));
+  const used = () => new Set(out.flatMap(x => x.row.slice(1)));
+  const fresh = x => { const u = used(); return x.row.slice(1).every(id => !u.has(id)); };
+  const mt = pool.filter(p => isMate(m, p)).map(p => ({ p, L:cand.filter(q => q !== p && ok(p, q)).map(q => Object.assign(sgEval(sgOrder(m, p, q)), {kind:'mate', p, q})).sort(sgCmp) })).filter(y => y.L.length);
+  mt.sort((a, b) => sgCmp(a.L[0], b.L[0]));
+  mt.forEach(y => { const x = y.L.find(fresh); if(x) push(x); });
+  mt.forEach(y => push(y.L[0]));
+  if(out.length >= SG_MAX) return out;
+  const all = [];
+  cand.forEach((a, i) => cand.slice(i + 1).forEach(b => { if(ok(a, b)) all.push(Object.assign(sgEval(sgOrder(m, a, b)), {kind:'calc'})); }));
+  all.sort(sgCmp);
+  all.forEach(x => { if(fresh(x)) push(x); });
+  all.forEach(push);
+  return out;
+}
+const SG_KIND = { wiki:['編成例', 'Team example'], mate:['相性の良い2人組から', 'From a good pair'], calc:['効果の計算から', 'From the calculation'] };
+function sgWhy(x){
+  const m = x.row[0];
+  if(x.kind === 'wiki'){
+    const t = x.t, e = EN() && t.en ? Object.assign({}, t, t.en) : t;
+    return EN() ? `The ${pageEn(t.page)} page lists this as a ${nm(m)} team (${e.where}).`
+      : `${t.page === '編成集・キャラの役割' ? '「編成集・キャラの役割」' : t.page}のページが、${nm(m)}をメインにした編成に挙げています（${t.where}）。`;
+  }
+  const guard = !sustains(m) && x.row.slice(1).filter(sustains).length === 1 ? x.row.slice(1).find(sustains) : null;
+  if(x.kind === 'mate'){
+    const pageOf = y => ((WD[m] || {}).mates || []).some(z => z.name === byId[y].name) ? m : y;
+    const ms = x.row.slice(1).filter(y => y === x.p || isMate(m, y)), mine = ms.filter(y => pageOf(y) === m);
+    const said = (mine.length ? [EN() ? `The ${nm(m)} page lists ${joinEn(mine.map(nm))} as ${mine.length > 1 ? 'good partners' : 'a good partner'}.` : `${nm(m)}のページが、${joinTo(mine.map(nm))}を相性の良い相手に挙げています。`] : [])
+      .concat(ms.filter(y => pageOf(y) !== m).map(y => EN() ? `The ${nm(y)} page lists ${nm(m)} as a good partner.` : `${nm(y)}のページが、${nm(m)}を相性の良い相手に挙げています。`));
+    if(ms.includes(x.q)) return said.join(EN() ? ' ' : '');
+    const among = guard === x.q;
+    return said.join(EN() ? ' ' : '') + (EN() ? ` The calculation picked ${nm(x.q)} as the third member${among ? ' from Resonators who heal or shield' : ''}.`
+      : `3人目の${nm(x.q)}は、${among ? '回復かシールドで味方を守れる共鳴者から、' : ''}計算で選びました。`);
+  }
+  return EN() ? `In the calculation, this combination adds many effects to ${nm(m)}${guard ? `, with ${nm(guard)} to heal or shield` : ''}.`
+    : `計算で、${nm(m)}に乗る効果が多い組み合わせです。${guard ? `${nm(guard)}が回復かシールドで味方を守ります。` : ''}`;
+}
+let SG = [];
+function openSuggest(){
+  const row = teams[team], m = row[0]; if(!canSuggest(row)) return;
+  closeMenu(); closeTMenu(); closeHand();
+  SG = suggest(m);
+  const u = usage(), cur = keyOf(row);
+  const mem = (id, i) => {
+    const away = i === 0 ? [] : (u[id] || []).filter(r => r !== team);
+    return `<div class="sg-m"><i class="ic" style="--ec:${elVar(byId[id])};${IMG[id] ? `background-image:url(${IMG[id].icon})` : ''}"></i><span><b>${nm(id)}</b><small>${SLOT_LABELS[i]}${away.length ? `<br><i>${tx(`編成${away[0] + 1}から移す`, `From team ${away[0] + 1}`)}</i>` : ''}</small></span></div>`;
+  };
+  const card = (x, i) => {
+    const big = synBig(x.R), same = keyOf(x.row) === cur && row.every(Boolean);
+    return `<div class="sg" style="--mc:${elVar(byId[x.row[1]])}"><div class="sg-h"><em>${pad2(i + 1)}</em><b>${tx(...SG_KIND[x.kind])}</b></div>`
+      + `<div class="sg-mem">${x.row.map(mem).join('')}</div>`
+      + `<p class="sg-why">${sgWhy(x)}</p>`
+      + (big.length ? `<ul class="sg-fx">${big.map(b => `<li><em>${b[0]}</em><span>${b[1]}<small>${b[2]}</small></span></li>`).join('')}</ul>` : '')
+      + `<button class="tbtn sg-use" data-i="${i}"${same ? ' disabled' : ''}>${same ? tx('いまの編成', 'Current team') : tx('この編成にする', 'Use this team')}</button></div>`;
+  };
+  const aim = tx(`${nm(m)}をメインにした編成を、${ROSTER ? '迎えた共鳴者' : '全員'}から3つまで出します。鳴潮Wikiのページが挙げる編成、相性の良い2人組、効果の計算の順に並べます。`,
+      `Up to three ${nm(m)} teams from ${ROSTER ? 'the Resonators you own' : 'all Resonators'}, in this order: teams listed on wiki pages, good pairs, then the effect calculation.`)
+    + (ROSTER ? '' : tx('手持ちを選ぶと、迎えた共鳴者だけで組みます。', ' Choose your roster to use only your own.'));
+  $('#npanel').innerHTML = `<button class="nclose" id="nclose">${tx('閉じる', 'Close')}</button><h3>${tx('おすすめ編成', 'Suggested teams')}</h3><p class="aim">${aim}</p>`
+    + (SG.length ? SG.map(card).join('') : `<p class="fxnote">${tx(`迎えた共鳴者が足りないので、${nm(m)}と組める編成がありません。`, `You don't own enough Resonators to build a team with ${nm(m)}.`)}</p>`);
+  $('#npanel').dataset.mode = 'sg';
+  $('#nclose').onclick = closeNote;
+  $('#npanel').querySelectorAll('.sg-use').forEach(b => b.onclick = () => useSuggest(+b.dataset.i));
+  $('#npanel').scrollTop = 0;
+  $('#npanel').classList.add('on');
+}
+function useSuggest(i){
+  const x = SG[i]; if(!x || busy || teams[team][0] !== x.row[0]) return;
+  const before = teams[team].slice();
+  place(x.row[1], {r:team, s:1}); place(x.row[2], {r:team, s:2});
+  closeNote(); applyChanges(before, 1);
+  toast(tx('おすすめの編成にしました', 'Applied the suggested team'));
+}
+$('#aPts').addEventListener('click', e => { if(e.target.closest('#sgo')) openSuggest(); });
+
+function openNote(){
+  const row = teams[team], n = noteOf(row), ids = row.filter(Boolean), w = HAS_WD ? wikiOf(row) : [];
+  if(!n && !(ids.length >= 2 && HAS_WD)) return;
+  let h = `<button class="nclose" id="nclose">${tx('閉じる', 'Close')}</button>`;
+  if(n) h += `<h3>${n.title}</h3><p class="aim">${n.aim}</p>`
+    + n.points.map(p => `<div class="pt"><b>${p.h}</b><p>${p.d}</p></div>`).join('')
+    + `<div class="foot">${n.order ? `<div><b>${tx('出す順番', 'Rotation')}</b><p>${n.order}</p></div>` : ''}${n.memo ? `<div><b>${tx('補足', 'Notes')}</b><p>${n.memo}</p></div>` : ''}</div>`
+    + wikiTeamsHTML(w) + (n.gen ? pairsHTML(row) : '');
+  else { const c = synCount(synergy(row)); h += `<h3>${row[0] ? tx(`${nm(row[0])}の編成`, `${nm(row[0])} team`) : tx(`編成${team+1}`, `Team ${team+1}`)}</h3><p class="aim">${tx(`あと1人入れると、この3人のメモを組み立てます。いまの2人について、相性の理由と、効果の表からの計算を並べます。計算では${countText(c)}。`, `Add one more to build a memo for these three. Below are the pair synergy and the effect calculation for the current two. ${c.on} effect${c.on === 1 ? '' : 's'} apply and ${c.off} ${c.off === 1 ? 'does' : 'do'} not.`)}</p>`
+    + pairsHTML(row); }
+  $('#npanel').innerHTML = h + synPanelHTML(row, true);
+  $('#npanel').dataset.mode = 'note';
+  $('#nclose').onclick = closeNote;
+  $('#npanel').scrollTop = 0;
+  $('#npanel').classList.add('on');
+}
+function closeNote(){ $('#npanel').classList.remove('on'); }
+
+function moveTeam(d){
+  const k = team + d; if(k < 0 || k >= teams.length) return;
+  [teams[k], teams[team]] = [teams[team], teams[k]];
+  dockSig = ''; showTeam(k, 'none');
+  anim($('#aNo'), [{transform:`translateY(${d < 0 ? 110 : -110}%)`}, {transform:'none'}], {duration:520, easing:EASE});
+}
+function delTeam(){
+  const ids = teams[team].filter(Boolean);
+  if(ids.length && !confirm(tx(`編成${team + 1}（${ids.map(nm).join('、')}）を消しますか？`, `Delete team ${team + 1} (${ids.map(nm).join(', ')})?`))) return;
+  teams.splice(team, 1);
+  if(!teams.length) teams.push([null,null,null]);
+  dockSig = ''; showTeam(Math.min(team, teams.length - 1));
+  toast(tx('編成を消しました', 'Team deleted'));
+}
+
+const SLOT_GEO = [
+  {cx:300, cy:330, s:2.4, poly:'0,0 620,0 484,720 0,720'},
+  {cx:760, cy:332, s:236/158, poly:'684,214 860,214 836,450 660,450'},
+  {cx:976, cy:332, s:236/158, poly:'900,214 1076,214 1052,450 876,450'}
+];
+let handIds = [], handEls = {}, handGain = {};
+function gainOf(id){
+  const row = teams[team], s = pick.s;
+  if(!HAS_WD || !synOf(id) || row[s] === id) return null;
+  const w = row.slice(), j = w.indexOf(id);
+  if(j >= 0) w[j] = row[s];
+  w[s] = id;
+  const b = w.slice(); b[s] = null;
+  const B = synergy(b), W = synergy(w), was = new Map(B.items.map(it => [it.key, it]));
+  const better = it => {
+    const o = was.get(it.key); if(!o) return true;
+    if(it.want) return it.lv > o.lv;
+    return o.st === 'off' || it.recv.filter(r => r !== id).length > o.recv.length;
+  };
+  const got = W.items.filter(it => it.st !== 'off' && better(it) && it.recv.some(r => r !== id)).sort(fxSort);
+  const recvd = W.items.filter(it => it.st !== 'off' && (
+    (it.recv.includes(id) && it.g !== id && !ENEMY_KIND(it.e.kind)) || (it.want && it.g === id) ||
+    (it.g !== id && (was.get(it.key) || {}).st === 'off'))).sort(fxSort);
+  const lost = W.items.filter(it => it.st === 'off' && it.g === id);
+  return {W, got, recvd, lost, n:s === 0 ? recvd.length : got.length};
+}
+const isRover = id => !!id && id.startsWith('rover_');
+const roverIn = () => pick ? teams[team].find((x,i) => i !== pick.s && isRover(x)) : null;
+function handList(){
+  const row = teams[team], s = pick.s, others = row.filter((x,i) => x && i !== s), rov = roverIn();
+  const list = (ROSTER && pf.all ? ALL : HAND()).filter(c => (pf.el === 'all' || c.el === pf.el) && !(rov && isRover(c.id) && c.id !== rov));
+  handGain = Object.fromEntries(list.map(c => [c.id, gainOf(c.id)]));
+  const score = c => others.some(o => isMate(o, c.id)) ? 0 : 1;
+  return list.sort((a,b) => (lacks(a.id) - lacks(b.id)) || score(a) - score(b) || relOf(a) - relOf(b)).map(c => c.id);
+}
+function gainHTML(id){
+  const g = handGain[id]; if(!g || !(pick.s === 0 ? g.recvd : g.got).length) return '';
+  const cnt = k => tx(`${k}つ`, String(k)), effs = k => tx('乗る効果', k === 1 ? 'effect' : 'effects');
+  if(pick.s === 0) return g.recvd.length && teams[team].some((x,i) => x && i !== 0) ? `<div class="gain"><em>${cnt(g.recvd.length)}</em><span>${effs(g.recvd.length)}</span></div>` : '';
+  const top = g.got.find(it => !isNaN(pctOf(it.value))) || g.got[0], more = g.got.length - 1;
+  const num = !isNaN(pctOf(top.value));
+  return `<div class="gain"><em>${num ? top.value : cnt(g.got.length)}</em><span>${num ? kindText(top) + (more > 0 ? tx(`、ほか${more}つ`, `, +${more}`) : '') : effs(g.got.length)}</span></div>`;
+}
+const hinfo = () => (PORT ? tx('カードの数字は、その共鳴者を入れたときに乗る効果です。', 'The number on each card is the effect that Resonator adds.') : tx('カードに触れると、その共鳴者を入れたときに乗る効果が出ます。', 'Hover a card to see the effects that Resonator adds.'))
+  + tx('金色の枠と「相性◎」は、鳴潮Wikiが相性の良い相手に挙げている共鳴者です。', ' A gold frame and ◎ mark partners listed on the Japanese wiki.')
+  + (ROSTER ? '' : tx('「手持ちを選ぶ」で迎えた共鳴者を選ぶと、手札がその共鳴者だけになります。', ' Choose your roster to see only your own.'))
+  + (roverIn() ? tx(`漂泊者は1つの編成に1人だけ入れられるので、${nm(roverIn())}のほかの形態は手札に出していません。`, ` Only one Rover fits in a team, so the other forms of ${nm(roverIn())} are hidden.`) : '');
+const PREV_AT = [{x:300, y:150}, {x:760, y:78}, {x:976, y:78}];
+function showPrev(id){
+  const el = $('#hPrev'), g = handGain[id], s = pick && pick.s, row = teams[team];
+  if(!g || s == null || (s === 0 && !row.some((x,i) => x && i !== 0))){ el.classList.remove('on'); return; }
+  const L = s === 0 ? g.recvd : g.got, c = byId[id];
+  let html, off = false;
+  if(L.length){
+    const top = L.find(it => !isNaN(pctOf(it.value))) || L[0];
+    const pl = k => k === 1 ? '' : 's';
+    html = s === 0
+      ? `<em>${tx(`${L.length}つ`, L.length)}</em><span>${tx(`${nm(id)}に乗る効果`, `effect${pl(L.length)} on ${nm(id)}`)}</span><small>${fxLabel(top, g.W)}${isNaN(pctOf(top.value)) ? '' : ' ' + top.value}${L.length > 1 ? tx('など', ', and more') : ''}</small>`
+      : `<em>${isNaN(pctOf(top.value)) ? tx(`${L.length}つ`, L.length) : top.value}</em><span>${isNaN(pctOf(top.value)) ? tx('乗る効果', `effect${pl(L.length)}`) : fxLabel(top, g.W)}</span>${L.length > 1 ? `<small>${tx(`ほかに${L.length - 1}つの効果が乗る`, `+${L.length - 1} more effect${pl(L.length - 1)}`)}</small>` : ''}`;
+  } else if(g.lost.length){
+    const x = g.lost[0]; off = true;
+    html = `<em>${x.value}</em><span>${tx(`${fxLabel(x, g.W)}は乗らない`, `${fxLabel(x, g.W)}: inactive`)}</span><small>${x.why}</small>`;
+  } else html = `<em>${tx('0つ', '0')}</em><span>${tx('新しく乗る効果はない', 'No new effects')}</span>`;
+  const mw = mateWhy(id);
+  if(mw) html += `<small class="mt">${mw}</small>`;
+  el.style.setProperty('--pc', off ? '#4b535c' : elVar(c));
+  el.style.left = PREV_AT[s].x + 'px'; el.style.top = PREV_AT[s].y + 'px';
+  el.innerHTML = `<div class="pv">${html}</div>`;
+  el.classList.toggle('off', off);
+  el.classList.add('on');
+}
+const hidePrev = () => $('#hPrev').classList.remove('on');
+function mateOf(id){
+  if(!pick) return null;
+  const others = teams[team].filter((x,i) => x && i !== pick.s && x !== id);
+  for(const o of others){
+    if(((WD[o] || {}).mates || []).some(m => m.name === byId[id].name)) return { page:o, other:id };
+    if(((WD[id] || {}).mates || []).some(m => m.name === byId[o].name)) return { page:id, other:o };
+    if(isMate(o, id)) return { page:o, other:id };
+  }
+  return null;
+}
+function mateWhy(id){
+  const m = mateOf(id); if(!m) return '';
+  return tx(`相性◎　${nm(m.page)}のページが、${nm(m.other)}を相性の良い相手に挙げています`, `Good pair: the ${nm(m.page)} page lists ${nm(m.other)} as a partner`);
+}
+function infoOf(id){
+  const c = byId[id], g = handGain[id];
+  const N = nm(id);
+  if(!HAS_WD) return tx('データを読み込めなかったので、乗る効果を計算できません。', "Couldn't load the data, so effects can't be calculated.");
+  if(!synOf(id)) return tx(`${N}は実装前なので、効果の表がまだありません。`, `${N} isn't released yet, so there is no effect table.`);
+  if(!g) return tx(`${N}は、いまこの枠に入っています。`, `${N} is already in this slot.`);
+  const L = pick.s === 0 ? g.recvd : g.got;
+  const on = L.slice(0, 3).map(it => `<b>${fxLabel(it, g.W)}${isNaN(pctOf(it.value)) ? '' : ' ' + it.value}</b>`);
+  let t = EN()
+    ? (on.length ? `${pick.s === 0 ? `With ${N} as main DPS` : `Adding ${N}`}: ${on.join(', ')}${L.length > 3 ? ', and more' : ''}.` : `Adding ${N} brings no new effects.`)
+    : (on.length ? `${N}を${pick.s === 0 ? 'メインにすると' : '入れると'}、${on.join('、')}${L.length > 3 ? 'など' : ''}が乗ります。` : `${N}を入れても、新しく乗る効果はありません。`);
+  if(g.lost.length) t += tx(`${fxLabel(g.lost[0], g.W)}は乗りません（${g.lost[0].why}）。`, ` ${fxLabel(g.lost[0], g.W)} is inactive (${g.lost[0].why}).`);
+  return t;
+}
+let HAND_ROWS = 2;
+const ROW_GEO = { 2:{ys:[478, 628], bend:60, rot:16}, 3:{ys:[452, 552, 652], bend:40, rot:12} };
+function cardPos(i, n){
+  if(n > 34){
+    const G = ROW_GEO[HAND_ROWS], per = Math.ceil(n / HAND_ROWS), r = Math.floor(i / per), j = i - r * per, m = Math.min(per, n - r * per);
+    const t = m > 1 ? j/(m-1) - .5 : 0, spread = Math.min(1150, (m-1) * 86);
+    return {cx: 640 + t*spread, cy: G.ys[r] + t*t*G.bend, rot: t*G.rot};
+  }
+  const t = n > 1 ? i/(n-1) - .5 : 0, spread = Math.min(1150, (n-1) * 86);
+  return {cx: 640 + t*spread, cy: 624 + t*t*90, rot: t*24};
+}
+function renderHandHead(){
+  $('#hTitle').innerHTML = `<small>TEAM ${pad2(team+1)}</small>${tx(`${SLOT_LABELS[pick.s]}を選ぶ`, `Choose ${SLOT_LABELS[pick.s]}`)}`;
+  const els = [['all', tx('すべての属性', 'All attributes')]].concat(Object.entries(EL).map(([k,v]) => [k, tx(v[0], termEn(v[0]))]));
+  $('#hChips').innerHTML = els.map(([k,l]) => `<button class="chip ${k!=='all'?'elc':''}" style="${k!=='all'?`--c:var(${EL[k][1]})`:''}" data-el="${k}" aria-pressed="${pf.el===k}">${l}</button>`).join('')
+    + (ROSTER ? `<button class="chip" data-all aria-pressed="${pf.all}">${tx('まだ迎えていない共鳴者も出す', "Show Resonators you don't own")}</button>` : '')
+    + `<span class="h-sort">${tx('相性◎、実装日の新しい順に並べています', 'Sorted by ◎, then newest release')}</span>`;
+  $('#hChips').querySelectorAll('[data-el]').forEach(b => b.onclick = () => { pf.el = b.dataset.el; renderHandHead(); dealHand(true); });
+  const ab = $('#hChips').querySelector('[data-all]'); if(ab) ab.onclick = () => { pf.all = !pf.all; renderHandHead(); dealHand(true); };
+  $('#hClear').disabled = !teams[team][pick.s];
+}
+function cardHTML(id){
+  const c = byId[id], row = teams[team], s = pick.s, u = usage(), used = u[id] || [];
+  const others = row.filter((x,i) => x && i !== s);
+  const label = row[s] === id ? tx('この枠', 'This slot') : used.length ? tx('編成' + used.map(x => x+1).join('・'), 'Team ' + used.map(x => x+1).join('·')) : lacks(id) ? NOT_OWNED() : '';
+  return `<div class="hp ph" data-c="${id}" data-z="1.35" data-fy=".36"></div>${gainHTML(id)}<div class="hs"><b>${nm(id)}</b><span class="col">${mateOf(id) ? `<span class="u mt">${tx('相性◎', '◎')}</span>` : ''}${label ? `<span class="u${row[s]===id?' cur':''}">${label}</span>` : ''}</span></div>`;
+}
+function dealHand(quick){
+  const box = $('#hCards');
+  box.innerHTML = ''; handEls = {};
+  handIds = handList();
+  $('#hand').classList.toggle('two', handIds.length > 34);
+  $('#hand').classList.toggle('three', handIds.length > 34 && HAND_ROWS === 3);
+  const hits = $('#hHits'); hits.innerHTML = ''; liftId = null;
+  hits.onmouseleave = () => { setLift(null); $('#hInfo').innerHTML = hinfo(); hidePrev(); };
+
+  $('#hInfo').innerHTML = hinfo();
+  if(PORT){ const hh = $('.h-head'); box.style.top = (hh.offsetTop + hh.offsetHeight + 6) + 'px'; box.scrollTop = 0; } else box.style.top = '';
+  box.onmouseleave = () => { $('#hInfo').innerHTML = hinfo(); hidePrev(); };
+  if(!handIds.length){ box.innerHTML = `<p class="h-empty">${tx('条件に合う共鳴者がいません。', 'No Resonators match.')}</p>`; return; }
+  handIds.forEach((id,i) => {
+    const p = cardPos(i, handIds.length), el = document.createElement('div');
+    el.className = 'hcard' + (lacks(id) ? ' fut' : '') + (mateOf(id) ? ' pair' : '');
+    el.style.setProperty('--x', (p.cx - 59) + 'px'); el.style.setProperty('--y', (p.cy - 79) + 'px'); el.style.setProperty('--r', p.rot + 'deg');
+    el.style.setProperty('--cc', elVar(byId[id])); el.style.zIndex = i + 1;
+    el.innerHTML = cardHTML(id);
+    el.onclick = e => { e.stopPropagation(); pickChar(id); };
+    el.onmouseenter = () => { $('#hInfo').innerHTML = infoOf(id); showPrev(id); };
+    box.appendChild(el); placeAll(el); handEls[id] = el;
+    const hb = document.createElement('div');
+    hb.className = 'hhit'; hb.dataset.hit = id; hb.style.zIndex = i + 1;
+    ['--x', '--y', '--r'].forEach(k => hb.style.setProperty(k, el.style.getPropertyValue(k)));
+    hb.onclick = e => { e.stopPropagation(); setLift(null); pickChar(id); };
+    hb.onmouseenter = () => { setLift(id); $('#hInfo').innerHTML = infoOf(id); showPrev(id); };
+    hits.appendChild(hb);
+    anim(el, [{translate:'0 340px'}, {translate:'0 0'}], {duration:quick ? 420 : 620, delay:i*(quick ? 18 : 30)*Math.min(1, 32/handIds.length), easing:EASE, fill:'backwards'});
+  });
+}
+let liftId = null;
+function setLift(id){
+  if(liftId === id) return;
+  if(liftId && handEls[liftId]) handEls[liftId].classList.remove('lift');
+  liftId = id;
+  if(id && handEls[id]) handEls[id].classList.add('lift');
+}
+function openHand(s){
+  if(busy) return;
+  closeNote(); closeMenu(); closeTMenu(); pick = {s}; $('#toast').classList.remove('on');
+  const col = s === 0 ? 'var(--c)' : 'var(--c)';
+  $('#hTarget').innerHTML = `<polygon points="${SLOT_GEO[s].poly}" fill="none" stroke="#f4f6f8" stroke-width="8" stroke-linejoin="round"/>`;
+  renderHandHead(); dealHand(false);
+  $('#hand').classList.add('on');
+}
+function closeHand(){
+  if(!pick) return;
+  pick = null; $('#hand').classList.remove('on'); hidePrev(); setLift(null); $('#hHits').innerHTML = '';
+  const els = [...$('#hCards').children];
+  els.forEach((el,i) => anim(el, [{translate:'0 0', opacity:1}, {translate:'0 360px', opacity:.6}], {duration:360, delay:i*10, easing:'cubic-bezier(.5,0,.75,0)', fill:'forwards'}));
+  setTimeout(() => { if(!pick) $('#hCards').innerHTML = ''; }, RM ? 0 : 560);
+}
+function fly(id, from, to, fadeEnd){
+  const g = document.createElement('div');
+  g.className = 'flyer ph'; g.dataset.c = id; g.dataset.z = 1.35; g.dataset.fy = .33;
+  g.style.setProperty('--cc', elVar(byId[id]));
+  app.appendChild(g); placePic(g);
+  const lift = Math.max(120, Math.abs(to.cx - from.cx) * .3), kf = [];
+  for(let k = 0; k <= 12; k++){
+    const u = k/12, e = 1 - Math.pow(1-u, 2);
+    const x = from.cx + (to.cx - from.cx)*e, y = from.cy + (to.cy - from.cy)*e - Math.sin(Math.PI*u)*lift;
+    const r = from.rot + (to.rot - from.rot)*e, sc = from.s + (to.s - from.s)*e;
+    kf.push({transform:`translate(${x}px,${y}px) rotate(${r}deg) scale(${sc})`, opacity: fadeEnd && u > .7 ? 1 - (u - .7)/.3 : 1});
+  }
+  g.style.transform = kf[12].transform; g.style.opacity = kf[12].opacity;
+  return anim(g, kf, {duration:FX.flyMs, easing:'linear'}).finished.then(() => g.remove());
+}
+async function pickChar(id){
+  if(busy || !pick) return;
+  const s = pick.s, row = teams[team];
+  if(row[s] === id){ closeHand(); return; }
+  busy = true;
+  const i = handIds.indexOf(id), p = cardPos(i, handIds.length), before = row.slice();
+  let from = {cx:p.cx, cy:p.cy - 42, rot:p.rot, s:1.08}, g = SLOT_GEO[s];
+  if(PORT){
+    const c = lrect(handEls[id]), t = lrect(s === 0 ? ($('#aHeroes .A-hero:not(.out)') || $('#aHeroes')) : $('#aSub' + s));
+    from = {cx:c.x + c.w/2, cy:c.y + c.h/2, rot:0, s:c.w / 118};
+    g = s === 0 ? {cx:t.x + t.w/2, cy:t.y + t.h * .45, s:2} : {cx:t.x + t.w/2, cy:t.y + t.h/2, s:t.h / 158};
+  }
+  handEls[id].style.visibility = 'hidden';
+  closeHand();
+  const done = () => { place(id, {r:team, s}); applyChanges(before, s); toast(tx(`${nm(id)}を入れました`, `Added ${nm(id)}`)); };
+  if(s === 0){ setTimeout(done, RM ? 0 : FX.flyMs * .6); await fly(id, from, {cx:g.cx, cy:g.cy, rot:0, s:g.s}, true); }
+  else { await fly(id, from, {cx:g.cx, cy:g.cy, rot:0, s:g.s}, false); done(); }
+  busy = false;
+}
+function place(id, at){
+  let from = null;
+  teams.forEach((row,r) => row.forEach((x,s) => { if(x === id) from = {r,s}; }));
+  if(from){ const t = teams[at.r][at.s]; teams[at.r][at.s] = teams[from.r][from.s]; teams[from.r][from.s] = t; }
+  else teams[at.r][at.s] = id;
+}
+$('#aSub1').onclick = () => openHand(1);
+$('#aSub2').onclick = () => openHand(2);
+$('#hScrim').onclick = closeHand;
+$('#hClose').onclick = closeHand;
+$('#hRoster').onclick = () => { closeHand(); goView(true); if(!ROSTER) startSelect(); };
+$('#hClear').onclick = () => {
+  if(!pick) return;
+  const s = pick.s, before = teams[team].slice();
+  teams[team][s] = null; closeHand(); applyChanges(before, s);
+};
+
+
+function renderPresets(){
+  $('#preset').innerHTML = (presetKey === 'c' ? [`<option value="c">${tx('前回の続き', 'Where you left off')}</option>`] : []).concat(PRESETS.map((x,i) => `<option value="p${i}">${tx(x.name, x.en)}</option>`))
+    .concat(saved.map((x,i) => `<option value="s${i}">${tx('保存した編成', 'Saved:')} ${x.name}</option>`)).join('');
+  $('#preset').value = presetKey;
+  $('#delSaved').disabled = presetKey[0] !== 's';
+}
+function closeMenu(){ $('#menu').classList.remove('on'); }
+document.querySelectorAll('[data-mo]').forEach(b => b.onclick = () => {
+  const calm = b.dataset.mo === 'calm';
+  if(calm === RM) return;
+  setMotion(calm);
+  toast(calm ? tx('演出を控えめにしました。光の帯やカードの動きを止めます。', 'Motion reduced. Light sweeps and card flights are off.')
+             : tx('演出をありにしました。', 'Motion is on.'));
+});
+$('#mbtn').onclick = e => { e.stopPropagation(); closeLang(); $('#menu').classList.toggle('on'); };
+app.addEventListener('pointerdown', e => { if(!e.target.closest('#menu,#mbtn')) closeMenu(); if(!e.target.closest('#lang')) closeLang(); if(!e.target.closest('.t-more')) closeTMenu(); });
+
+const SOON = { zh:'即将推出', ko:'준비 중', es:'Próximamente' };
+function renderLang(){
+  $('#lcur').textContent = LANGS.find(l => l.k === LANG).label;
+  $('#lmenu').innerHTML = LANGS.map(l => `<button role="option" data-l="${l.k}" aria-selected="${l.k === LANG}"${l.soon ? ' disabled' : ''}><span>${l.label}</span>${l.soon ? `<small>${SOON[l.k]}</small>` : ''}</button>`).join('');
+  $('#lmenu').querySelectorAll('button:not(:disabled)').forEach(b => b.onclick = e => { e.stopPropagation(); setLang(b.dataset.l); });
+}
+function closeLang(){ $('#lmenu').classList.remove('on'); $('#lbtn').setAttribute('aria-expanded', 'false'); }
+$('#lbtn').onclick = e => {
+  e.stopPropagation(); closeMenu();
+  const on = !$('#lmenu').classList.contains('on');
+  $('#lmenu').classList.toggle('on', on); $('#lbtn').setAttribute('aria-expanded', String(on));
+};
+function applyStatic(){
+  document.querySelectorAll('[data-en]').forEach(el => {
+    if(el.dataset.ja == null) el.dataset.ja = el.innerHTML;
+    el.innerHTML = EN() ? el.dataset.en : el.dataset.ja;
+  });
+  document.querySelectorAll('[data-aria-en]').forEach(el => {
+    if(el.dataset.ariaJa == null) el.dataset.ariaJa = el.getAttribute('aria-label');
+    el.setAttribute('aria-label', EN() ? el.dataset.ariaEn : el.dataset.ariaJa);
+  });
+  document.documentElement.lang = LANG;
+  app.classList.toggle('en', EN());
+  $('#ver').textContent = tx(`${APP_NAME_JA} ${APP_VERSION}（ベータ版）　${UPDATED}更新`, `${APP_NAME_EN} ${APP_VERSION} (beta), updated ${UPDATED}`);
+  document.title = tx('鳴潮　編成舞台（ベータ版）', 'Wuthering Waves Team Stage (Beta)');
+  renderBeta();
+}
+function setLang(l){
+  closeLang();
+  if(l === LANG) return;
+  LANG = l; try { localStorage.setItem(LANG_KEY, l); } catch(e){}
+  const noteOn = $('#npanel').classList.contains('on'), sgOn = noteOn && $('#npanel').dataset.mode === 'sg';
+  applyStatic(); renderLang(); renderPresets(); closeHand(); dockSig = '';
+  if(app.classList.contains('roster')) renderRoster();
+  if($('#detail').classList.contains('on') && $('#dbox').dataset.id) openDetail($('#dbox').dataset.id);
+  else if($('#detail').classList.contains('on') && $('#dbox').dataset.about) openAbout();
+  showTeam(team, 'enter'); if(sgOn) openSuggest(); else if(noteOn) openNote();
+}
+$('#preset').onchange = e => {
+  if(presetKey === 'c' && !confirm(tx('前回の続きの編成を、選んだ編成に置き換えます。前回の続きを残すには、先にメニューの「この編成を保存」を押してください。置き換えますか？', 'This replaces the teams you left off with. To keep them, first choose "Save these teams" in the menu. Replace them?'))){ e.target.value = 'c'; return; }
+  presetKey = e.target.value; const i = +presetKey.slice(1);
+  teams = clone(presetKey[0] === 'p' ? PRESETS[i].teams : saved[i].teams);
+  renderPresets(); closeHand(); dockSig = '';
+  showTeam(0);
+};
+$('#saveBtn').onclick = () => {
+  closeMenu();
+  const d = new Date();
+  const name = prompt(tx('保存する名前を入れてください', 'Name for these teams'), tx(`${d.getMonth()+1}/${d.getDate()}の案`, `${d.getMonth()+1}/${d.getDate()} plan`));
+  if(!name) return;
+  saved.push({ name, teams: clone(teams) });
+  if(writeSaved()){ presetKey = 's' + (saved.length-1); renderPresets(); toast(tx('編成を保存しました', 'Teams saved')); }
+  else toast(tx('このブラウザでは保存できませんでした', "Couldn't save in this browser"));
+};
+$('#delSaved').onclick = () => {
+  closeMenu();
+  if(presetKey[0] !== 's') return;
+  saved.splice(+presetKey.slice(1), 1); writeSaved(); presetKey = 'p0'; teams = clone(PRESETS[0].teams);
+  renderPresets(); dockSig = ''; showTeam(0); toast(tx('保存した編成を消しました', 'Saved teams deleted'));
+};
+$('#copyBtn').onclick = async () => {
+  closeMenu();
+  const text = teams.map((row,r) => tx(`編成${r+1} `, `Team ${r+1}: `) + row.map((id,s) => `${SLOT_LABELS[s]} ${id ? nm(id) : tx('空き', 'Empty')}`).join(tx('／', ' / '))).join('\n');
+  try { await navigator.clipboard.writeText(text); toast(tx('編成をテキストでコピーしました', 'Copied teams as text')); }
+  catch(e){ toast(tx('コピーできませんでした', "Couldn't copy")); }
+};
+function goView(roster){
+  app.classList.toggle('roster', roster);
+  $('#goTeam').setAttribute('aria-pressed', !roster); $('#goRoster').setAttribute('aria-pressed', roster);
+  closeHand(); closeNote(); closeMenu();
+  if(roster){ renderRoster(); $('#vRoster').scrollTop = 0; }
+  else refreshAfterReg();
+}
+$('#goTeam').onclick = () => goView(false);
+$('#goRoster').onclick = () => goView(true);
+
+function renderFilters(){
+  const mk = (box, key, opts) => {
+    $(box).innerHTML = opts.map(([k,l,c]) => `<button class="chip ${c?'elc':''}" style="${c?`--c:var(${c})`:''}" data-k="${k}" aria-pressed="${rf[key]===k}">${l}</button>`).join('');
+    $(box).querySelectorAll('.chip').forEach(b => b.onclick = () => { rf[key] = b.dataset.k; renderRoster(); });
+  };
+  if(!ROSTER) rf.own = 'all';
+  mk('#f-own','own', ROSTER ? [['all',tx('すべて','All')],['have',tx('迎えている','Owned')],['none',tx('迎えていない','Not owned')]] : []);
+  mk('#f-role','role',[['all',tx('すべての役割','All roles')],['main',ROLE.main],['sub',ROLE.sub],['support',ROLE.support]]);
+  mk('#f-el','el',[['all',tx('すべての属性','All attributes')]].concat(Object.entries(EL).map(([k,v]) => [k, tx(v[0], termEn(v[0])), v[1]])));
+}
+function renderRoster(still){
+  renderFilters();
+  $('#grid').classList.toggle('still', !!still);
+  const list = ALL.filter(c =>
+    (rf.own==='all' || (rf.own==='have' ? c.have : !c.have)) &&
+    (rf.role==='all' || c.role===rf.role) &&
+    (rf.el==='all' || c.el===rf.el));
+  const nh = ALL.filter(c => c.have).length, nn = ALL.length - nh;
+  $('#rcount').textContent = (!ROSTER ? tx(`全${ALL.length}人`, `${ALL.length} Resonators`) : tx(`迎えている${nh}人、迎えていない${nn}人`, `Owned ${nh}, not owned ${nn}`)) + tx('・実装日の新しい順', ' · newest first');
+  renderRegbar(nh);
+  $('#grid').classList.toggle('regmode', !!ROSTER);
+  $('#grid').innerHTML = list.map((c,i) => {
+    const N = nameOf(c), own = ROSTER ? `<span class="own">${c.have ? tx('迎えている', 'Owned') + (SEQ[c.id] != null ? tx(`・${SEQ[c.id]}凸`, ` · S${SEQ[c.id]}`) : '') : tx('迎えていない', 'Not owned')}</span>` : '';
+    return `
+    <div class="rcard${c.have ? '' : ' none'}" role="button" tabindex="0" style="--c:${elVar(c)};--d:${Math.min(i,16)*0.03}s" data-id="${c.id}"${ROSTER ? ` aria-pressed="${c.have}"` : ''} aria-label="${ROSTER ? tx(`${N}。押すと迎えている、迎えていないが切り替わります`, `${N}. Press to toggle owned`) : tx(`${N}の詳細を開く`, `Open ${N}`)}">
+      <span class="pic" style="${picStyle(c.id, 1.45, .34, 4.2/3)}"></span>
+      <span class="top"><span class="stars-mini star${c.star}">${'★'.repeat(c.star)}</span><span class="tr">${own}<button class="ri" data-ri="${c.id}" aria-label="${tx(`${N}の詳細`, `${N} details`)}" title="${tx('詳細', 'Details')}">i</button></span></span>
+      <span class="bot"><b>${N}</b><span>${elName(c)}${c.weapon ? tx('・', ' · ') + wpName(c) : ''}　${ROLE[c.role]}</span></span>
+    </div>`; }).join('') || `<p class="empty-msg">${tx('条件に合う共鳴者がいません。', 'No Resonators match.')}</p>`;
+  const act = id => ROSTER ? toggleOwn(id) : openDetail(id);
+  document.querySelectorAll('#grid .rcard').forEach(b => {
+    b.onclick = () => act(b.dataset.id);
+    b.onkeydown = e => { if(e.target === b && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); act(b.dataset.id); } };
+  });
+  document.querySelectorAll('#grid .ri').forEach(b => b.onclick = e => { e.stopPropagation(); openDetail(b.dataset.ri); });
+}
+function startSelect(){
+  startRoster(); saveRoster(); applyRoster(); regDirty = true; dockSig = ''; renderRoster();
+  toast(tx('迎えた共鳴者を押してください', 'Tap the Resonators you own'));
+}
+function toggleOwn(id){
+  const r = ROSTER && ROSTER.chars[id];
+  const kb = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.id === id;
+  setReg(id, { st: r && r.st === 'own' ? 'none' : 'own' });
+  renderRoster(true);
+  if(kb){ const b = document.querySelector(`#grid .rcard[data-id="${id}"]`); if(b) b.focus(); }
+}
+function renderRegbar(nh){
+  $('#regbar').innerHTML = !ROSTER
+    ? `<p>${tx('まだ手持ちを選んでいません。いまは全員を迎えた共鳴者として扱っています。手持ちを選ぶと、手札に迎えた共鳴者だけが並びます。', "You haven't chosen your roster yet, so everyone counts as owned. Once you choose, the hand shows only the Resonators you own.")}</p>
+       <button class="pill" id="regStart">${tx('手持ちを選ぶ', 'Choose your roster')}</button>`
+    : `<p>${tx(`迎えた共鳴者は${nh}人です。カードを押すと、迎えている、迎えていないが切り替わります。凸数と武器は、右上の「i」から選べます（選ばなくても使えます）。`, `You own ${nh}. Press a card to toggle it. Set Sequence and weapon from the "i" button (optional).`)}</p>
+       <button class="pill ghost" id="regAll">${tx('全員を迎える', 'Own all')}</button>
+       <button class="pill ghost" id="regNone">${tx('全員を外す', 'Clear all')}</button>`;
+  if(!ROSTER){ $('#regStart').onclick = startSelect; return; }
+  $('#regAll').onclick = () => { setAll(true); renderRoster(); toast(tx('全員を迎えた共鳴者にしました', 'Marked everyone as owned')); };
+  $('#regNone').onclick = () => {
+    if(!confirm(tx('漂泊者のほかの共鳴者を、すべて「迎えていない」にしますか？', 'Mark everyone except Rover as not owned?'))) return;
+    setAll(false); renderRoster();
+  };
+}
+function regHTML(c){
+  const r = ROSTER ? ROSTER.chars[c.id] : null, st = !ROSTER ? null : r && r.st === 'own' ? 'own' : 'none';
+  const b = (k, v, l, on) => `<button class="chip" data-${k}="${v}" aria-pressed="${!!on}">${l}</button>`;
+  let h = `<div class="rrow"><span>${tx('手持ち', 'Roster')}</span>${b('st', 'own', tx('迎えている', 'Owned'), st === 'own')}${b('st', 'none', tx('迎えていない', 'Not owned'), st === 'none')}</div>`;
+  if(st === 'own') h += `<div class="rrow"><span>${tx('凸数', 'Sequence')}</span>${[0,1,2,3,4,5,6].map(k => b('seq', k, tx(k ? `${k}凸` : '無凸', `S${k}`), r.seq === k)).join('')}</div>`;
+  if(st === 'own' && WEAPON_FX[c.id]) h += `<label><input type="checkbox" data-wp${r.wp ? ' checked' : ''}>${tx(`${WEAPON_FX[c.id]}を調律ランク5で装備している`, 'Has the team-buff weapon at Rank 5')}</label>`;
+  const first = !ROSTER ? tx('まだ手持ちを選んでいません。ここで選ぶと、ほかの共鳴者は「迎えていない」から始まります（漂泊者は迎えている）。', "You haven't chosen your roster yet. Choosing here starts it, and everyone else starts as not owned (Rover is owned).") : '';
+  const opt = st === 'own' ? tx('凸数と武器は、選ばなくても使えます。選ぶと、凸の効果と武器の効果を計算に入れます。', ' Sequence and weapon are optional. Setting them adds those effects to the calculation.') : '';
+  return `<div class="mine reg">${h}<p class="hint">${first}${opt}${tx('登録は、このブラウザの中にだけ保存します。', ' Your roster is saved only in this browser.')}</p></div>`;
+}
+function wireReg(id){
+  const box = $('#dbox');
+  const again = () => { if(app.classList.contains('roster')) renderRoster(); const sc = box.querySelector('.dbody').scrollTop; openDetail(id); box.querySelector('.dbody').scrollTop = sc; };
+  box.querySelectorAll('[data-st]').forEach(e => e.onclick = () => {
+    setReg(id, { st:e.dataset.st }); again();
+  });
+  box.querySelectorAll('[data-seq]').forEach(e => e.onclick = () => { setReg(id, { seq:+e.dataset.seq }); again(); });
+  box.querySelectorAll('[data-wp]').forEach(e => e.onchange = () => { setReg(id, { wp:e.checked }); again(); });
+}
+function refreshAfterReg(){
+  if(!regDirty) return; regDirty = false; dockSig = '';
+  showTeam(team, 'enter');
+}
+const BETA_KEY = 'wuwa_stage_beta_seen_v1';
+function renderBeta(){
+  const n = $('#betanote'); if(!n) return;
+  const x = '<a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>';
+  n.innerHTML = `<p>${tx(`編成舞台は<b>ベータ版</b>です。データや計算の誤りは、Xの${x}までお知らせください。`, `Team Stage is in <b>beta</b>. If you spot wrong data or a calculation error, please let ${x} on X know.`)}</p>`
+    + `<button class="go" data-b="about">${tx('詳しく', 'Details')}</button><button data-b="close">${tx('閉じる', 'Close')}</button>`;
+  n.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { seenBeta(); if(b.dataset.b === 'about') openAbout(); });
+}
+function seenBeta(){ $('#betanote').classList.remove('on'); try { localStorage.setItem(BETA_KEY, '1'); } catch(e){} }
+function showBetaOnce(){
+  let seen = false; try { seen = localStorage.getItem(BETA_KEY) === '1'; } catch(e){}
+  if(!seen) setTimeout(() => $('#betanote').classList.add('on'), 1400);
+}
+function openAbout(){
+  closeMenu();
+  const box = $('#dbox');
+  box.dataset.id = ''; box.dataset.about = '1'; box.classList.remove('shot'); box.classList.add('about');
+  box.style.setProperty('--c', 'var(--gold)');
+  box.innerHTML = `
+    <button class="dclose" id="dclose" aria-label="${tx('閉じる', 'Close')}"><svg width="16" height="16"><use href="#i-close"/></svg></button>
+    <div class="dbody about">
+      <h2 class="dname">${tx('このツールについて', 'About this tool')}</h2>
+      <p>${tx('このツールは、鳴潮のファンが個人で作った非公式のツールです。KURO GAMESとは関係がありません。', 'This is an unofficial tool made by a Wuthering Waves fan. It is not affiliated with KURO GAMES.')}</p>
+      <p class="betaabout">${tx('このツールはベータ版で、制作者は画面、機能、データを予告なく変えることがあります。制作者は鳴潮Wikiの数値をもとに効果を計算しているので、画面の数字がゲームの中の数値と違うことがあります。更新のあとに、登録した手持ちや保存した編成を入れ直していただく場合があります。', 'This tool is in beta, and the author may change its screens, features, and data without notice. The author calculates effects from wiki values, so the numbers on screen may differ from those in the game. After an update, you may need to enter your roster or saved teams again.')}</p>
+      <p>${tx('鳴潮のキャラクター、名称、画像の権利は、KURO GAMESに帰属します。', 'Wuthering Waves characters, names, and images belong to KURO GAMES.')}</p>
+      <p>${tx('性能のデータは、2026年12月時点の鳴潮Wiki（wikiwiki.jp/w-w）の情報をもとに、制作者が要約したものです。誤りを含むことがあります。', 'The kit data is summarized by the author from the Japanese Wuthering Waves wiki (wikiwiki.jp/w-w), a fan wiki, as of December 2026, and may contain errors.')}</p>
+      <p>${tx('登録した手持ち、保存した編成、演出の設定は、このブラウザの中にだけ保存し、どこにも送りません。このツールは、文字の形（フォント）をGoogle Fontsから読み込みます。', 'Your roster, saved teams, and motion setting are stored only in this browser and are never sent anywhere. Fonts are loaded from Google Fonts.')}</p>
+      <p>${tx('感想や誤りの連絡は、Xの<a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>までお寄せください。', 'For feedback or corrections, please contact <a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a> on X.')}</p>
+      <p class="bye">${tx('それでは、良い旅を。', 'Journey well.')}</p>
+      <p class="src">${tx(`${APP_NAME_JA} ${APP_VERSION}（ベータ版）　${UPDATED}更新`, `${APP_NAME_EN} ${APP_VERSION} (beta), updated ${UPDATED}`)}</p>
+    </div>`;
+  $('#dclose').onclick = closeDetail;
+  $('#detail').classList.add('on'); $('#scrim').classList.add('on');
+}
+$('#aboutBtn').onclick = openAbout;
+
+const SHOT_W = 1200, SHOT_H = 675;
+const F_BODY = "'Zen Kaku Gothic New', sans-serif", F_NUM = "'Saira Semi Condensed', 'Zen Kaku Gothic New', sans-serif";
+let shotUrl = null;
+const cssCol = v => { const m = /var\((--[\w-]+)\)/.exec(v || ''); return m ? (getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim() || '#c7ccd2') : (v || '#c7ccd2'); };
+const loadImg = src => new Promise(res => { if(!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+function wrapText(ctx, text, maxW, maxLines){
+  const parts = /[぀-ヿ㐀-鿿]/.test(text) ? [...text] : text.split(/(\s+)/);
+  const lines = []; let cur = '';
+  for(const w of parts){
+    const t = cur + w;
+    if(ctx.measureText(t).width > maxW && cur.trim()){ lines.push(cur.trim()); cur = w.trimStart(); } else cur = t;
+  }
+  if(cur.trim()) lines.push(cur.trim());
+  if(lines.length > maxLines){
+    lines.length = maxLines; let l = lines[maxLines - 1];
+    while(l && ctx.measureText(l + '…').width > maxW) l = l.slice(0, -1);
+    lines[maxLines - 1] = l + '…';
+  }
+  return lines;
+}
+const fitText = (ctx, text, maxW) => wrapText(ctx, text, maxW, 1)[0] || '';
+function drawCover(ctx, im, x, y, w, h, m, faceAt){
+  const s = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+  const dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+  let dx = x + w / 2 - (m ? m.fx : .5) * dw, dy = y + h * (faceAt || .3) - (m ? m.fy : .25) * dh;
+  dx = Math.min(x, Math.max(x + w - dw, dx)); dy = Math.min(y, Math.max(y + h - dh, dy));
+  ctx.drawImage(im, dx, dy, dw, dh);
+}
+function rrect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function shotCanvas(){
+  const cv = document.createElement('canvas'); cv.width = SHOT_W * 2; cv.height = SHOT_H * 2;
+  const ctx = cv.getContext('2d'); ctx.scale(2, 2); ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#0a0e15'; ctx.fillRect(0, 0, SHOT_W, SHOT_H);
+  return [cv, ctx];
+}
+function shotFooter(ctx, left, x, short){
+  ctx.fillStyle = '#6c7580'; ctx.font = `500 13px ${F_BODY}`; ctx.textAlign = 'left';
+  const right = tx('ベータ版・非公式のファンツール　出典：鳴潮Wiki', 'Beta · Unofficial fan-made tool · Source: wikiwiki.jp/w-w');
+  const x0 = x || 520, maxW = SHOT_W - 30 - ctx.measureText(right).width - 24 - x0;
+  let t = left;
+  if(short && ctx.measureText(t).width > maxW) t = short;
+  if(ctx.measureText(t).width > maxW){ while(t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1); t = t.trimEnd() + '…'; }
+  ctx.fillText(t, x0, 652);
+  ctx.textAlign = 'right';
+  ctx.fillText(right, SHOT_W - 30, 652);
+  ctx.textAlign = 'left';
+}
+async function teamShot(k, withImg){
+  const row = teams[k], m = row[0], c = byId[m], ids = row.filter(Boolean);
+  const n = noteOf(row), col = cssCol(colorOf(m));
+  const [cv, ctx] = shotCanvas();
+  const ims = withImg ? await Promise.all(row.map(id => id && IMG[id] ? loadImg(IMG[id].art) : null)) : [null, null, null];
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(480, 0); ctx.lineTo(420, SHOT_H); ctx.lineTo(0, SHOT_H); ctx.closePath(); ctx.clip();
+  ctx.fillStyle = col; ctx.globalAlpha = .22; ctx.fillRect(0, 0, 480, SHOT_H); ctx.globalAlpha = 1;
+  if(ims[0]) drawCover(ctx, ims[0], 0, 0, 480, SHOT_H, IMG[m], .26);
+  const gr = ctx.createLinearGradient(0, 420, 0, SHOT_H); gr.addColorStop(0, 'rgba(10,14,21,0)'); gr.addColorStop(1, 'rgba(10,14,21,.92)');
+  ctx.fillStyle = gr; ctx.fillRect(0, 420, 480, SHOT_H - 420);
+  ctx.restore();
+  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(480, 0); ctx.lineTo(494, 0); ctx.lineTo(434, SHOT_H); ctx.lineTo(420, SHOT_H); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = `700 52px ${F_BODY}`; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 12;
+  ctx.fillText(fitText(ctx, nm(m), 380), 30, 596); ctx.shadowBlur = 0;
+  const tag = `${SLOT_LABELS[0]}　${elName(c)}${c.weapon ? tx('・', ' · ') + wpName(c) : ''}`;
+  ctx.font = `700 15px ${F_BODY}`; const tw = ctx.measureText(tag).width;
+  ctx.fillStyle = col; ctx.fillRect(30, 614, tw + 24, 30); ctx.fillStyle = '#0b1220'; ctx.fillText(tag, 42, 635);
+  const X = 520, W = SHOT_W - X - 30;
+  ctx.fillStyle = col; ctx.font = `700 16px ${F_NUM}`; ctx.letterSpacing = '5px'; ctx.fillText(`TEAM ${pad2(k + 1)}`, X, 58); ctx.letterSpacing = '0px';
+  const title = n ? n.title : tx(`${nm(m)}の編成`, `${nm(m)} team`);
+  ctx.fillStyle = '#f4f6f8'; ctx.font = `700 36px ${F_BODY}`; ctx.fillText(fitText(ctx, title, W), X, 102);
+  const lead = n ? (n.gen ? n.lead : n.aim) : (ids.length < 3 ? tx('あと1人入れると、乗る効果を計算します。', 'Add one more to calculate the effects.') : '');
+  ctx.fillStyle = '#b9c0c8'; ctx.font = `400 16px ${F_BODY}`;
+  wrapText(ctx, lead || '', W, 2).forEach((l, i) => ctx.fillText(l, X, 134 + i * 25));
+  [1, 2].forEach((s, j) => {
+    const id = row[s], x = X + j * 168, y = 196, w = 152, h = 206;
+    ctx.save(); rrect(ctx, x, y, w, h, 8); ctx.clip();
+    ctx.fillStyle = id ? cssCol(colorOf(id)) : '#2a303a'; ctx.globalAlpha = id ? .28 : 1; ctx.fillRect(x, y, w, h); ctx.globalAlpha = 1;
+    if(ims[s]) drawCover(ctx, ims[s], x, y, w, h, IMG[id], .3);
+    const g2 = ctx.createLinearGradient(0, y + h - 70, 0, y + h); g2.addColorStop(0, 'rgba(10,14,21,0)'); g2.addColorStop(1, 'rgba(10,14,21,.95)');
+    ctx.fillStyle = g2; ctx.fillRect(x, y + h - 70, w, 70);
+    ctx.restore();
+    ctx.fillStyle = id ? cssCol(colorOf(id)) : '#4b535c'; ctx.fillRect(x, y + h - 5, w, 5);
+    ctx.font = `700 12px ${F_BODY}`; const lw = ctx.measureText(SLOT_LABELS[s]).width;
+    ctx.fillStyle = 'rgba(6,9,15,.78)'; ctx.fillRect(x + 6, y + 6, lw + 14, 22); ctx.fillStyle = '#dfe4e9'; ctx.fillText(SLOT_LABELS[s], x + 13, y + 22);
+    ctx.fillStyle = '#fff'; ctx.font = `700 18px ${F_BODY}`; ctx.fillText(fitText(ctx, id ? nm(id) : tx('空き', 'Empty'), w - 16), x + 9, y + h - 15);
+  });
+  const big = n ? n.big : (ids.length === 3 && HAS_WD ? synBig(synergy(row)) : []);
+  const BX = X + 352, BW = SHOT_W - 30 - BX;
+  (big || []).slice(0, 3).forEach((b, i) => {
+    const y = 214 + i * 66;
+    ctx.fillStyle = col; ctx.font = isNum(b[0]) ? `700 38px ${F_NUM}` : `700 22px ${F_BODY}`;
+    const vw = Math.max(ctx.measureText(b[0]).width, 0); ctx.fillText(b[0], BX, y + 30);
+    const LX = BX + Math.max(vw, 84) + 12, LW = SHOT_W - 30 - LX;
+    ctx.fillStyle = '#f1f1ec'; ctx.font = `700 14px ${F_BODY}`; ctx.fillText(fitText(ctx, b[1], LW), LX, y + 14);
+    ctx.fillStyle = '#8a939c'; ctx.font = `400 12px ${F_BODY}`; ctx.fillText(fitText(ctx, b[2], LW), LX, y + 33);
+  });
+  if(ids.length === 3 && HAS_WD){
+    const R = synergy(row), on = R.items.filter(x => x.st !== 'off').sort(fxSort);
+    ctx.fillStyle = '#f4f6f8'; ctx.font = `700 17px ${F_BODY}`; ctx.fillText(tx('バフ一覧', 'Buffs'), X, 446);
+    ctx.fillStyle = '#8a939c'; ctx.font = `500 13px ${F_BODY}`;
+    ctx.fillText(tx(`乗る効果${on.length}つ`, `${on.length} active effect${on.length === 1 ? '' : 's'}`), X + ctx.measureText(tx('バフ一覧', 'Buffs')).width + 44, 446);
+    ctx.fillStyle = 'rgba(241,241,236,.12)'; ctx.fillRect(X, 458, W, 1);
+    const per = 4, shown = on.slice(0, per * 2);
+    shown.forEach((it, i) => {
+      const x = X + Math.floor(i / per) * (W / 2), y = 486 + (i % per) * 34, cw = W / 2 - 16;
+      ctx.fillStyle = it.st === 'part' ? '#aab3bc' : col; ctx.font = `700 19px ${F_NUM}`;
+      const v = String(it.value); ctx.fillText(fitText(ctx, v, 74), x, y);
+      ctx.fillStyle = '#e6e9ec'; ctx.font = `500 14px ${F_BODY}`;
+      ctx.fillText(fitText(ctx, fxLabel(it, R) + (it.e.max ? tx('（最大）', ' (max)') : '') + (it.st === 'part' ? tx('（一部）', ' (partial)') : ''), cw - 84), x + 84, y - 2);
+    });
+    if(on.length > shown.length){ ctx.fillStyle = '#8a939c'; ctx.font = `500 13px ${F_BODY}`; ctx.fillText(tx(`ほか${on.length - shown.length}つ`, `+${on.length - shown.length} more`), X, 486 + per * 34 - 6); }
+    if(!on.length){ ctx.fillStyle = '#8a939c'; ctx.font = `500 14px ${F_BODY}`; ctx.fillText(tx('この3人の間で乗る効果はありません。', 'No effects apply among these three.'), X, 490); }
+  }
+  shotFooter(ctx, tx(`${APP_NAME_JA}　${ids.map(nm).join('・')}`, `${APP_NAME_EN} · ${ids.map(nm).join(', ')}`), undefined, tx(APP_NAME_JA, APP_NAME_EN));
+  return cv;
+}
+async function allShot(withImg){
+  const [cv, ctx] = shotCanvas();
+  const ims = {};
+  if(withImg) await Promise.all(uniq(teams.flat().filter(Boolean)).map(async id => { ims[id] = IMG[id] ? await loadImg(IMG[id].icon) : null; }));
+  ctx.fillStyle = '#f4f6f8'; ctx.font = `700 34px ${F_BODY}`; ctx.fillText(tx('編成一覧', 'Team lineup'), 40, 66);
+  ctx.fillStyle = '#8a939c'; ctx.font = `500 14px ${F_BODY}`; ctx.fillText(tx(`${teams.length}つの編成`, `${teams.length} teams`), 44, 92);
+  const top = 112, rh = Math.min(104, (626 - top) / teams.length), d = Math.min(64, rh - 22);
+  teams.forEach((row, k) => {
+    const y = top + k * rh, col = cssCol(colorOf(row[0]));
+    ctx.fillStyle = 'rgba(241,241,236,.045)'; rrect(ctx, 30, y + 4, SHOT_W - 60, rh - 8, 6); ctx.fill();
+    ctx.fillStyle = col; ctx.fillRect(30, y + 4, 6, rh - 8);
+    ctx.fillStyle = col; ctx.font = `700 15px ${F_NUM}`; ctx.letterSpacing = '4px'; ctx.fillText(`TEAM ${pad2(k + 1)}`, 54, y + rh / 2 + 5); ctx.letterSpacing = '0px';
+    row.forEach((id, s) => {
+      const x = 170 + s * 200, cy = y + rh / 2;
+      ctx.save(); ctx.beginPath(); ctx.arc(x + d / 2, cy, d / 2, 0, Math.PI * 2); ctx.closePath();
+      ctx.fillStyle = id ? cssCol(colorOf(id)) : '#2a303a'; ctx.globalAlpha = id ? .35 : 1; ctx.fill(); ctx.globalAlpha = 1; ctx.clip();
+      if(id && ims[id]) ctx.drawImage(ims[id], x, cy - d / 2, d, d);
+      ctx.restore();
+      ctx.strokeStyle = id ? cssCol(colorOf(id)) : '#4b535c'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x + d / 2, cy, d / 2, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#8a939c'; ctx.font = `500 11px ${F_BODY}`; ctx.fillText(SLOT_LABELS[s], x + d + 10, cy - 8);
+      ctx.fillStyle = '#f1f1ec'; ctx.font = `700 16px ${F_BODY}`; ctx.fillText(fitText(ctx, id ? nm(id) : tx('空き', 'Empty'), 200 - d - 18), x + d + 10, cy + 13);
+    });
+    const n = noteOf(row), ids = row.filter(Boolean);
+    const title = n ? n.title : ids.length ? tx(`${nm(row[0] || ids[0])}の編成`, `${nm(row[0] || ids[0])} team`) : tx('空いている編成', 'Empty team');
+    const big = n ? n.big : (ids.length === 3 && HAS_WD ? synBig(synergy(row)) : []);
+    ctx.fillStyle = '#f4f6f8'; ctx.font = `700 18px ${F_BODY}`; ctx.fillText(fitText(ctx, title, 1150 - 790), 790, y + rh / 2 - (big && big.length ? 4 : -6));
+    if(big && big.length){ ctx.fillStyle = col; ctx.font = `700 14px ${F_BODY}`; ctx.fillText(fitText(ctx, `${big[0][0]}　${big[0][1]}`, 1150 - 790), 790, y + rh / 2 + 18); }
+  });
+  shotFooter(ctx, tx(APP_NAME_JA, APP_NAME_EN), 44);
+  return cv;
+}
+const toBlob = cv => new Promise((res, rej) => { try { cv.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/png'); } catch(e){ rej(e); } });
+async function openShot(kind){
+  closeMenu(); closeHand(); closeNote(); closeTMenu();
+  if(kind === 'team' && !teams[team][0]){ toast(tx('メインを入れると画像にできます', 'Add a main DPS to make an image')); return; }
+  try { await document.fonts.ready; } catch(e){}
+  const make = w => kind === 'team' ? teamShot(team, w) : allShot(w);
+  let blob, noImg = false;
+  try { blob = await toBlob(await make(true)); }
+  catch(e){ blob = await toBlob(await make(false)); noImg = true; }
+  if(shotUrl) URL.revokeObjectURL(shotUrl);
+  shotUrl = URL.createObjectURL(blob);
+  const file = kind === 'team' ? `編成舞台_${teams[team].filter(Boolean).map(id => byId[id].name).join('_')}.png` : '編成舞台_編成一覧.png';
+  const box = $('#dbox');
+  box.dataset.id = ''; box.dataset.about = ''; box.classList.remove('about'); box.classList.add('shot');
+  box.style.setProperty('--c', colorOf(teams[team][0]));
+  box.innerHTML = `
+    <button class="dclose" id="dclose" aria-label="${tx('閉じる', 'Close')}"><svg width="16" height="16"><use href="#i-close"/></svg></button>
+    <div class="dbody shot">
+      <h2 class="dname">${tx('共有用の画像', 'Image to share')}</h2>
+      <img class="simg" src="${shotUrl}" alt="${tx('編成の画像', 'Team image')}">
+      <div class="srow">
+        <button class="chip" data-kind="team" aria-pressed="${kind === 'team'}">${tx(`編成${team + 1}`, `Team ${team + 1}`)}</button>
+        <button class="chip" data-kind="all" aria-pressed="${kind === 'all'}">${tx('全部の編成', 'All teams')}</button>
+        <span class="sp"></span>
+        <button class="pill ghost" id="shotCopy">${tx('画像をコピー', 'Copy image')}</button>
+        <a class="pill" id="shotSave" href="${shotUrl}" download="${file}">${tx('画像を保存', 'Save image')}</a>
+      </div>
+      ${noImg ? `<p class="fxnote">${tx('パソコンのファイルを直接開いているため、ブラウザの決まりで立ち絵を画像に入れられませんでした。Webで開いた版では、立ち絵が入ります。', 'This page is opened as a local file, so the browser blocks portraits from the image. The web version includes them.')}</p>` : ''}
+    </div>`;
+  $('#dclose').onclick = closeDetail;
+  box.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => { if(b.dataset.kind !== kind) openShot(b.dataset.kind); });
+  $('#shotCopy').onclick = async () => {
+    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); toast(tx('画像をコピーしました', 'Image copied')); }
+    catch(e){ toast(tx('このブラウザではコピーできませんでした。「画像を保存」を使ってください', "Couldn't copy here. Use Save image instead")); }
+  };
+  $('#detail').classList.add('on'); $('#scrim').classList.add('on');
+}
+$('#shotAll').onclick = () => openShot('all');
+
+function openDetail(id){
+  const c = byId[id]; const im = IMG[id]; const u = usage();
+  const mates = (c.mates||[]).filter(m => byId[m]);
+  const back = ALL.filter(x => x.id!==id && (x.mates||[]).includes(id) && !mates.includes(x.id)).map(x => x.id);
+  const allM = mates.concat(back);
+  const inTeams = (u[id]||[]).map(r => tx(`編成${r+1}`, `team ${r+1}`)).join(tx('、', ', '));
+  const N = nameOf(c), E = enOf(id);
+  $('#dbox').dataset.id = id; $('#dbox').dataset.about = ''; $('#dbox').classList.remove('about', 'shot');
+  const sec = (t, body) => body ? `<div class="dsec"><h4>${t}</h4>${body}</div>` : '';
+  const ul = a => a && a.length ? `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
+  $('#dbox').style.setProperty('--c', elVar(c));
+  $('#dbox').innerHTML = `
+    <button class="dclose" id="dclose" aria-label="${tx('閉じる', 'Close')}"><svg width="16" height="16"><use href="#i-close"/></svg></button>
+    <div class="dart" style="--c:${elVar(c)}">
+      ${im ? `<div class="img" style="background-image:url(${im.art});${im.alpha ? '' : `background-size:cover;background-position:center ${Math.round(im.fy*100)}%`}"></div>` : ''}
+      <i class="glint" style="top:14%;right:16%"></i><i class="glint" style="bottom:30%;left:12%;width:11px;height:11px;animation-delay:1.6s"></i>
+    </div>
+    <div class="dbody">
+      <div class="dmeta">${elTag(c.el)}<span>${c.weapon ? wpName(c) : tx('武器種未確認', 'Weapon type unknown')}</span><span class="star${c.star}">${'★'.repeat(c.star)}</span>${c.ver?`<span>${tx('実装 Ver', 'Released in Ver')}${c.ver}</span>`:''}<span>${ROLE[c.role]}</span></div>
+      <h2 class="dname">${N}</h2>
+      <p class="dline">${(E && E.role_text) || (EN() && c.line_en) || c.line || ''}</p>
+      ${sec(tx('手持ちの登録', 'Your roster'), regHTML(c) + (inTeams ? `<p style="margin-top:6px;color:var(--muted);font-size:.84rem">${tx(`いま開いている編成では${inTeams}に入っています。`, `In the open plan, this Resonator is in ${inTeams}.`)}</p>` : ''))}
+      ${sec(tx('戦闘スタイル', 'Combat style'), c.tags && c.tags.length ? `<div class="tagrow">${c.tags.map(t => `<span class="tag">${EN() ? TAG_EN[t] || t : t}</span>`).join('')}</div>` : '')}
+      ${sec(tx('終奏スキル', 'Outro Skill'), c.outro ? `<p>${(E && E.outro) || c.outro}</p>` : '')}
+      ${sec(tx('チームへの効果', 'Team effects'), ul(E && E.team_effects ? E.team_effects : c.buffs))}
+      ${sec(tx('ほかのキャラに渡す効果', 'Effects given to others'), synOf(id) ? (synOf(id).gives.length ? `<ul>${synOf(id).gives.map(e => `<li>${giveText(id, e)}</li>`).join('')}</ul>` : `<p>${tx('ほかのキャラに渡す効果はありません。', 'Gives no effects to others.')}</p>`) : '')}
+      ${sec(tx('相性の良い共鳴者', 'Good partners'), allM.length ? `<div class="mates">${allM.map(m => `<button class="ava" data-go="${m}">${ringHTML(byId[m])}${nm(m)}</button>`).join('')}</div>` : '')}
+      ${sec(tx('相性が良い理由', 'Why they work well together'), WD[id] && WD[id].mates && WD[id].mates.length ? `<ul>${WD[id].mates.map(m => `<li><b>${NAME_ID[m.name] ? nm(NAME_ID[m.name]) : m.name}</b>${tx('　', ': ')}${(E && E.mates && E.mates[m.name]) || m.why}</li>`).join('')}</ul>` : '')}
+      ${sec(tx('育成の要点', 'Build tips'), c.build ? `<p>${c.build}</p>` : '')}
+    </div>`;
+  $('#dclose').onclick = closeDetail; wireReg(id);
+  $('#dbox').querySelectorAll('[data-go]').forEach(b => b.onclick = () => openDetail(b.dataset.go));
+  $('#detail').classList.add('on'); $('#scrim').classList.add('on');
+  $('#dbox').querySelector('.dbody').scrollTop = 0;
+}
+function closeDetail(){ $('#detail').classList.remove('on'); $('#scrim').classList.remove('on'); if(!app.classList.contains('roster')) refreshAfterReg(); }
+$('#detail').onclick = e => { if(e.target.id === 'detail') closeDetail(); };
+$('#scrim').onclick = closeDetail;
+
+document.addEventListener('keydown', e => {
+  if(e.target.closest && e.target.closest('select,input,textarea')) return;
+  if(e.key === 'Escape'){
+    if($('#detail').classList.contains('on')) closeDetail();
+    else if($('#tMenu') && $('#tMenu').classList.contains('on')) closeTMenu();
+    else if(pick) closeHand();
+    else if($('#npanel').classList.contains('on')) closeNote();
+    else closeMenu();
+    return;
+  }
+  if(app.classList.contains('roster') || pick || busy) return;
+  if((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.A-hero,.A-sub')){ e.preventDefault(); e.target.closest('.A-hero,.A-sub').click(); return; }
+  if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+    const k = (team + (e.key === 'ArrowRight' ? 1 : -1) + teams.length) % teams.length;
+    if(k !== team) showTeam(k);
+  }
+});
+
+applyStatic(); renderLang();
+renderPresets();
+showTeam(0, 'switch');
+showBetaOnce();
+BOOTED = true;
+</script>
+</body>
+</html>
