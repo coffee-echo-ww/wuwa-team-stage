@@ -510,7 +510,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 
 <script src="data/chars.js"></script>
 <script>
-const APP_VERSION = 'v0.28';
+const APP_VERSION = 'v0.29';
 const APP_NAME_JA = '鳴潮　編成舞台', APP_NAME_EN = 'Wuthering Waves Team Stage';
 const UPDATED = '2026/12/13';
 
@@ -1154,8 +1154,17 @@ function gate(g, e, r, ids){
     return doesApply(r, an[1], ids) ? {st:'on'} : {st:'off', why:tx(`${rn}は${an[1]}を付けない`, `${rn} doesn't apply ${anomEn(an[1])}`)};
   }
   if(k === '異常効果の上限'){
-    const hit = (e.targets || []).filter(a => ids.some(x => doesApply(x, a, ids)));
-    if(!hit.length) return {st:'off', why:e.targets.length === 1 ? tx(`${e.targets[0]}を付けるキャラがいない`, `No one applies ${anomEn(e.targets[0])}`) : tx('上限が上がる異常効果を付けるキャラがいない', 'No one applies a Negative Status whose cap this raises')};
+    const conv = a => ((synOf(g) || {}).applies || []).includes(a + '*');
+    const hit = (e.targets || []).filter(a => ids.some(x => (x !== g || conv(a)) && doesApply(x, a, ids)));
+    if(!hit.length){
+      const self = (e.targets || []).some(a => doesApply(g, a, ids));
+      const why = self
+        ? (e.targets.length === 1 ? tx(`${nm(g)}のほかに${e.targets[0]}を付けるキャラがいない`, `No one but ${nm(g)} applies ${anomEn(e.targets[0])}`)
+          : tx(`${nm(g)}のほかに、上限が上がる異常効果を付けるキャラがいない`, `No one but ${nm(g)} applies a Negative Status whose cap this raises`))
+        : (e.targets.length === 1 ? tx(`${e.targets[0]}を付けるキャラがいない`, `No one applies ${anomEn(e.targets[0])}`)
+          : tx('上限が上がる異常効果を付けるキャラがいない', 'No one applies a Negative Status whose cap this raises'));
+      return {st:'off', why};
+    }
     return {st:'on', hit};
   }
   return {st:'on'};
