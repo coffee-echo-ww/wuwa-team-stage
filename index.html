@@ -6,6 +6,22 @@
 <title>鳴潮　編成舞台（ベータ版）</title>
 <meta name="description" content="鳴潮のファンが個人で作った非公式の編成ツールのベータ版です。迎えた共鳴者を登録すると、3人の編成で味方にかかるバフを一覧で確かめられます。">
 <meta name="robots" content="noindex">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+const TAG_EEA = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+function loadTag(){
+  const noAds = { ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied' };
+  gtag('consent', 'default', Object.assign({ analytics_storage:'denied', region:TAG_EEA }, noAds));
+  gtag('consent', 'default', Object.assign({ analytics_storage:'granted' }, noAds));
+  gtag('js', new Date());
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5BF49794';
+  document.head.appendChild(s);
+}
+if (location.hostname === 'coffee-echo-ww.github.io') loadTag();
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="鳴潮　編成舞台">
 <meta property="og:title" content="鳴潮　編成舞台（ベータ版）">
@@ -512,13 +528,13 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 
 <script src="data/chars.js"></script>
 <script>
-const APP_VERSION = 'v0.32';
+const APP_VERSION = 'v0.33';
 const APP_NAME_JA = '鳴潮　編成舞台', APP_NAME_EN = 'Wuthering Waves Team Stage';
 const APP_NAME_LX = { zh:'鸣潮　配队舞台', ko:'명조 팀 스테이지', es:'Escenario de equipos de Wuthering Waves' };
 const appName = () => tx(APP_NAME_JA, APP_NAME_EN, APP_NAME_LX);
 const verL = () => tx(`${APP_NAME_JA} ${APP_VERSION}（ベータ版）　${UPDATED}更新`, `${APP_NAME_EN} ${APP_VERSION} (beta), updated ${UPDATED}`,
   { zh:`${APP_NAME_LX.zh} ${APP_VERSION}（测试版）　${UPDATED}更新`, ko:`${APP_NAME_LX.ko} ${APP_VERSION} (베타) ${UPDATED} 업데이트`, es:`${APP_NAME_LX.es} ${APP_VERSION} (beta), actualizado el ${UPDATED}` });
-const UPDATED = '2026/12/14';
+const UPDATED = '2026/12/15';
 
 const LANGS = [{k:'ja', label:'日本語'}, {k:'en', label:'English'}, {k:'zh', label:'简体中文'}, {k:'ko', label:'한국어'}, {k:'es', label:'Español'}];
 const LANG_KEY = 'wuwa_stage_lang';
@@ -689,6 +705,10 @@ const I18N = {
     '已登记的角色、已保存的队伍和动画设置只保存在此浏览器中，不会发送到任何地方。本工具从Google Fonts加载字体。',
     '등록한 공명자, 저장한 팀, 연출 설정은 이 브라우저에만 저장되며 어디에도 보내지 않습니다. 이 도구는 Google Fonts에서 글꼴을 불러옵니다.',
     'Tus Resonadores, tus equipos guardados y el ajuste de animaciones se guardan solo en este navegador y no se envían a ningún sitio. Las fuentes se cargan desde Google Fonts.'],
+  'このツールは、使う人の数を知るために、Googleアナリティクスを使っています。Googleアナリティクスは、Cookieを使って、開いたページ、ブラウザと端末の種類、おおよその地域をGoogleに送ります。登録した手持ちと編成は送りません。広告のためのCookieは使わず、欧州経済領域（EEA）、イギリス、スイスからのアクセスでは、Cookieを使いません。Googleがこのデータをどう扱うかは、<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Googleの説明</a>にあります。':[
+    '为了了解使用人数，本工具使用Google Analytics。Google Analytics会使用Cookie，将打开的页面、浏览器和设备类型以及大致地区发送给Google。已登记的角色和队伍不会被发送。本工具不使用广告Cookie，来自欧洲经济区（EEA）、英国和瑞士的访问不使用Cookie。关于Google如何处理这些数据，请参阅<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google的说明</a>。',
+    '이 도구는 이용자 수를 알기 위해 Google 애널리틱스를 사용합니다. Google 애널리틱스는 쿠키를 사용해 연 페이지, 브라우저와 기기 종류, 대략적인 지역을 Google에 보냅니다. 등록한 공명자와 팀은 보내지 않습니다. 광고용 쿠키는 사용하지 않으며, 유럽 경제 지역(EEA), 영국, 스위스에서 접속하면 쿠키를 사용하지 않습니다. Google의 데이터 처리 방식은 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google 안내</a>에서 확인할 수 있습니다.',
+    'Para saber cuántas personas la usan, esta herramienta utiliza Google Analytics. Google Analytics usa cookies para enviar a Google las páginas que abres, el tipo de navegador y dispositivo, y tu región aproximada. Tus Resonadores y equipos no se envían. No se usan cookies publicitarias, y en las visitas desde el EEE, el Reino Unido y Suiza no se usan cookies. Consulta <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">cómo usa Google estos datos</a>.'],
   '感想や誤りの連絡は、Xの<a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>までお寄せください。<a href="https://x.com/hashtag/%E9%B3%B4%E6%BD%AE%E7%B7%A8%E6%88%90%E8%88%9E%E5%8F%B0" target="_blank" rel="noopener">#鳴潮編成舞台</a>を付けてポストしてもらえたら、見に行きます。':[
     '意见或错误报告，请通过X联系<a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>。带上<a href="https://x.com/hashtag/WuWaTeamStage" target="_blank" rel="noopener">#WuWaTeamStage</a>发帖的话，我会去看看。',
     '감상이나 오류 제보는 X의 <a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>로 보내 주세요. <a href="https://x.com/hashtag/WuWaTeamStage" target="_blank" rel="noopener">#WuWaTeamStage</a>를 붙여 게시해 주시면 보러 가겠습니다.',
@@ -3498,6 +3518,7 @@ function openAbout(){
       <p>${tx('鳴潮のキャラクター、名称、画像の権利は、KURO GAMESに帰属します。', 'Wuthering Waves characters, names, and images belong to KURO GAMES.')}</p>
       <p>${tx('性能のデータは、2026年12月時点の鳴潮Wiki（wikiwiki.jp/w-w）の情報をもとに、制作者が要約したものです。誤りを含むことがあります。', 'The kit data is summarized by the author from the Japanese Wuthering Waves wiki (wikiwiki.jp/w-w), a fan wiki, as of December 2026, and may contain errors.')}</p>
       <p>${tx('登録した手持ち、保存した編成、演出の設定は、このブラウザの中にだけ保存し、どこにも送りません。このツールは、文字の形（フォント）をGoogle Fontsから読み込みます。', 'Your roster, saved teams, and motion setting are stored only in this browser and are never sent anywhere. Fonts are loaded from Google Fonts.')}</p>
+      <p>${tx('このツールは、使う人の数を知るために、Googleアナリティクスを使っています。Googleアナリティクスは、Cookieを使って、開いたページ、ブラウザと端末の種類、おおよその地域をGoogleに送ります。登録した手持ちと編成は送りません。広告のためのCookieは使わず、欧州経済領域（EEA）、イギリス、スイスからのアクセスでは、Cookieを使いません。Googleがこのデータをどう扱うかは、<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Googleの説明</a>にあります。', 'To learn how many people use it, this tool uses Google Analytics. Google Analytics uses cookies to send Google the pages you open, your browser and device type, and your approximate region. Your roster and teams are not sent. No advertising cookies are used, and visits from the EEA, the UK, and Switzerland use no cookies. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses this data</a>.')}</p>
       <p>${tx('感想や誤りの連絡は、Xの<a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>までお寄せください。<a href="https://x.com/hashtag/%E9%B3%B4%E6%BD%AE%E7%B7%A8%E6%88%90%E8%88%9E%E5%8F%B0" target="_blank" rel="noopener">#鳴潮編成舞台</a>を付けてポストしてもらえたら、見に行きます。', 'For feedback or corrections, please contact <a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a> on X. Post with <a href="https://x.com/hashtag/WuWaTeamStage" target="_blank" rel="noopener">#WuWaTeamStage</a> and I\'ll come check it out.')}</p>
       <p class="bye">${tx('それでは、良い旅を。', 'Journey well.')}</p>
       <p class="src">${verL()}</p>

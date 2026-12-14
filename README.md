@@ -36,7 +36,9 @@ https://coffee-echo-ww.github.io/wuwa-team-stage/
 
 - 登録した手持ち、いまの編成、保存した編成、演出の設定は、使う人のブラウザの中（localStorage）にだけ保存し、どこにも送りません
 - このツールは、文字の形（フォント）をGoogle Fontsから読み込みます。このとき、ブラウザがGoogleのサーバーに接続します
-- このツールは、アクセス解析、広告、Cookieを使っていません。ページはGitHub Pagesで配信しています
+- このツールは、使う人の数を知るために、Googleアナリティクス（Googleタグマネージャー経由）を使っています。Googleアナリティクスは、Cookieを使って、開いたページ、ブラウザと端末の種類、おおよその地域をGoogleに送ります。登録した手持ちと編成は送りません
+- このツールは、広告と、広告のためのCookieを使っていません。欧州経済領域（EEA）、イギリス、スイスからのアクセスでは、Cookieを使いません。Googleがこのデータをどう扱うかは、https://policies.google.com/technologies/partner-sites にあります
+- ページはGitHub Pagesで配信しています
 
 ## 連絡先
 
@@ -78,7 +80,9 @@ An unofficial team-building tool made by a Wuthering Waves fan. It is not affili
 
 - Your roster, current teams, saved teams, and motion setting are stored only in your browser (localStorage) and are never sent anywhere
 - Fonts are loaded from Google Fonts, so your browser connects to Google's servers
-- The tool uses no analytics, ads, or cookies. The page is served by GitHub Pages
+- To learn how many people use it, the tool uses Google Analytics (through Google Tag Manager). Google Analytics uses cookies to send Google the pages you open, your browser and device type, and your approximate region. Your roster and teams are not sent
+- The tool uses no ads or advertising cookies. Visits from the EEA, the UK, and Switzerland use no cookies. See how Google uses this data: https://policies.google.com/technologies/partner-sites
+- The page is served by GitHub Pages
 
 ### Contact
 
