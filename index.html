@@ -35,6 +35,8 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
+html:lang(zh-Hans){--f-body:'Noto Sans SC','Saira Semi Condensed',sans-serif;--f-num:'Saira Semi Condensed','Noto Sans SC',sans-serif}
+html:lang(ko){--f-body:'Noto Sans KR','Saira Semi Condensed',sans-serif;--f-num:'Saira Semi Condensed','Noto Sans KR',sans-serif}
 body{margin:0;background:#040507;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;color:inherit}
 #app{position:fixed;left:0;top:0;width:1280px;height:720px;overflow:hidden;transform-origin:0 0;background:#07080c;--c:var(--el-glacio);user-select:none}
@@ -452,13 +454,13 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
     <div class="A-name" id="aName"></div>
     <div class="A-no"><small>TEAM</small><em id="aNo">01</em></div>
     <div class="A-title" id="aTitle"></div>
-    <div class="A-subs"><div class="A-sub" id="aSub1" role="button" tabindex="0" aria-label="サブを選ぶ" data-aria-en="Choose Sub DPS"></div><div class="A-sub" id="aSub2" role="button" tabindex="0" aria-label="回復・支援を選ぶ" data-aria-en="Choose Support"></div></div>
+    <div class="A-subs"><div class="A-sub" id="aSub1" role="button" tabindex="0" aria-label="サブを選ぶ" data-aria-en="Choose Sub DPS" data-aria-zh="选择副输出" data-aria-ko="서브 딜러 선택" data-aria-es="Elegir secundario"></div><div class="A-sub" id="aSub2" role="button" tabindex="0" aria-label="回復・支援を選ぶ" data-aria-en="Choose Support" data-aria-zh="选择治疗・辅助" data-aria-ko="힐러・서포터 선택" data-aria-es="Elegir apoyo"></div></div>
     <div class="A-pts" id="aPts"></div>
     <div class="sweepA" id="sweepA"></div>
     <div class="A-wipe" id="aWipe"></div>
     <div class="A-dock" id="aDock"></div>
   </div>
-  <aside class="npanel" id="npanel" aria-label="詳細解説" data-aria-en="Breakdown"></aside>
+  <aside class="npanel" id="npanel" aria-label="詳細解説" data-aria-en="Breakdown" data-aria-zh="详细解说" data-aria-ko="상세 해설" data-aria-es="Análisis"></aside>
 
   <div class="hand" id="hand">
     <div class="h-scrim" id="hScrim"></div>
@@ -466,7 +468,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
     <div class="h-prev" id="hPrev"></div>
     <div class="h-tray"></div>
     <div class="h-head">
-      <div class="h-row"><h3 id="hTitle"></h3><p class="h-info" id="hInfo"></p><button class="pill ghost" id="hRoster" data-en="Choose your roster">手持ちを選ぶ</button><button class="pill ghost" id="hClear" data-en="Clear slot">この枠を空ける</button><button class="pill ghost" id="hClose" data-en="Close">閉じる</button></div>
+      <div class="h-row"><h3 id="hTitle"></h3><p class="h-info" id="hInfo"></p><button class="pill ghost" id="hRoster" data-en="Choose your roster" data-zh="选择我的角色" data-ko="내 공명자 선택" data-es="Elegir tus Resonadores">手持ちを選ぶ</button><button class="pill ghost" id="hClear" data-en="Clear slot" data-zh="清空此位置" data-ko="이 칸 비우기" data-es="Vaciar casilla">この枠を空ける</button><button class="pill ghost" id="hClose" data-en="Close" data-zh="关闭" data-ko="닫기" data-es="Cerrar">閉じる</button></div>
       <div class="chips" id="hChips"></div>
     </div>
     <div id="hCards"></div>
@@ -474,34 +476,34 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   </div>
 
   <section class="vroster" id="vRoster">
-    <header class="topbar"><div class="screen-title"><span data-en="Roster">共鳴者</span><small>RESONATORS</small></div><span class="notice" id="rcount"></span></header>
+    <header class="topbar"><div class="screen-title"><span data-en="Roster" data-zh="共鸣者" data-ko="공명자" data-es="Resonadores">共鳴者</span><small>RESONATORS</small></div><span class="notice" id="rcount"></span></header>
     <div class="filters"><div class="chips" id="f-own"></div><div class="chips" id="f-role"></div><div class="chips" id="f-el"></div></div>
     <div class="regbar" id="regbar"></div>
     <div class="grid" id="grid"></div>
   </section>
 
   <div class="tbar">
-    <div class="seg"><button id="goTeam" aria-pressed="true" data-en="Teams">編成</button><button id="goRoster" aria-pressed="false" data-en="Resonators">共鳴者</button></div>
-    <div class="lang" id="lang"><button class="pill lbtn" id="lbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="言語" data-aria-en="Language"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.6 3.9 9.2s-1.3 6.6-3.9 9.2M12 2.8c-2.6 2.6-3.9 5.6-3.9 9.2s1.3 6.6 3.9 9.2"/></g></svg><span id="lcur"></span></button><div class="lmenu" id="lmenu" role="listbox"></div></div>
-    <button class="mbtn" id="mbtn" aria-label="メニュー" data-aria-en="Menu"><svg width="14" height="12" viewBox="0 0 14 12"><path d="M0 1h14M0 6h14M0 11h14" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <div class="seg"><button id="goTeam" aria-pressed="true" data-en="Teams" data-zh="队伍" data-ko="팀" data-es="Equipos">編成</button><button id="goRoster" aria-pressed="false" data-en="Resonators" data-zh="共鸣者" data-ko="공명자" data-es="Resonadores">共鳴者</button></div>
+    <div class="lang" id="lang"><button class="pill lbtn" id="lbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="言語" data-aria-en="Language" data-aria-zh="语言" data-aria-ko="언어" data-aria-es="Idioma"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.6 3.9 9.2s-1.3 6.6-3.9 9.2M12 2.8c-2.6 2.6-3.9 5.6-3.9 9.2s1.3 6.6 3.9 9.2"/></g></svg><span id="lcur"></span></button><div class="lmenu" id="lmenu" role="listbox"></div></div>
+    <button class="mbtn" id="mbtn" aria-label="メニュー" data-aria-en="Menu" data-aria-zh="菜单" data-aria-ko="메뉴" data-aria-es="Menú"><svg width="14" height="12" viewBox="0 0 14 12"><path d="M0 1h14M0 6h14M0 11h14" stroke="currentColor" stroke-width="1.8"/></svg></button>
   </div>
   <div class="menu" id="menu">
-    <label class="mpre"><span data-en="Team plan">編成案</span><select class="pill" id="preset" aria-label="編成案" data-aria-en="Team plan"></select></label>
-    <div class="mmo" role="group" aria-label="演出" data-aria-en="Motion"><span data-en="Motion">演出</span><div class="sw"><button data-mo="full" aria-pressed="true" data-en="Full">あり</button><button data-mo="calm" aria-pressed="false" data-en="Reduced">控えめ</button></div></div>
-    <button id="saveBtn" data-en="Save these teams">この編成を保存</button>
-    <button id="copyBtn" data-en="Copy teams as text">編成をテキストでコピー</button>
-    <button id="shotAll" data-en="All teams as an image">全部の編成を画像にする</button>
-    <button id="delSaved" data-en="Delete saved teams">保存した編成を消す</button>
-    <button id="aboutBtn" data-en="About this tool">このツールについて</button>
+    <label class="mpre"><span data-en="Team plan" data-zh="队伍方案" data-ko="팀 구성안" data-es="Plan de equipos">編成案</span><select class="pill" id="preset" aria-label="編成案" data-aria-en="Team plan" data-aria-zh="队伍方案" data-aria-ko="팀 구성안" data-aria-es="Plan de equipos"></select></label>
+    <div class="mmo" role="group" aria-label="演出" data-aria-en="Motion" data-aria-zh="动画" data-aria-ko="연출" data-aria-es="Animaciones"><span data-en="Motion" data-zh="动画" data-ko="연출" data-es="Animaciones">演出</span><div class="sw"><button data-mo="full" aria-pressed="true" data-en="Full" data-zh="开启" data-ko="켜기" data-es="Completas">あり</button><button data-mo="calm" aria-pressed="false" data-en="Reduced" data-zh="减少" data-ko="줄이기" data-es="Reducidas">控えめ</button></div></div>
+    <button id="saveBtn" data-en="Save these teams" data-zh="保存这些队伍" data-ko="이 팀들 저장" data-es="Guardar estos equipos">この編成を保存</button>
+    <button id="copyBtn" data-en="Copy teams as text" data-zh="将队伍复制为文本" data-ko="팀을 텍스트로 복사" data-es="Copiar equipos como texto">編成をテキストでコピー</button>
+    <button id="shotAll" data-en="All teams as an image" data-zh="将全部队伍生成图片" data-ko="모든 팀을 이미지로 만들기" data-es="Crear imagen de todos los equipos">全部の編成を画像にする</button>
+    <button id="delSaved" data-en="Delete saved teams" data-zh="删除保存的队伍" data-ko="저장한 팀 삭제" data-es="Eliminar equipos guardados">保存した編成を消す</button>
+    <button id="aboutBtn" data-en="About this tool" data-zh="关于本工具" data-ko="이 도구에 대해" data-es="Acerca de esta herramienta">このツールについて</button>
     <small id="ver"></small>
-    <small data-en="Your roster, your current teams, saved teams, and motion setting stay only in this browser. Your current teams are saved automatically, so you pick up where you left off. ← and → switch teams.">登録した手持ち、いまの編成、保存した編成、演出の設定は、このブラウザの中にだけ残ります。いまの編成は自動で保存し、次に開いたときに続きから始めます。←と→で編成を切り替えます。</small>
+    <small data-en="Your roster, your current teams, saved teams, and motion setting stay only in this browser. Your current teams are saved automatically, so you pick up where you left off. ← and → switch teams." data-zh="已登记的角色、当前队伍、已保存的队伍和动画设置只保存在此浏览器中。当前队伍会自动保存，下次可以接着使用。按←和→切换队伍。" data-ko="등록한 공명자, 현재 팀, 저장한 팀, 연출 설정은 이 브라우저에만 남습니다. 현재 팀은 자동으로 저장되어 다음에 이어서 쓸 수 있습니다. ←와 →로 팀을 바꿉니다." data-es="Tus Resonadores, tus equipos actuales, tus equipos guardados y el ajuste de animaciones se quedan solo en este navegador. Los equipos actuales se guardan solos, así que puedes seguir donde lo dejaste. ← y → cambian de equipo.">登録した手持ち、いまの編成、保存した編成、演出の設定は、このブラウザの中にだけ残ります。いまの編成は自動で保存し、次に開いたときに続きから始めます。←と→で編成を切り替えます。</small>
   </div>
 
   <div class="scrim" id="scrim"></div>
-  <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="共鳴者の詳細" data-aria-en="Resonator details"><div class="box" id="dbox"></div></div>
+  <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="共鳴者の詳細" data-aria-en="Resonator details" data-aria-zh="共鸣者详情" data-aria-ko="공명자 상세" data-aria-es="Detalles del Resonador"><div class="box" id="dbox"></div></div>
   <div class="toast" id="toast"></div>
   <div class="betanote" id="betanote" role="status" aria-live="polite"></div>
-  <div class="credit" id="credit" data-en="<b class='beta'>BETA</b>Unofficial fan-made tool　Source: Japanese Wuthering Waves wiki (wikiwiki.jp/w-w)"><b class="beta">ベータ版</b>非公式のファンツール　出典：鳴潮Wiki</div>
+  <div class="credit" id="credit" data-en="<b class='beta'>BETA</b>Unofficial fan-made tool　Source: Japanese Wuthering Waves wiki (wikiwiki.jp/w-w)" data-zh="<b class='beta'>测试版</b>非官方粉丝工具　出处：日文鸣潮Wiki（wikiwiki.jp/w-w）" data-ko="<b class='beta'>베타</b>비공식 팬 도구　출처: 일본어 명조 위키(wikiwiki.jp/w-w)" data-es="<b class='beta'>BETA</b>Herramienta no oficial de fans　Fuente: wiki japonesa de Wuthering Waves (wikiwiki.jp/w-w)"><b class="beta">ベータ版</b>非公式のファンツール　出典：鳴潮Wiki</div>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -510,38 +512,283 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 
 <script src="data/chars.js"></script>
 <script>
-const APP_VERSION = 'v0.31';
+const APP_VERSION = 'v0.32';
 const APP_NAME_JA = '鳴潮　編成舞台', APP_NAME_EN = 'Wuthering Waves Team Stage';
-const UPDATED = '2026/12/13';
+const APP_NAME_LX = { zh:'鸣潮　配队舞台', ko:'명조 팀 스테이지', es:'Escenario de equipos de Wuthering Waves' };
+const appName = () => tx(APP_NAME_JA, APP_NAME_EN, APP_NAME_LX);
+const verL = () => tx(`${APP_NAME_JA} ${APP_VERSION}（ベータ版）　${UPDATED}更新`, `${APP_NAME_EN} ${APP_VERSION} (beta), updated ${UPDATED}`,
+  { zh:`${APP_NAME_LX.zh} ${APP_VERSION}（测试版）　${UPDATED}更新`, ko:`${APP_NAME_LX.ko} ${APP_VERSION} (베타) ${UPDATED} 업데이트`, es:`${APP_NAME_LX.es} ${APP_VERSION} (beta), actualizado el ${UPDATED}` });
+const UPDATED = '2026/12/14';
 
-const LANGS = [{k:'ja', label:'日本語'}, {k:'en', label:'English'}, {k:'zh', label:'简体中文', soon:true}, {k:'ko', label:'한국어', soon:true}, {k:'es', label:'Español', soon:true}];
+const LANGS = [{k:'ja', label:'日本語'}, {k:'en', label:'English'}, {k:'zh', label:'简体中文'}, {k:'ko', label:'한국어'}, {k:'es', label:'Español'}];
 const LANG_KEY = 'wuwa_stage_lang';
-let LANG = (() => { try { const v = localStorage.getItem(LANG_KEY); return LANGS.some(l => l.k === v && !l.soon) ? v : 'ja'; } catch(e){ return 'ja'; } })();
+const URL_LANG = (() => { try { const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); return LANGS.some(l => l.k === q) ? q : null; } catch(e){ return null; } })();
+let LANG = (() => {
+  if(URL_LANG){ try { if(!localStorage.getItem(LANG_KEY)) localStorage.setItem(LANG_KEY, URL_LANG); } catch(e){} return URL_LANG; }
+  try { const v = localStorage.getItem(LANG_KEY); return LANGS.some(l => l.k === v) ? v : 'ja'; } catch(e){ return 'ja'; }
+})();
 const EN = () => LANG === 'en';
-const tx = (ja, en) => EN() && en != null ? en : ja;
+const LX = () => LANG === 'zh' || LANG === 'ko' || LANG === 'es';
+const LATIN = () => LANG === 'en' || LANG === 'es';
+const LI = { zh:0, ko:1, es:2 };
+const I18N_MISS = window.I18N_MISS = new Set();
+const tx = (ja, en, o) => {
+  if(LANG === 'ja') return ja;
+  if(EN()) return en != null ? en : ja;
+  if(o && o[LANG] != null) return o[LANG];
+  const v = I18N[ja];
+  if(v) return v[LI[LANG]];
+  I18N_MISS.add(ja); return en != null ? en : ja;
+};
+const I18N = {
+  '閉じる':['关闭','닫기','Cerrar'],
+  '、':['、',', ',', '],
+  '・':['・',' · ',' · '],
+  '／':['／',' / ',' / '],
+  '。':['。','. ','. '],
+  '　':['：',': ',': '],
+  '（最大）':['（最大）',' (최대)',' (máx.)'],
+  '（一部）':['（部分）',' (일부)',' (parcial)'],
+  'など':['等',' 등',' y más'],
+  '未確認':['未确认','미확인','Sin confirmar'],
+  '属性未確認':['属性未确认','속성 미확인','Atributo sin confirmar'],
+  '武器種未確認':['武器类型未确认','무기 종류 미확인','Tipo de arma sin confirmar'],
+  '空き':['空位','빈 칸','Vacío'],
+  '詳細':['详情','상세','Detalles'],
+  '詳しく':['详情','자세히','Detalles'],
+  '鳴潮　編成舞台（ベータ版）':['鸣潮　配队舞台（测试版）','명조 팀 스테이지 (베타)','Escenario de equipos de Wuthering Waves (beta)'],
+  'このブラウザでは保存できませんでした':['无法在此浏览器中保存','이 브라우저에서는 저장할 수 없습니다','No se pudo guardar en este navegador'],
+  '上限が上がる異常効果を付けるキャラがいない':['没有角色施加可提高上限的异常效应','상한이 오르는 이상효과를 부여하는 캐릭터가 없음','Nadie aplica un Efecto Negativo cuyo límite aumente'],
+  '味方が付ける結霜効果が厳霜効果になる':['我方施加的霜渐效应得到强化','아군이 부여하는 서리효과가 강화됨','La Rozadura gélida de los aliados se potencia'],
+  'データを読み込めなかったので、乗る効果を計算できません。ページを読み込み直してください。':['数据加载失败，无法计算生效的效果。请重新加载页面。','데이터를 불러오지 못해 적용되는 효과를 계산할 수 없습니다. 페이지를 새로고침해 주세요.','No se pudieron cargar los datos, así que no se pueden calcular los efectos. Recarga la página.'],
+  'データを読み込めなかったので、乗る効果を計算できません。':['数据加载失败，无法计算生效的效果。','데이터를 불러오지 못해 적용되는 효과를 계산할 수 없습니다.','No se pudieron cargar los datos, así que no se pueden calcular los efectos.'],
+  '一部に乗る':['部分生效','일부 적용','Parcial'],
+  'バフ一覧':['增益一览','버프 목록','Lista de mejoras'],
+  '乗る効果':['生效的效果','적용되는 효과','Efectos activos'],
+  '乗る効果はありません。':['没有生效的效果。','적용되는 효과가 없습니다.','No hay efectos activos.'],
+  '乗らない効果':['不生效的效果','적용되지 않는 효과','Efectos inactivos'],
+  '終奏の「次の登場キャラ」は、サブと回復・支援からはメインに、メインからはほかの2人に渡るとして計算しています。「最大」とある値は、共鳴効率やスタックの条件を満たしたときの値です。':[
+    '延奏技能中给“下一位登场角色”的效果，按副输出和治疗・辅助给主输出、主输出给另外两人来计算。标有“最大”的数值，是满足共鸣效率或层数条件时的数值。',
+    '반주 스킬의 "다음 등장 캐릭터" 효과는 서브 딜러와 힐러・서포터에서 메인 딜러로, 메인 딜러에서 나머지 두 명에게 전달되는 것으로 계산합니다. "최대"라고 표시된 수치는 공명 효율이나 중첩 조건을 충족했을 때의 수치입니다.',
+    'Los efectos de Habilidad Outro para «el siguiente Resonador» se cuentan como si pasaran del secundario y del apoyo al principal, y del principal a los otros dos. Los valores marcados como «máx.» suponen que se cumplen las condiciones de Regen. de energía o de acumulaciones.'],
+  '0つ':['0个','0개','0'],
+  '新しく乗る効果はない':['没有新增的生效效果','새로 적용되는 효과 없음','Sin efectos nuevos'],
+  '迎えていない':['未获得','미획득','No obtenido'],
+  '迎えている':['已获得','획득','Obtenido'],
+  'メインを選ぶ':['选择主输出','메인 딜러 선택','Elegir principal'],
+  'まだ迎えていない共鳴者がいます':['包含未获得的共鸣者','미획득 공명자가 포함되어 있습니다','Incluye Resonadores no obtenidos'],
+  '相性が良い組み合わせ　':['契合的组合：','궁합이 좋은 조합: ','Buenas parejas: '],
+  'あと1人入れると、この3人のメモを組み立てます。':['再加入1人，就会为这3人生成备注。','1명을 더 넣으면 이 3명의 메모를 만듭니다.','Añade uno más para crear una nota sobre los tres.'],
+  'データを読み込めなかったので、この3人のメモを組み立てられません。':['数据加载失败，无法为这3人生成备注。','데이터를 불러오지 못해 이 3명의 메모를 만들 수 없습니다.','No se pudieron cargar los datos, así que no se puede crear la nota de estos tres.'],
+  '枠を押すと手札が開き、共鳴者を選べます。':['点击空位打开手牌，即可选择共鸣者。','칸을 누르면 패가 열리고 공명자를 고를 수 있습니다.','Pulsa una casilla para abrir la mano y elegir un Resonador.'],
+  '空いている編成':['空队伍','빈 팀','Equipo vacío'],
+  'メインの立ち絵の場所を押すと手札が開き、共鳴者を選べます。':['点击主输出立绘的位置打开手牌，即可选择共鸣者。','메인 딜러 일러스트 자리를 누르면 패가 열리고 공명자를 고를 수 있습니다.','Pulsa la zona del retrato principal para abrir la mano y elegir un Resonador.'],
+  '詳細解説':['详细解说','상세 해설','Análisis'],
+  'おすすめ編成から選ぶ':['从推荐队伍中选择','추천 팀에서 고르기','Elegir entre las sugerencias'],
+  'この3人の間では、数字で示せる効果が乗りません。':['这3人之间没有可用数字表示的生效效果。','이 3명 사이에는 수치로 나타낼 수 있는 효과가 적용되지 않습니다.','Entre estos tres no se aplica ningún efecto numérico.'],
+  'データを読み込めなかったので、強みの数字は出ません。':['数据加载失败，无法显示优势数值。','데이터를 불러오지 못해 강점 수치를 표시하지 않습니다.','No se pudieron cargar los datos, así que no se muestran cifras.'],
+  'おすすめ編成':['推荐队伍','추천 팀','Sugerencias'],
+  '画像にする':['生成图片','이미지로 만들기','Crear imagen'],
+  '編成の操作':['队伍操作','팀 조작','Acciones del equipo'],
+  '前へ移す':['前移','앞으로 이동','Mover antes'],
+  '後ろへ移す':['后移','뒤로 이동','Mover después'],
+  'この編成を消す':['删除此队伍','이 팀 삭제','Eliminar este equipo'],
+  '編成を足す':['添加队伍','팀 추가','Añadir equipo'],
+  '編成を消しました':['已删除队伍','팀을 삭제했습니다','Equipo eliminado'],
+  '編成・役割':['配队・定位','팀 구성・역할','Equipos y roles'],
+  '2人組の相性':['双人契合','2인 조합 궁합','Sinergia en pareja'],
+  '鳴潮Wikiが、相性の良い相手に挙げています。':['日文鸣潮Wiki将他们列为契合的搭档。','일본어 명조 위키에서 궁합이 좋은 상대로 꼽고 있습니다.','La wiki japonesa los incluye como buenos compañeros.'],
+  'この中には、相性が挙がっている2人組がありません。':['这几位之中，没有被列为契合的两人组合。','이 중에는 궁합이 좋다고 꼽힌 2인 조합이 없습니다.','Entre estos Resonadores no hay parejas destacadas.'],
+  '出す順番':['出场顺序','출전 순서','Orden de salida'],
+  '補足':['补充','보충','Notas'],
+  'いまの編成':['当前队伍','현재 팀','Equipo actual'],
+  'この編成にする':['使用此队伍','이 팀으로 하기','Usar este equipo'],
+  '手持ちを選ぶと、迎えた共鳴者だけで組みます。':['选择我的角色后，只用已获得的共鸣者组队。',' 내 공명자를 고르면 획득한 공명자로만 구성합니다.',' Elige tus Resonadores para usar solo los que tienes.'],
+  'おすすめの編成にしました':['已应用推荐队伍','추천 팀을 적용했습니다','Se aplicó el equipo sugerido'],
+  '編成例':['队伍示例','팀 예시','Equipo de ejemplo'],
+  '相性の良い2人組から':['来自契合的两人组合','궁합 좋은 2인 조합에서','A partir de una buena pareja'],
+  '効果の計算から':['来自效果计算','효과 계산에서','A partir del cálculo'],
+  'カードの数字は、その共鳴者を入れたときに乗る効果です。':['卡牌上的数字，是加入该共鸣者后生效的效果。','카드의 숫자는 그 공명자를 넣었을 때 적용되는 효과입니다.','El número de cada carta es el efecto que aporta ese Resonador.'],
+  'カードに触れると、その共鳴者を入れたときに乗る効果が出ます。':['将指针移到卡牌上，即可查看加入该共鸣者后生效的效果。','카드에 마우스를 올리면 그 공명자를 넣었을 때 적용되는 효과가 나옵니다.','Pasa el cursor por una carta para ver los efectos que aporta ese Resonador.'],
+  '金色の枠と「相性◎」は、鳴潮Wikiが相性の良い相手に挙げている共鳴者です。':['金色边框和“契合◎”，表示日文鸣潮Wiki列为契合搭档的共鸣者。',' 금색 테두리와 "궁합◎"는 일본어 명조 위키가 궁합이 좋은 상대로 꼽은 공명자입니다.',' El marco dorado y ◎ indican compañeros destacados en la wiki japonesa.'],
+  '「手持ちを選ぶ」で迎えた共鳴者を選ぶと、手札がその共鳴者だけになります。':['用“选择我的角色”选出已获得的共鸣者后，手牌中只会显示这些共鸣者。',' "내 공명자 선택"에서 획득한 공명자를 고르면 패에 그 공명자만 나옵니다.',' Elige tus Resonadores para ver solo los tuyos.'],
+  'すべての属性':['全部属性','모든 속성','Todos los atributos'],
+  'まだ迎えていない共鳴者も出す':['也显示未获得的共鸣者','미획득 공명자도 표시','Mostrar también los no obtenidos'],
+  '相性◎、実装日の新しい順に並べています':['按契合◎、实装日期从新到旧排列','궁합◎, 출시일 최신순으로 정렬','Ordenado por ◎ y luego por lanzamiento más reciente'],
+  'この枠':['此位置','이 칸','Esta casilla'],
+  '相性◎':['契合◎','궁합◎','◎'],
+  '条件に合う共鳴者がいません。':['没有符合条件的共鸣者。','조건에 맞는 공명자가 없습니다.','Ningún Resonador coincide.'],
+  '前回の続き':['上次的进度','지난번 이어서','Donde lo dejaste'],
+  '保存した編成':['已保存：','저장됨:','Guardado:'],
+  '編成例（メモつき）その1':['附备注的队伍示例1','메모가 있는 팀 예시 1','Equipos de ejemplo con notas 1'],
+  '編成例（メモつき）その2':['附备注的队伍示例2','메모가 있는 팀 예시 2','Equipos de ejemplo con notas 2'],
+  '空の5編成':['5个空队伍','빈 팀 5개','Cinco equipos vacíos'],
+  '演出を控えめにしました。光の帯やカードの動きを止めます。':['已减少动画效果。光带和卡牌飞行动画将停止。','연출을 줄였습니다. 빛의 띠와 카드 이동 연출을 멈춥니다.','Animaciones reducidas. Se desactivan las franjas de luz y el vuelo de las cartas.'],
+  '演出をありにしました。':['已开启动画效果。','연출을 켰습니다.','Animaciones activadas.'],
+  '前回の続きの編成を、選んだ編成に置き換えます。前回の続きを残すには、先にメニューの「この編成を保存」を押してください。置き換えますか？':[
+    '将用所选队伍替换上次的进度。若要保留上次的进度，请先点击菜单中的“保存这些队伍”。确定替换吗？',
+    '지난번 이어서의 팀을 선택한 팀으로 바꿉니다. 지난번 팀을 남기려면 먼저 메뉴의 "이 팀들 저장"을 눌러 주세요. 바꿀까요?',
+    'Esto reemplaza los equipos donde lo dejaste. Para conservarlos, elige primero «Guardar estos equipos» en el menú. ¿Reemplazarlos?'],
+  '保存する名前を入れてください':['请输入保存名称','저장할 이름을 입력해 주세요','Nombre para estos equipos'],
+  '編成を保存しました':['已保存队伍','팀을 저장했습니다','Equipos guardados'],
+  '保存した編成を消しました':['已删除保存的队伍','저장한 팀을 삭제했습니다','Equipos guardados eliminados'],
+  '編成をテキストでコピーしました':['已将队伍复制为文本','팀을 텍스트로 복사했습니다','Equipos copiados como texto'],
+  'コピーできませんでした':['复制失败','복사하지 못했습니다','No se pudo copiar'],
+  'すべて':['全部','전체','Todos'],
+  'すべての役割':['全部定位','모든 역할','Todos los roles'],
+  '・実装日の新しい順':['・按实装日期从新到旧',' · 출시일 최신순',' · más recientes primero'],
+  '迎えた共鳴者を押してください':['请点击已获得的共鸣者','획득한 공명자를 눌러 주세요','Pulsa los Resonadores que tienes'],
+  'まだ手持ちを選んでいません。いまは全員を迎えた共鳴者として扱っています。手持ちを選ぶと、手札に迎えた共鳴者だけが並びます。':[
+    '还没有选择我的角色，目前将所有共鸣者都视为已获得。选择后，手牌中只会显示已获得的共鸣者。',
+    '아직 내 공명자를 고르지 않았습니다. 지금은 모든 공명자를 획득한 것으로 취급합니다. 고르면 패에 획득한 공명자만 나옵니다.',
+    'Aún no has elegido tus Resonadores, así que todos cuentan como obtenidos. Cuando los elijas, la mano mostrará solo los que tienes.'],
+  '手持ちを選ぶ':['选择我的角色','내 공명자 선택','Elegir tus Resonadores'],
+  '全員を迎える':['全部设为已获得','모두 획득','Marcar todos'],
+  '全員を外す':['全部取消','모두 해제','Desmarcar todos'],
+  '全員を迎えた共鳴者にしました':['已将全部共鸣者设为已获得','모든 공명자를 획득으로 설정했습니다','Todos marcados como obtenidos'],
+  '漂泊者のほかの共鳴者を、すべて「迎えていない」にしますか？':['要将漂泊者以外的共鸣者全部设为“未获得”吗？','방랑자를 제외한 공명자를 모두 "미획득"으로 할까요?','¿Marcar a todos excepto al Errante como no obtenidos?'],
+  '手持ち':['获得状态','획득 여부','Estado'],
+  '凸数':['共鸣链','공명 체인','Cadena de Resonancia'],
+  'まだ手持ちを選んでいません。ここで選ぶと、ほかの共鳴者は「迎えていない」から始まります（漂泊者は迎えている）。':[
+    '还没有选择我的角色。在这里选择后，其他共鸣者将从“未获得”开始（漂泊者为已获得）。',
+    '아직 내 공명자를 고르지 않았습니다. 여기서 고르면 다른 공명자는 "미획득"에서 시작합니다(방랑자는 획득).',
+    'Aún no has elegido tus Resonadores. Si eliges aquí, los demás empiezan como no obtenidos (el Errante cuenta como obtenido).'],
+  '凸数と武器は、選ばなくても使えます。選ぶと、凸の効果と武器の効果を計算に入れます。':[
+    '共鸣链和武器不选也可以使用。选择后，会把共鸣链和武器的效果计入计算。',
+    ' 공명 체인과 무기는 고르지 않아도 됩니다. 고르면 공명 체인과 무기의 효과를 계산에 넣습니다.',
+    ' La Cadena de Resonancia y el arma son opcionales. Si las indicas, sus efectos se suman al cálculo.'],
+  '登録は、このブラウザの中にだけ保存します。':['登记内容只保存在此浏览器中。',' 등록 내용은 이 브라우저에만 저장됩니다.',' Tus datos se guardan solo en este navegador.'],
+  '実装 Ver':['实装于Ver','출시 Ver','Lanzamiento: Ver'],
+  '手持ちの登録':['我的角色登记','내 공명자 등록','Tus Resonadores'],
+  '戦闘スタイル':['战斗风格','전투 스타일','Estilo de combate'],
+  '終奏スキル':['延奏技能','반주 스킬','Habilidad Outro'],
+  'チームへの効果':['对队伍的效果','팀에 주는 효과','Efectos para el equipo'],
+  'ほかのキャラに渡す効果':['给其他角色的效果','다른 캐릭터에게 주는 효과','Efectos para otros'],
+  'ほかのキャラに渡す効果はありません。':['没有给其他角色的效果。','다른 캐릭터에게 주는 효과가 없습니다.','No da efectos a otros.'],
+  '相性の良い共鳴者':['契合的共鸣者','궁합이 좋은 공명자','Buenos compañeros'],
+  '相性が良い理由':['契合的理由','궁합이 좋은 이유','Por qué funcionan bien juntos'],
+  '育成の要点':['培养要点','육성 요점','Consejos de desarrollo'],
+  'このツールについて':['关于本工具','이 도구에 대해','Acerca de esta herramienta'],
+  'このツールは、鳴潮のファンが個人で作った非公式のツールです。KURO GAMESとは関係がありません。':[
+    '本工具是一位鸣潮玩家个人制作的非官方工具，与KURO GAMES无关。',
+    '이 도구는 명조 팬이 개인적으로 만든 비공식 도구이며, KURO GAMES와는 관계가 없습니다.',
+    'Esta es una herramienta no oficial creada por un fan de Wuthering Waves. No está afiliada a KURO GAMES.'],
+  'このツールはベータ版で、制作者は画面、機能、データを予告なく変えることがあります。制作者は鳴潮Wikiの数値をもとに効果を計算しているので、画面の数字がゲームの中の数値と違うことがあります。更新のあとに、登録した手持ちや保存した編成を入れ直していただく場合があります。':[
+    '本工具为测试版，作者可能会不经通知更改界面、功能和数据。作者根据日文鸣潮Wiki的数值计算效果，因此画面上的数字可能与游戏内的数值不同。更新后，可能需要重新登记我的角色或重新保存队伍。',
+    '이 도구는 베타 버전으로, 제작자가 화면, 기능, 데이터를 예고 없이 바꿀 수 있습니다. 제작자는 일본어 명조 위키의 수치를 바탕으로 효과를 계산하므로 화면의 숫자가 게임 속 수치와 다를 수 있습니다. 업데이트 후에는 등록한 공명자나 저장한 팀을 다시 입력해야 할 수 있습니다.',
+    'Esta herramienta está en beta, y el autor puede cambiar sus pantallas, funciones y datos sin aviso. El autor calcula los efectos con los valores de la wiki, así que las cifras pueden diferir de las del juego. Tras una actualización, puede que tengas que volver a introducir tus Resonadores o tus equipos guardados.'],
+  '鳴潮のキャラクター、名称、画像の権利は、KURO GAMESに帰属します。':[
+    '鸣潮的角色、名称和图片的权利归KURO GAMES所有。',
+    '명조의 캐릭터, 명칭, 이미지에 관한 권리는 KURO GAMES에 있습니다.',
+    'Los personajes, nombres e imágenes de Wuthering Waves pertenecen a KURO GAMES.'],
+  '性能のデータは、2026年12月時点の鳴潮Wiki（wikiwiki.jp/w-w）の情報をもとに、制作者が要約したものです。誤りを含むことがあります。':[
+    '角色性能数据由作者根据2026年12月时日文鸣潮Wiki（wikiwiki.jp/w-w，粉丝维基）的信息整理而成，可能包含错误。',
+    '성능 데이터는 제작자가 2026년 12월 시점의 일본어 명조 위키(wikiwiki.jp/w-w, 팬 위키) 정보를 바탕으로 요약한 것으로, 오류가 있을 수 있습니다.',
+    'Los datos de los kits los resume el autor a partir de la wiki japonesa de Wuthering Waves (wikiwiki.jp/w-w), una wiki de fans, a diciembre de 2026, y pueden contener errores.'],
+  '登録した手持ち、保存した編成、演出の設定は、このブラウザの中にだけ保存し、どこにも送りません。このツールは、文字の形（フォント）をGoogle Fontsから読み込みます。':[
+    '已登记的角色、已保存的队伍和动画设置只保存在此浏览器中，不会发送到任何地方。本工具从Google Fonts加载字体。',
+    '등록한 공명자, 저장한 팀, 연출 설정은 이 브라우저에만 저장되며 어디에도 보내지 않습니다. 이 도구는 Google Fonts에서 글꼴을 불러옵니다.',
+    'Tus Resonadores, tus equipos guardados y el ajuste de animaciones se guardan solo en este navegador y no se envían a ningún sitio. Las fuentes se cargan desde Google Fonts.'],
+  '感想や誤りの連絡は、Xの<a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>までお寄せください。<a href="https://x.com/hashtag/%E9%B3%B4%E6%BD%AE%E7%B7%A8%E6%88%90%E8%88%9E%E5%8F%B0" target="_blank" rel="noopener">#鳴潮編成舞台</a>を付けてポストしてもらえたら、見に行きます。':[
+    '意见或错误报告，请通过X联系<a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>。带上<a href="https://x.com/hashtag/WuWaTeamStage" target="_blank" rel="noopener">#WuWaTeamStage</a>发帖的话，我会去看看。',
+    '감상이나 오류 제보는 X의 <a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>로 보내 주세요. <a href="https://x.com/hashtag/WuWaTeamStage" target="_blank" rel="noopener">#WuWaTeamStage</a>를 붙여 게시해 주시면 보러 가겠습니다.',
+    'Para comentarios o correcciones, escribe a <a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a> en X. Si publicas con <a href="https://x.com/hashtag/WuWaTeamStage" target="_blank" rel="noopener">#WuWaTeamStage</a>, pasaré a verlo.'],
+  'それでは、良い旅を。':['那么，祝你旅途愉快。','그럼, 좋은 여행 되세요.','Buen viaje.'],
+  'ベータ版・非公式のファンツール　出典：鳴潮Wiki':['测试版・非官方粉丝工具　出处：wikiwiki.jp/w-w','베타・비공식 팬 도구 · 출처: wikiwiki.jp/w-w','Beta · Herramienta no oficial de fans · Fuente: wikiwiki.jp/w-w'],
+  'あと1人入れると、乗る効果を計算します。':['再加入1人，就会计算生效的效果。','1명을 더 넣으면 적용되는 효과를 계산합니다.','Añade uno más para calcular los efectos.'],
+  'この3人の間で乗る効果はありません。':['这3人之间没有生效的效果。','이 3명 사이에 적용되는 효과가 없습니다.','No hay efectos activos entre estos tres.'],
+  '編成一覧':['队伍一览','팀 목록','Lista de equipos'],
+  'メインを入れると画像にできます':['加入主输出后即可生成图片','메인 딜러를 넣으면 이미지로 만들 수 있습니다','Añade un principal para crear la imagen'],
+  '共有用の画像':['分享用图片','공유용 이미지','Imagen para compartir'],
+  '編成の画像':['队伍图片','팀 이미지','Imagen del equipo'],
+  '全部の編成':['全部队伍','모든 팀','Todos los equipos'],
+  '画像をコピー':['复制图片','이미지 복사','Copiar imagen'],
+  '画像を保存':['保存图片','이미지 저장','Guardar imagen'],
+  'パソコンのファイルを直接開いているため、ブラウザの決まりで立ち絵を画像に入れられませんでした。Webで開いた版では、立ち絵が入ります。':[
+    '由于直接打开了本地文件，浏览器的规则不允许将立绘放入图片。网页版会包含立绘。',
+    'PC의 파일을 직접 열고 있어 브라우저 규칙상 일러스트를 이미지에 넣지 못했습니다. 웹으로 연 버전에는 일러스트가 들어갑니다.',
+    'Esta página se abrió como archivo local, así que el navegador no permite poner los retratos en la imagen. La versión web sí los incluye.'],
+  '画像をコピーしました':['已复制图片','이미지를 복사했습니다','Imagen copiada'],
+  'このブラウザではコピーできませんでした。「画像を保存」を使ってください':['此浏览器无法复制。请使用“保存图片”','이 브라우저에서는 복사할 수 없습니다. "이미지 저장"을 사용해 주세요','No se pudo copiar aquí. Usa «Guardar imagen»']
+};
 const TERMS = window.WUWA_TERMS || {};
 const TERM_EN_EXTRA = { 震撃協和:'Tune Rupture', 密集協和:'Tune Strain', 音骸スキル:'Echo Skill', 異常効果:'Negative Status',
   同奏:'Unison', 同奏増幅:'Unison Boon', ハック:'Hack', 斉爆:'Fusion Burst', 結霜:'Glacio Chafe', 音骸:'Echo', 電磁:'Electro Flare' };
 const termEn = ja => TERM_EN_EXTRA[ja] || (TERMS[ja] && TERMS[ja].en) || ja;
 const anomEn = a => termEn(a).replace(/ Effect$/, '');
 function nameOf(c){
-  if(!EN()) return c.name;
+  if(LANG === 'ja') return c.name;
+  if(LX()){
+    const t = TERM_LX[LANG][c.name] || (TERMS[c.name] && TERMS[c.name][LANG]);
+    if(t) return t.split(' / ')[0];
+    const r = /^(.+)（(.+)）$/.exec(c.name);
+    if(r) return LANG === 'zh' ? `${term(r[1])}（${term(r[2])}）` : LANG === 'ko' ? `${term(r[1])}(${term(r[2])})` : `${term(r[1])} (${term(r[2])})`;
+    I18N_MISS.add('名前:' + c.name);
+  }
   if(TERMS[c.name]) return TERMS[c.name].en;
   const m = /^(.+)（(.+)）$/.exec(c.name);
   return m ? `${termEn(m[1])} (${termEn(m[2])})` : c.name;
 }
 const joinEn = a => a.length <= 2 ? a.join(' and ') : a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1];
+const TERM_LX = {
+  zh:{ 震撃協和:'震谐', 密集協和:'集谐', 音骸スキル:'声骸技能', 異常効果:'异常效应', 同奏:'同奏', 同奏増幅:'同奏增幅', ハック:'骇破', 斉爆:'聚爆', 結霜:'霜渐', 音骸:'声骸', 電磁:'电磁',
+    変奏スキル:'变奏技能', 不協和:'偏谐', 不協和値:'偏谐值', 協和破壊:'谐度破坏', オフセット効果:'偏移效应', 仮想訓練:'模拟领域', 周期挑戦:'周期挑战', 組織長:'残星会会长', ロシュミットの弔鐘:'洛施密特的丧钟' },
+  ko:{ 震撃協和:'조화 파동', 密集協和:'조화 밀집', 音骸スキル:'에코 어빌리티', 異常効果:'이상효과', 同奏:'합일', 同奏増幅:'합일 증폭', ハック:'해킹', 斉爆:'불꽃', 結霜:'서리', 音骸:'에코', 電磁:'전자',
+    通常攻撃:'일반 공격', ダメージアップ:'피해 보너스', アンナ:'안나', ルシェル:'루시엘' },
+  es:{ 震撃協和:'Impacto de Tonalidad', 密集協和:'Tensión de Tonalidad', 音骸スキル:'Habilidad de Eco', 異常効果:'Efecto Negativo', 同奏:'Unísono', 同奏増幅:'Amplificación de Unísono', ハック:'hackeo',
+    斉爆:'Estallido de fusión', 結霜:'Rozadura gélida', 音骸:'Eco', 電磁:'Llamarada eléctrica' }
+};
+const termLx = ja => {
+  if(!ja) return '';
+  const x = TERM_LX[LANG][ja]; if(x) return x;
+  const t = TERMS[ja] && TERMS[ja][LANG]; if(t) return t.split(' / ')[0];
+  I18N_MISS.add('用語:' + ja); return termEn(ja);
+};
+const term = ja => LANG === 'ja' ? ja : EN() ? termEn(ja) : termLx(ja);
+const anomL = a => LANG === 'ja' ? a : EN() ? anomEn(a) : LANG === 'es' ? termLx(a).replace(/^Efecto de /, '') : termLx(a);
+const KO_J = { 은:['은','는'], 이:['이','가'], 을:['을','를'], 과:['과','와'], 으로:['으로','로'], 이다:['이다','다'] };
+const kj = (w, p) => {
+  w = String(w);
+  const ch = w.replace(/[\s)\]）」』"'%]+$/, '').slice(-1), c = ch.charCodeAt(0), [a, b] = KO_J[p];
+  let f = null;
+  if(c >= 0xAC00 && c <= 0xD7A3) f = (c - 0xAC00) % 28;
+  else if(/[0-9]/.test(ch)) f = /[013678]/.test(ch) ? (ch === '1' || ch === '7' || ch === '8' ? 8 : 1) : 0;
+  if(/%$/.test(w)) f = 0;
+  if(f === null) return `${w}${a}(${b})`;
+  if(p === '으로') return w + (f && f !== 8 ? a : b);
+  return w + (f ? a : b);
+};
+const joinL = a => {
+  if(LANG === 'ja') return a.length === 2 ? a.join('と') : a.join('、');
+  if(EN()) return joinEn(a);
+  if(a.length <= 1) return a.join('');
+  const last = a[a.length - 1], head = a.slice(0, -1);
+  if(LANG === 'zh') return head.join('、') + '和' + last;
+  if(LANG === 'ko') return a.length === 2 ? `${kj(a[0], '과')} ${a[1]}` : a.join(', ');
+  return head.join(', ') + (/^h?i(?![aeouáéó])/i.test(last) ? ' e ' : ' y ') + last;
+};
+const orL = a => {
+  if(LANG === 'zh') return a.join('或');
+  if(LANG === 'ko') return a.join(' 또는 ');
+  return a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + (/^h?o/i.test(a[a.length - 1]) ? ' u ' : ' o ') + a[a.length - 1];
+};
+const capL = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 
 const EL = { glacio:['凝縮','--el-glacio'], fusion:['焦熱','--el-fusion'], electro:['電導','--el-electro'], aero:['気動','--el-aero'], spectro:['回折','--el-spectro'], havoc:['消滅','--el-havoc'] };
 const ROLE_JA = { main:'メイン', sub:'サブ', support:'回復・支援', unknown:'未確認' };
 const ROLE_EN = { main:'Main DPS', sub:'Sub DPS', support:'Support', unknown:'Unknown' };
-const ROLE = new Proxy({}, { get:(o, k) => (EN() ? ROLE_EN : ROLE_JA)[k] });
+const ROLE_LX = { zh:{ main:'主输出', sub:'副输出', support:'治疗・辅助', unknown:'未确认' },
+  ko:{ main:'메인 딜러', sub:'서브 딜러', support:'힐러・서포터', unknown:'미확인' },
+  es:{ main:'Principal', sub:'Secundario', support:'Apoyo', unknown:'Sin confirmar' } };
+const ROLE = new Proxy({}, { get:(o, k) => (LANG === 'ja' ? ROLE_JA : EN() ? ROLE_EN : ROLE_LX[LANG])[k] });
 
 const PRE = [
   { id:'anna', name:'アンナ', el:null, weapon:null, star:5, role:'unknown', ver:'4.0',
-    line:'実装前のため、性能は未確認です。V4.0前半に実装される予定です。', line_en:'Not released yet, so the kit is unknown. Planned for V4.0 Phase 1.' },
+    line:'実装前のため、性能は未確認です。V4.0前半に実装される予定です。', line_en:'Not released yet, so the kit is unknown. Planned for V4.0 Phase 1.',
+    line_lx:{ zh:'尚未实装，性能未确认。预计于V4.0上半实装。', ko:'아직 출시되지 않아 성능은 확인되지 않았습니다. V4.0 전반에 출시될 예정입니다.', es:'Aún no ha salido, así que su kit no está confirmado. Saldrá en la primera fase de la V4.0.' } },
   { id:'luchelle', name:'ルシェル', el:null, weapon:null, star:5, role:'unknown', ver:'4.0',
-    line:'実装前のため、性能は未確認です。V4.0後半に実装される予定です。', line_en:'Not released yet, so the kit is unknown. Planned for V4.0 Phase 2.' }
+    line:'実装前のため、性能は未確認です。V4.0後半に実装される予定です。', line_en:'Not released yet, so the kit is unknown. Planned for V4.0 Phase 2.',
+    line_lx:{ zh:'尚未实装，性能未确认。预计于V4.0下半实装。', ko:'아직 출시되지 않아 성능은 확인되지 않았습니다. V4.0 후반에 출시될 예정입니다.', es:'Aún no ha salido, así que su kit no está confirmado. Saldrá en la segunda fase de la V4.0.' } }
 ];
 
 const PRESETS = [
@@ -697,7 +944,8 @@ const NOTES = {
   }
 };
 const SLOT_LABELS_JA = ['メイン','サブ','回復・支援'], SLOT_LABELS_EN = ['Main DPS','Sub DPS','Support'];
-const SLOT_LABELS = new Proxy([], { get:(o, k) => (EN() ? SLOT_LABELS_EN : SLOT_LABELS_JA)[k] });
+const SLOT_LABELS_LX = { zh:['主输出','副输出','治疗・辅助'], ko:['메인 딜러','서브 딜러','힐러・서포터'], es:['Principal','Secundario','Apoyo'] };
+const SLOT_LABELS = new Proxy([], { get:(o, k) => (LANG === 'ja' ? SLOT_LABELS_JA : EN() ? SLOT_LABELS_EN : SLOT_LABELS_LX[LANG])[k] });
 const STORE_KEY = 'wuwa_party_board_v03';
 const IMG_DIR = 'assets/chars/';
 const REL_AT = Object.fromEntries((window.WUWA_RELEASE || []).map((r, i) => [r.name, i]));
@@ -950,6 +1198,565 @@ const STAGE_EN = {
     ['15%','Team All DMG',"Verina's Outro Skill (30s)"],
     ['24%','Team DMG',"Lynae's Resonance Liberation (30s)"] ] }
 };
+const NOTES_LX = {
+ zh:{
+  'aemeath,lynae,mornye':{
+    aim:'爱弥斯以震谐作战，琳奈和莫宁在其上叠加额外的伤害。',
+    points:[
+      {h:'莫宁的印记使全队造成的伤害最多提高40%',
+       d:'队友触发谐度破坏时，莫宁会给敌人附加8秒的印记。敌人处于震谐・干涉状态期间，全队造成的伤害提高。数值随莫宁的共鸣效率提升，在260%时最大。爱弥斯能自行施加偏移，因此0链也能生效。'},
+      {h:'琳奈的延奏技能使爱弥斯的共鸣解放伤害提高25%',
+       d:'琳奈的延奏技能使下一位登场角色爱弥斯获得15%全属性伤害加深和25%共鸣解放伤害加深，持续14秒。爱弥斯的伤害大多是共鸣解放伤害，因此能吃到琳奈的全部增益。琳奈的共鸣解放使全队伤害提高24%，持续30秒。'},
+      {h:'莫宁的延奏技能使全队的全属性伤害提高25%，持续30秒',
+       d:'莫宁的共鸣解放领域会提高生命回复、抗打断和偏谐值累积。据Wiki所说，偏谐值累积加快后，每个循环都能触发谐度破坏。爱弥斯的延奏技能使另外两人的全属性伤害提高10%，持续20秒；能施加偏移的琳奈为20%。'}
+    ],
+    order:'按莫宁、琳奈、爱弥斯的顺序。琳奈的延奏增益只给下一位登场角色，切换后消失。',
+    memo:'据Wiki所说，在第一次强化共鸣技能之前触发谐度破坏，爱弥斯就能在印记的8秒内打完共鸣解放。'
+  },
+  'chisa,hiyuki,lucilla':{
+    aim:'把霜渐效应推到极限的配置。洛瑟菈和千咲强化绯雪施加的霜渐效应。',
+    points:[
+      {h:'洛瑟菈的延奏技能使霜渐效应伤害提高60%，持续30秒',
+       d:'洛瑟菈的固有技能还使敌人的冷凝抗性降低8%。她的共鸣解放后，其他在场共鸣者每施加一次霜渐效应，洛瑟菈都会再对附近的敌人施加两次霜渐效应。因此在绯雪在场时，她的效果也会持续生效。'},
+      {h:'千咲的延奏技能使霜渐效应的层数上限提高3',
+       d:'绯雪会强化霜渐效应，每次施加都按层数上限造成伤害。她每个循环约施加45次霜渐效应，因此上限提高会作用于全部45次。'},
+      {h:'千咲的延奏技能使全队无视敌人18%的防御',
+       d:'千咲的延奏效果在切换后仍然保留。绯雪的固有技能在队友施加霜渐效应或虚湮效应时触发，因此千咲也会提高绯雪本人的伤害。'}
+    ],
+    memo:'千咲的Wiki页面表示，霜渐效应约占这个队伍伤害的30%，是所有队伍中异常效应占比最大的。不过绯雪的页面表示，绯雪在2链以上时，琳奈和千咲的版本往往更适合她。'
+  },
+  'chisa,hiyuki,hoho':{
+    aim:'穗穗的雾之增益提高绯雪的攻击，千咲和穗穗都会提高霜渐效应的层数上限。',
+    points:[
+      {h:'穗穗的雾之增益使绯雪的攻击最多提高50%',
+       d:'拥有雾之增益的绯雪消耗强化霜渐效应时，攻击提高6秒，每次延长，最长14秒。据Wiki所说，绯雪只要按基本循环操作就能保持这个增益，Wiki称她是最能利用穗穗攻击增益的异常效应输出。数值随穗穗的共鸣效率提升，在260%时最大。'},
+      {h:'千咲和穗穗合计使霜渐效应上限提高6',
+       d:'千咲的延奏技能和穗穗的共鸣解放领域各使霜渐效应上限提高3，两者可以叠加。绯雪每次施加都按上限造成伤害，因此每一击都会变大。千咲的延奏技能还使全队无视敌人18%的防御。'},
+      {h:'穗穗的延奏技能使全队的全属性伤害提高25%，持续30秒',
+       d:'在穗穗的共鸣解放领域内，每6秒回复一次生命值。穗穗的固有技能还会每10分钟一次，让其他队友免于致命一击。'}
+    ],
+    order:'按穗穗、千咲、绯雪的顺序。若穗穗延奏技能6秒后千咲在场，千咲的延奏技能把绯雪换上场时，绯雪就能获得雾之增益。',
+    memo:'要传递雾之增益，穗穗延奏技能触发时需要至少600点共鸣能力资源。绯雪下场后雾之增益消失。'
+  },
+  'hiyuki,hoho,lynae':{
+    aim:'琳奈和穗穗的增益提高绯雪本人的共鸣解放伤害。',
+    points:[
+      {h:'琳奈的延奏技能使绯雪的共鸣解放伤害提高25%',
+       d:'琳奈的延奏技能使下一位登场角色绯雪获得15%全属性伤害加深和25%共鸣解放伤害加深，持续14秒。绯雪普攻的居合斩算作共鸣解放伤害，因此同样会被加深。'},
+      {h:'穗穗的雾之增益使绯雪的攻击最多提高50%',
+       d:'若穗穗延奏技能6秒后琳奈在场，琳奈的延奏技能把绯雪换上场时，绯雪就能获得雾之增益。绯雪每次消耗强化霜渐效应，攻击增益的持续时间都会延长。'},
+      {h:'琳奈的伤害加成与穗穗的伤害加深相乘',
+       d:'琳奈的共鸣解放使全队伤害提高24%，持续30秒；穗穗的延奏技能使全队的全属性伤害提高25%，持续30秒。据Wiki所说，伤害加成和伤害加深是不同的乘区。在穗穗的共鸣解放领域内，霜渐效应上限也会提高3。'}
+    ],
+    order:'按穗穗、琳奈、绯雪的顺序。琳奈的加深和雾之增益都只给下一位登场角色。',
+    memo:'绯雪的Wiki页面表示，绯雪在2链以上时，琳奈和千咲的版本往往更适合她；这个队伍把千咲换成了穗穗。'
+  },
+  'iuno,rover_aero,shorekeeper':{
+    aim:'气动属性的尤诺叠加漂泊者（气动）和守岸人的增益。',
+    points:[
+      {h:'守岸人的星域使暴击提高12.5%、暴击伤害提高25%',
+       d:'这些是最大值，作用于领域内的队友。数值随守岸人的共鸣效率提升。要达到最大值，需在守岸人的共鸣解放后不久使用两次变奏技能。'},
+      {h:'守岸人的延奏技能使全队的全属性伤害提高15%，持续30秒',
+       d:'这个效果在切换后仍然保留。守岸人的延奏技能还会让最多5次闪避即使在被击退后也视为成功，并可以接闪避反击。'},
+      {h:'漂泊者（气动）的武器使气动伤害提高26%',
+       d:'据Wiki所说，漂泊者（气动）的这把武器为谐振5阶时，漂泊者（气动）会给登场的共鸣者26%的气动伤害加深。它在切换后仍然保留，因此也会强化气动属性的尤诺。尤诺在新月状态下的攻击大多是共鸣解放伤害。'}
+    ],
+    order:'按守岸人、漂泊者（气动）、尤诺的顺序。守岸人共鸣解放后，漂泊者（气动）和尤诺的变奏技能正好凑齐所需的两次。',
+    memo:'漂泊者（气动）无法独自施加风蚀效应，因此这里用不上漂泊者（气动）延奏技能的上限提高。Wiki认为最能提高尤诺队伍伤害的搭档是琳奈。'
+  },
+  'anna,lily,luchelle':{
+    aim:'安娜（V4.0上半）和露希尔（V4.0下半）实装后才能组成的队伍。两人的性能在实装前未知，因此这里说明莉莉的效果。',
+    points:[
+      {h:'莉莉的延奏技能使全队的全属性伤害提高25%，持续30秒',
+       d:'莉莉的固有技能会在在场共鸣者的生命值为50%以上时，使受到的伤害降低10%。'},
+      {h:'莉莉的花之增益使全队的攻击最多提高28%',
+       d:'莉莉的共鸣解放后，队友每使用一次变奏技能就叠加1层。每层攻击最多提高7%，4层时最多28%，持续25秒。'},
+      {h:'以声骸技能作战的共鸣者还能获得第二个增益',
+       d:'莉莉的延奏技能后，在场共鸣者会根据增幅层数获得最多28%的攻击，以及最多10%的声骸技能暴击和最多20%的声骸技能暴击伤害。安娜和露希尔能否利用这个效果，要等实装后才知道。'}
+    ],
+    order:'莉莉先出场。据Wiki所说，莉莉不靠变奏技能约6.5秒就能用出延奏技能，适合第一个出场。'
+  },
+  'encore,sanhua,verina':{
+    aim:'安可以普攻作战，散华和维里奈为她叠加增益。',
+    points:[
+      {h:'散华的延奏技能使安可的普攻伤害提高38%，持续14秒',
+       d:'安可的主要伤害来自强化普攻，因此这个加深会生效。Wiki把所有玩家都能获得的散华列为安可的搭档。'},
+      {h:'维里奈的延奏技能使全队的全属性伤害提高15%，持续30秒',
+       d:'这个效果在切换后仍然保留。维里奈的固有技能还使全队的攻击提高20%。'},
+      {h:'维里奈在场时间短，安可能有更多时间作战',
+       d:'据Wiki所说，维里奈积攒协奏能量很快，能迅速用出延奏技能。她的延奏技能在6秒内治疗下一位登场角色，她的空中攻击也会治疗全队。'}
+    ],
+    order:'按维里奈、散华、安可的顺序。散华的延奏增益只给下一位登场角色，切换后消失。',
+    memo:'安可没有抗打断提升，因此被打出硬直或击退时会失去攻击的机会。'
+  },
+  'aemeath,lynae,shorekeeper':{
+    aim:'爱弥斯以震谐作战，琳奈和守岸人在其上叠加增益。',
+    points:[
+      {h:'琳奈的延奏技能使爱弥斯的共鸣解放伤害提高25%',
+       d:'琳奈的延奏技能使下一位登场角色爱弥斯获得15%全属性伤害加深和25%共鸣解放伤害加深，持续14秒。琳奈的共鸣解放使全队伤害提高24%，持续30秒。'},
+      {h:'守岸人的星域使暴击提高12.5%、暴击伤害提高25%',
+       d:'这些是最大值。要达到最大值，需在守岸人的共鸣解放后不久使用两次变奏技能。守岸人的延奏技能使全队的全属性伤害提高15%，持续30秒。'},
+      {h:'爱弥斯的延奏技能使琳奈的全属性伤害提高20%，持续20秒',
+       d:'爱弥斯的延奏技能使另外两人的全属性伤害提高10%。琳奈能施加震谐・偏移，因此她获得20%。'}
+    ],
+    memo:'与莫宁的版本相比，没有使造成伤害最多提高40%的印记，但增加了守岸人的暴击增益。守岸人的Wiki页面没有列出响应震谐的效果。'
+  },
+  'iuno,rover_aero,verina':{
+    aim:'气动输出尤诺，叠加漂泊者（气动）和维里奈的增益。',
+    points:[
+      {h:'维里奈的延奏技能使全队的全属性伤害提高15%，持续30秒',
+       d:'这个效果在切换后仍然保留。维里奈的固有技能还使全队的攻击提高20%。'},
+      {h:'维里奈在场时间短，尤诺能有更多时间作战',
+       d:'据Wiki所说，维里奈积攒协奏能量很快，能迅速用出延奏技能。'},
+      {h:'漂泊者（气动）的武器使气动伤害提高26%',
+       d:'据Wiki所说，漂泊者（气动）的这把武器为谐振5阶时，漂泊者（气动）会给登场的共鸣者26%的气动伤害加深。它在切换后仍然保留，因此也会强化气动属性的尤诺。'}
+    ],
+    memo:'与守岸人的版本相比，没有暴击增益（暴击12.5%、暴击伤害25%），但增加了维里奈20%的攻击增益。'
+  },
+  'baizhi,hiyuki,sanhua':{
+    aim:'绯雪与散华、白芷组队。',
+    points:[
+      {h:'散华积攒协奏能量快，能缩短绯雪的循环',
+       d:'据Wiki所说，散华延奏技能的普攻伤害加深对绯雪无效，但她积攒协奏能量快，能缩短绯雪的循环。有散华6链的效果或轻云出月套装的攻击增益时，她可以作为替补搭档。'},
+      {h:'白芷的延奏技能使下一位登场角色的全属性伤害提高15%',
+       d:'白芷的延奏技能在30秒内持续治疗下一位登场角色，治疗期间全属性伤害提高15%。拾取白芷音符的共鸣者攻击提高15%，持续20秒。'},
+      {h:'白芷6链的效果使全队的冷凝伤害提高',
+       d:'绯雪是冷凝属性，因此据Wiki所说，6链的白芷比维里奈提供更多增益，搭配更好。这个效果也需要拾取音符。'}
+    ],
+    memo:'白芷6链的效果只有白芷为6链时才生效。'
+  },
+  'lynae,sanhua,verina':{
+    aim:'以琳奈为主输出的队伍。',
+    points:[
+      {h:'散华的延奏技能使琳奈的普攻伤害提高38%，持续14秒',
+       d:'据Wiki所说，琳奈担任主输出时，应带上散华或洛可可的普攻伤害加深。'},
+      {h:'维里奈的延奏技能使全队的全属性伤害提高15%，持续30秒',
+       d:'这个效果在切换后仍然保留。维里奈的固有技能还使全队的攻击提高20%。'},
+      {h:'琳奈的共鸣解放使全队伤害提高24%，持续30秒',
+       d:'琳奈的共鸣解放作用于全队，因此作为主输出作战的琳奈本人造成的伤害也会提高。'}
+    ],
+    order:'按维里奈、散华、琳奈的顺序。散华的延奏增益只给下一位登场角色，切换后消失。'
+  }
+ },
+ ko:{
+  'aemeath,lynae,mornye':{
+    aim:'에이메스가 조화 파동으로 싸우고, 린네와 모니에가 그 위에 피해를 더 쌓습니다.',
+    points:[
+      {h:'모니에의 표식이 팀 전체의 주는 피해를 최대 40% 올립니다',
+       d:'아군이 조화도 파괴를 일으키면 모니에가 적에게 8초 동안 표식을 남깁니다. 적이 조화 파동・간섭 상태인 동안 팀 전체의 주는 피해가 오릅니다. 수치는 모니에의 공명 효율에 비례하며 260%에서 최대입니다. 에이메스는 스스로 이탈을 부여할 수 있으므로 공명 체인 0단계에서도 작동합니다.'},
+      {h:'린네의 반주 스킬이 에이메스의 공명 해방 피해를 25% 올립니다',
+       d:'린네의 반주 스킬로 다음 등장 캐릭터인 에이메스가 14초 동안 모든 속성 피해 부스트 15%와 공명 해방 피해 부스트 25%를 얻습니다. 에이메스의 피해는 대부분 공명 해방 피해라서 린네의 버프를 모두 받습니다. 린네의 공명 해방은 30초 동안 팀 전체의 피해를 24% 올립니다.'},
+      {h:'모니에의 반주 스킬이 30초 동안 팀 전체의 모든 속성 피해를 25% 올립니다',
+       d:'모니에의 공명 해방 영역은 HP 회복, 경직 저항력, 부조화 수치 누적을 높입니다. 위키에 따르면 부조화 수치가 빨리 쌓여서 사이클마다 조화도 파괴를 일으킬 수 있습니다. 에이메스의 반주 스킬은 나머지 두 사람의 모든 속성 피해를 20초 동안 10% 올리고, 이탈을 부여할 수 있는 린네에게는 20%를 줍니다.'}
+    ],
+    order:'모니에, 린네, 에이메스 순서입니다. 린네의 반주 버프는 다음 등장 캐릭터에게만 가며 교체하면 사라집니다.',
+    memo:'위키에 따르면 첫 강화 공명 스킬 직전에 조화도 파괴를 일으키면 에이메스가 표식의 8초 안에 공명 해방을 끝낼 수 있습니다.'
+  },
+  'chisa,hiyuki,lucilla':{
+    aim:'서리효과를 가장 멀리 끌어올리는 구성입니다. 루실라와 치사가 히유키가 부여하는 서리효과를 강화합니다.',
+    points:[
+      {h:'루실라의 반주 스킬이 30초 동안 서리효과 피해를 60% 올립니다',
+       d:'루실라의 고유 스킬은 적의 응결 저항도 8% 낮춥니다. 그녀의 공명 해방 후, 다른 필드 위 공명자가 서리효과를 부여할 때마다 루실라가 주변의 적에게 서리효과를 두 번 더 부여합니다. 그래서 히유키가 필드에 있는 동안에도 그녀의 효과가 계속 작동합니다.'},
+      {h:'치사의 반주 스킬이 서리효과의 최대 중첩을 3 늘립니다',
+       d:'히유키는 서리효과를 강화해, 부여할 때마다 최대 중첩을 기준으로 피해를 줍니다. 한 사이클에 서리효과를 약 45번 부여하므로, 상한 증가가 45번 모두에 더해집니다.'},
+      {h:'치사의 반주 스킬로 팀이 적의 방어력 18%를 무시합니다',
+       d:'치사의 반주 효과는 교체한 뒤에도 남습니다. 히유키의 고유 스킬은 아군이 서리효과나 암흑효과를 부여할 때 발동하므로, 치사는 히유키 자신의 피해도 올립니다.'}
+    ],
+    memo:'치사의 위키 페이지에 따르면 이 팀의 피해 중 약 30%가 서리효과로, 모든 팀 가운데 이상효과 비중이 가장 큽니다. 다만 히유키의 페이지는 히유키가 공명 체인 2단계 이상이면 린네와 치사 버전이 더 잘 맞는 경향이 있다고 말합니다.'
+  },
+  'chisa,hiyuki,hoho':{
+    aim:'수수의 안개 버프가 히유키의 공격력을 올리고, 치사와 수수가 함께 서리효과의 최대 중첩을 늘립니다.',
+    points:[
+      {h:'수수의 안개 버프가 히유키의 공격력을 최대 50% 올립니다',
+       d:'안개 버프를 가진 히유키가 강화 서리효과를 소모하면 공격력이 6초 동안 오르고, 소모할 때마다 최대 14초까지 연장됩니다. 위키에 따르면 히유키는 기본 사이클만 돌려도 이 버프를 유지하며, 수수의 공격력 버프를 가장 잘 쓰는 이상효과 딜러로 꼽힙니다. 수치는 수수의 공명 효율에 비례하며 260%에서 최대입니다.'},
+      {h:'치사와 수수가 합쳐서 서리효과 상한을 6 늘립니다',
+       d:'치사의 반주 스킬과 수수의 공명 해방 영역이 각각 서리효과 상한을 3씩 늘리며, 둘은 중첩됩니다. 히유키는 부여할 때마다 상한을 기준으로 피해를 주므로 모든 타격이 커집니다. 치사의 반주 스킬로 팀이 적의 방어력 18%도 무시합니다.'},
+      {h:'수수의 반주 스킬이 30초 동안 팀 전체의 모든 속성 피해를 25% 올립니다',
+       d:'수수의 공명 해방 영역 안에서는 6초마다 HP가 회복됩니다. 수수의 고유 스킬은 10분에 한 번, 다른 아군이 치명타로 쓰러지는 것을 막습니다.'}
+    ],
+    order:'수수, 치사, 히유키 순서입니다. 수수의 반주 스킬 6초 뒤 치사가 필드에 있으면, 치사의 반주 스킬로 교체되어 나온 히유키가 안개 버프를 받습니다.',
+    memo:'안개 버프를 넘기려면 수수의 반주 스킬이 발동할 때 공명 어빌리티 자원이 600 이상이어야 합니다. 히유키가 교체되어 나가면 안개 버프는 사라집니다.'
+  },
+  'hiyuki,hoho,lynae':{
+    aim:'린네와 수수의 버프가 히유키 자신의 공명 해방 피해를 올립니다.',
+    points:[
+      {h:'린네의 반주 스킬이 히유키의 공명 해방 피해를 25% 올립니다',
+       d:'린네의 반주 스킬로 다음 등장 캐릭터인 히유키가 14초 동안 모든 속성 피해 부스트 15%와 공명 해방 피해 부스트 25%를 얻습니다. 히유키의 일반 공격 발도술 베기는 공명 해방 피해로 취급되므로 함께 부스트됩니다.'},
+      {h:'수수의 안개 버프가 히유키의 공격력을 최대 50% 올립니다',
+       d:'수수의 반주 스킬 6초 뒤 린네가 필드에 있으면, 린네의 반주 스킬로 교체되어 나온 히유키가 안개 버프를 받습니다. 히유키가 강화 서리효과를 소모할 때마다 공격력 버프가 더 오래 유지됩니다.'},
+      {h:'린네의 피해 보너스와 수수의 피해 부스트가 곱해집니다',
+       d:'린네의 공명 해방은 30초 동안 팀 전체의 피해를 24% 올리고, 수수의 반주 스킬은 30초 동안 팀 전체의 모든 속성 피해를 25% 올립니다. 위키에 따르면 피해 보너스와 피해 부스트는 서로 다른 곱셈 칸입니다. 수수의 공명 해방 영역 안에서는 서리효과 상한도 3 늘어납니다.'}
+    ],
+    order:'수수, 린네, 히유키 순서입니다. 린네의 부스트와 안개 버프는 모두 다음 등장 캐릭터에게만 갑니다.',
+    memo:'히유키의 위키 페이지는 히유키가 공명 체인 2단계 이상이면 린네와 치사 버전이 더 잘 맞는 경향이 있다고 말하며, 이 팀은 치사 대신 수수를 넣었습니다.'
+  },
+  'iuno,rover_aero,shorekeeper':{
+    aim:'기류 속성인 유노에게 방랑자(기류)와 파수인의 버프를 쌓습니다.',
+    points:[
+      {h:'파수인의 성역이 크리티컬을 12.5%, 크리티컬 피해를 25% 올립니다',
+       d:'모두 최대값이며 영역 안의 아군에게 적용됩니다. 수치는 파수인의 공명 효율에 비례합니다. 최대에 도달하려면 파수인의 공명 해방 직후 변주 스킬을 두 번 씁니다.'},
+      {h:'파수인의 반주 스킬이 30초 동안 팀 전체의 모든 속성 피해를 15% 올립니다',
+       d:'이 효과는 교체한 뒤에도 남습니다. 파수인의 반주 스킬은 넉백 직후라도 최대 5번의 회피를 성공으로 취급하며, 회피 반격으로 이어갈 수 있습니다.'},
+      {h:'방랑자(기류)의 무기가 기류 피해를 26% 올립니다',
+       d:'위키에 따르면 방랑자(기류)가 이 무기를 5단계로 장착하면, 등장하는 공명자에게 기류 피해 부스트 26%를 줍니다. 교체한 뒤에도 남으므로 기류 속성인 유노도 강화합니다. 초승달 상태에서 유노의 공격은 대부분 공명 해방 피해입니다.'}
+    ],
+    order:'파수인, 방랑자(기류), 유노 순서입니다. 파수인의 공명 해방 뒤 방랑자(기류)와 유노의 변주 스킬이 필요한 두 번을 채웁니다.',
+    memo:'방랑자(기류)는 혼자서 풍식효과를 부여할 수 없으므로, 여기서는 방랑자(기류)의 반주 스킬이 주는 상한 증가를 쓰지 못합니다. 위키는 유노 팀의 피해를 가장 크게 올리는 파트너로 린네를 꼽습니다.'
+  },
+  'anna,lily,luchelle':{
+    aim:'안나(V4.0 전반)와 루시엘(V4.0 후반)이 출시되면 만들 수 있는 팀입니다. 두 사람의 성능은 출시 전이라 알 수 없으므로 릴리의 효과를 설명합니다.',
+    points:[
+      {h:'릴리의 반주 스킬이 30초 동안 팀 전체의 모든 속성 피해를 25% 올립니다',
+       d:'릴리의 고유 스킬은 필드 위 공명자의 HP가 50% 이상일 때 받는 피해를 10% 줄입니다.'},
+      {h:'릴리의 꽃 버프가 팀 전체의 공격력을 최대 28% 올립니다',
+       d:'릴리의 공명 해방 후 아군이 변주 스킬을 쓸 때마다 1중첩이 쌓입니다. 중첩마다 공격력이 최대 7%, 4중첩에서 최대 28% 오르며 25초 동안 유지됩니다.'},
+      {h:'에코 어빌리티로 싸우는 공명자는 두 번째 버프도 받습니다',
+       d:'릴리의 반주 스킬 후 필드 위 공명자는 증폭 중첩에 따라 공격력이 최대 28% 오르고, 에코 어빌리티의 크리티컬이 최대 10%, 크리티컬 피해가 최대 20% 오릅니다. 안나와 루시엘이 이 효과를 쓸 수 있는지는 출시 후에 알 수 있습니다.'}
+    ],
+    order:'릴리가 먼저 나갑니다. 위키에 따르면 릴리는 변주 스킬 없이 약 6.5초 만에 반주 스킬에 도달하므로 첫 번째 자리에 맞습니다.'
+  },
+  'encore,sanhua,verina':{
+    aim:'앙코가 일반 공격으로 싸우고, 산화와 벨리나가 그녀에게 버프를 쌓습니다.',
+    points:[
+      {h:'산화의 반주 스킬이 14초 동안 앙코의 일반 공격 피해를 38% 올립니다',
+       d:'앙코의 주된 피해는 강화 일반 공격이므로 이 부스트가 적용됩니다. 위키는 모든 플레이어가 얻을 수 있는 산화를 앙코의 파트너로 꼽습니다.'},
+      {h:'벨리나의 반주 스킬이 30초 동안 팀 전체의 모든 속성 피해를 15% 올립니다',
+       d:'이 효과는 교체한 뒤에도 남습니다. 벨리나의 고유 스킬은 팀 전체의 공격력도 20% 올립니다.'},
+      {h:'벨리나의 필드 시간이 짧아 앙코가 더 오래 싸울 수 있습니다',
+       d:'위키에 따르면 벨리나는 협주 에너지를 빨리 모아 반주 스킬에 빠르게 도달합니다. 그녀의 반주 스킬은 다음 등장 캐릭터를 6초 동안 회복하고, 공중 공격도 팀 전체를 회복합니다.'}
+    ],
+    order:'벨리나, 산화, 앙코 순서입니다. 산화의 반주 버프는 다음 등장 캐릭터에게만 가며 교체하면 사라집니다.',
+    memo:'앙코에게는 경직 저항력 증가가 없어서, 경직이나 넉백을 당하면 공격할 기회를 잃습니다.'
+  },
+  'aemeath,lynae,shorekeeper':{
+    aim:'에이메스가 조화 파동으로 싸우고, 린네와 파수인이 그 위에 버프를 쌓습니다.',
+    points:[
+      {h:'린네의 반주 스킬이 에이메스의 공명 해방 피해를 25% 올립니다',
+       d:'린네의 반주 스킬로 다음 등장 캐릭터인 에이메스가 14초 동안 모든 속성 피해 부스트 15%와 공명 해방 피해 부스트 25%를 얻습니다. 린네의 공명 해방은 30초 동안 팀 전체의 피해를 24% 올립니다.'},
+      {h:'파수인의 성역이 크리티컬을 12.5%, 크리티컬 피해를 25% 올립니다',
+       d:'모두 최대값입니다. 최대에 도달하려면 파수인의 공명 해방 직후 변주 스킬을 두 번 씁니다. 파수인의 반주 스킬은 30초 동안 팀 전체의 모든 속성 피해를 15% 올립니다.'},
+      {h:'에이메스의 반주 스킬이 20초 동안 린네의 모든 속성 피해를 20% 올립니다',
+       d:'에이메스의 반주 스킬은 나머지 두 사람의 모든 속성 피해를 10% 올립니다. 린네는 조화 파동・이탈을 부여할 수 있으므로 20%를 받습니다.'}
+    ],
+    memo:'모니에 버전과 비교하면 주는 피해를 최대 40% 올리는 표식은 없지만, 대신 파수인의 크리티컬 버프가 더해집니다. 파수인의 위키 페이지에는 조화 파동에 반응하는 효과가 없습니다.'
+  },
+  'iuno,rover_aero,verina':{
+    aim:'기류 딜러 유노에게 방랑자(기류)와 벨리나의 버프를 쌓습니다.',
+    points:[
+      {h:'벨리나의 반주 스킬이 30초 동안 팀 전체의 모든 속성 피해를 15% 올립니다',
+       d:'이 효과는 교체한 뒤에도 남습니다. 벨리나의 고유 스킬은 팀 전체의 공격력도 20% 올립니다.'},
+      {h:'벨리나의 필드 시간이 짧아 유노가 더 오래 싸울 수 있습니다',
+       d:'위키에 따르면 벨리나는 협주 에너지를 빨리 모아 반주 스킬에 빠르게 도달합니다.'},
+      {h:'방랑자(기류)의 무기가 기류 피해를 26% 올립니다',
+       d:'위키에 따르면 방랑자(기류)가 이 무기를 5단계로 장착하면, 등장하는 공명자에게 기류 피해 부스트 26%를 줍니다. 교체한 뒤에도 남으므로 기류 속성인 유노도 강화합니다.'}
+    ],
+    memo:'파수인 버전과 비교하면 크리티컬 버프(크리티컬 12.5%, 크리티컬 피해 25%)는 없지만, 대신 벨리나의 공격력 20% 버프가 더해집니다.'
+  },
+  'baizhi,hiyuki,sanhua':{
+    aim:'히유키를 산화, 설지와 함께 씁니다.',
+    points:[
+      {h:'산화의 빠른 협주 에너지가 히유키의 사이클을 줄입니다',
+       d:'위키에 따르면 산화의 반주 스킬이 주는 일반 공격 부스트는 히유키에게 아무 효과가 없지만, 협주 에너지를 빨리 모아 히유키의 사이클을 줄입니다. 산화의 공명 체인 6단계 효과나 떠오르는 구름 세트의 공격력 버프가 있으면 대체 파트너로 쓸 수 있습니다.'},
+      {h:'설지의 반주 스킬이 다음 등장 캐릭터의 모든 속성 피해를 15% 올립니다',
+       d:'설지의 반주 스킬은 30초 동안 다음 등장 캐릭터를 계속 회복하며, 회복하는 동안 모든 속성 피해가 15% 오릅니다. 설지의 음표를 주운 공명자는 20초 동안 공격력이 15% 오릅니다.'},
+      {h:'설지의 공명 체인 6단계 효과가 팀 전체의 응결 피해를 올립니다',
+       d:'히유키는 응결 속성이므로, 위키에 따르면 6단계 설지는 벨리나보다 버프가 많아 더 잘 맞습니다. 이 효과도 음표를 주워야 합니다.'}
+    ],
+    memo:'설지의 공명 체인 6단계 효과는 설지가 6단계일 때만 적용됩니다.'
+  },
+  'lynae,sanhua,verina':{
+    aim:'린네를 메인 딜러로 쓰는 팀입니다.',
+    points:[
+      {h:'산화의 반주 스킬이 14초 동안 린네의 일반 공격 피해를 38% 올립니다',
+       d:'위키에 따르면 린네가 메인 딜러일 때는 산화나 로코코의 일반 공격 피해 부스트를 챙기라고 합니다.'},
+      {h:'벨리나의 반주 스킬이 30초 동안 팀 전체의 모든 속성 피해를 15% 올립니다',
+       d:'이 효과는 교체한 뒤에도 남습니다. 벨리나의 고유 스킬은 팀 전체의 공격력도 20% 올립니다.'},
+      {h:'린네의 공명 해방이 30초 동안 팀 전체의 피해를 24% 올립니다',
+       d:'린네의 공명 해방은 팀 전체에 적용되므로, 메인 딜러로 싸우는 린네 자신의 피해도 오릅니다.'}
+    ],
+    order:'벨리나, 산화, 린네 순서입니다. 산화의 반주 버프는 다음 등장 캐릭터에게만 가며 교체하면 사라집니다.'
+  }
+ },
+ es:{
+  'aemeath,lynae,mornye':{
+    aim:'Aemeath lucha con Impacto de Tonalidad mientras Lynae y Mornye suman daño extra.',
+    points:[
+      {h:'La marca de Mornye aumenta hasta un 40% el daño infligido de todo el equipo',
+       d:'Cuando un compañero provoca una Ruptura de Tonalidad, Mornye pone una marca de 8 s al enemigo. Mientras el enemigo está en Impacto de Tonalidad: Interferencia, todo el equipo inflige más daño. La mejora escala con la Regen. de energía de Mornye y llega al máximo con un 260%. Aemeath puede aplicar Transición ella sola, así que funciona con Cadena 0.'},
+      {h:'La Habilidad Outro de Lynae aumenta un 25% el daño de Liberación de resonancia de Aemeath',
+       d:'Con la Habilidad Outro de Lynae, el siguiente Resonador, Aemeath, recibe un 15% de amplificación de todo el daño y un 25% de amplificación de daño de Liberación de resonancia durante 14 s. La mayor parte del daño de Aemeath es daño de Liberación de resonancia, así que aprovecha todas las mejoras de Lynae. La Liberación de resonancia de Lynae aumenta un 24% el daño de todo el equipo durante 30 s.'},
+      {h:'La Habilidad Outro de Mornye aumenta un 25% todo el daño del equipo durante 30 s',
+       d:'El campo de la Liberación de resonancia de Mornye mejora la recuperación de PS, la Anti-interrupción y la acumulación de Desentono. La wiki dice que, al acumular Desentono más rápido, el equipo provoca una Ruptura de Tonalidad en cada rotación. La Habilidad Outro de Aemeath aumenta un 10% todo el daño de los otros dos durante 20 s, y un 20% para Lynae, que puede aplicar Transición.'}
+    ],
+    order:'Mornye, luego Lynae y después Aemeath. La mejora Outro de Lynae solo va al siguiente Resonador y termina al cambiar.',
+    memo:'La wiki dice que provocar la Ruptura de Tonalidad justo antes de la primera Habilidad de resonancia potenciada permite a Aemeath terminar su Liberación de resonancia dentro de los 8 s de la marca.'
+  },
+  'chisa,hiyuki,lucilla':{
+    aim:'La configuración que lleva más lejos la Rozadura gélida. Lucilla y Chisa potencian la Rozadura gélida que aplica Hiyuki.',
+    points:[
+      {h:'La Habilidad Outro de Lucilla aumenta un 60% el daño de Rozadura gélida durante 30 s',
+       d:'La Habilidad inherente de Lucilla también reduce un 8% la RES Gelio del enemigo. Tras su Liberación de resonancia, cada vez que otro Resonador en campo aplica Rozadura gélida, Lucilla la aplica dos veces más a los enemigos cercanos. Así sus efectos siguen funcionando mientras Hiyuki está en campo.'},
+      {h:'La Habilidad Outro de Chisa aumenta en 3 el máximo de cargas de Rozadura gélida',
+       d:'Hiyuki potencia la Rozadura gélida e inflige daño según el máximo de cargas cada vez que la aplica. La aplica unas 45 veces por rotación, así que el límite más alto se suma a los 45 golpes.'},
+      {h:'La Habilidad Outro de Chisa hace que el equipo ignore el 18% de la DEF del enemigo',
+       d:'El efecto Outro de Chisa se mantiene tras cambiar. La Habilidad inherente de Hiyuki se activa cuando un aliado aplica Rozadura gélida o Ruina de destrucción, así que Chisa también aumenta el daño de la propia Hiyuki.'}
+    ],
+    memo:'La página de Chisa en la wiki dice que la Rozadura gélida supone cerca del 30% del daño de este equipo, la mayor parte de Efectos Negativos de cualquier equipo. Sin embargo, la página de Hiyuki dice que la versión con Lynae y Chisa suele encajar mejor con Hiyuki con Cadena 2 o más.'
+  },
+  'chisa,hiyuki,hoho':{
+    aim:'La mejora de niebla de Suisui aumenta el ATQ de Hiyuki, y Chisa y Suisui aumentan los dos el máximo de cargas de Rozadura gélida.',
+    points:[
+      {h:'La mejora de niebla de Suisui aumenta hasta un 50% el ATQ de Hiyuki',
+       d:'Cuando Hiyuki, con la mejora de niebla, consume Rozadura gélida potenciada, su ATQ sube durante 6 s, ampliándose cada vez hasta 14 s. La wiki dice que Hiyuki mantiene esta mejora solo con su rotación básica, y la nombra la atacante de Efectos Negativos que mejor aprovecha la mejora de ATQ de Suisui. La mejora escala con la Regen. de energía de Suisui y llega al máximo con un 260%.'},
+      {h:'Entre Chisa y Suisui aumentan en 6 el límite de Rozadura gélida',
+       d:'La Habilidad Outro de Chisa y el área de la Liberación de resonancia de Suisui aumentan en 3 cada una el límite de Rozadura gélida, y las dos se suman. Hiyuki inflige daño según el límite cada vez que la aplica, así que cada golpe crece. La Habilidad Outro de Chisa también hace que el equipo ignore el 18% de la DEF del enemigo.'},
+      {h:'La Habilidad Outro de Suisui aumenta un 25% todo el daño del equipo durante 30 s',
+       d:'Dentro del área de la Liberación de resonancia de Suisui, se recuperan PS cada 6 s. La Habilidad inherente de Suisui también salva a otro compañero de un golpe mortal una vez cada 10 minutos.'}
+    ],
+    order:'Suisui, luego Chisa y después Hiyuki. Si Chisa está en campo 6 s después de la Habilidad Outro de Suisui, Hiyuki recibe la mejora de niebla cuando la Habilidad Outro de Chisa la hace entrar.',
+    memo:'Para pasar la mejora de niebla, Suisui necesita al menos 600 puntos de su recurso de Forte cuando se activa su Habilidad Outro. La mejora de niebla termina cuando Hiyuki sale del campo.'
+  },
+  'hiyuki,hoho,lynae':{
+    aim:'Las mejoras de Lynae y Suisui aumentan el daño de Liberación de resonancia de la propia Hiyuki.',
+    points:[
+      {h:'La Habilidad Outro de Lynae aumenta un 25% el daño de Liberación de resonancia de Hiyuki',
+       d:'Con la Habilidad Outro de Lynae, el siguiente Resonador, Hiyuki, recibe un 15% de amplificación de todo el daño y un 25% de amplificación de daño de Liberación de resonancia durante 14 s. Los tajos iai del Ataque básico de Hiyuki cuentan como daño de Liberación de resonancia, así que también se amplifican.'},
+      {h:'La mejora de niebla de Suisui aumenta hasta un 50% el ATQ de Hiyuki',
+       d:'Si Lynae está en campo 6 s después de la Habilidad Outro de Suisui, Hiyuki recibe la mejora de niebla cuando la Habilidad Outro de Lynae la hace entrar. Cada vez que Hiyuki consume Rozadura gélida potenciada, la mejora de ATQ dura más.'},
+      {h:'El aumento de daño de Lynae y la amplificación de Suisui se multiplican',
+       d:'La Liberación de resonancia de Lynae aumenta un 24% el daño de todo el equipo durante 30 s, y la Habilidad Outro de Suisui aumenta un 25% todo el daño del equipo durante 30 s. Según la wiki, el aumento de daño y la amplificación de daño son multiplicadores distintos. Dentro del área de la Liberación de resonancia de Suisui, el límite de Rozadura gélida también sube en 3.'}
+    ],
+    order:'Suisui, luego Lynae y después Hiyuki. La amplificación de Lynae y la mejora de niebla solo van al siguiente Resonador.',
+    memo:'La página de Hiyuki en la wiki dice que la versión con Lynae y Chisa suele encajar mejor con Hiyuki con Cadena 2 o más, y este equipo cambia a Chisa por Suisui.'
+  },
+  'iuno,rover_aero,shorekeeper':{
+    aim:'Iuno, que es Aero, acumula mejoras del Errante (Aero) y de La Guardacostas.',
+    points:[
+      {h:'El campo estelar de La Guardacostas aumenta un 12,5% la Prob. CRIT y un 25% el Daño CRIT',
+       d:'Son valores máximos y se aplican a los aliados dentro del campo. La mejora escala con la Regen. de energía de La Guardacostas. Para llegar al máximo, usa dos Habilidades Intro poco después de la Liberación de resonancia de La Guardacostas.'},
+      {h:'La Habilidad Outro de La Guardacostas aumenta un 15% todo el daño del equipo durante 30 s',
+       d:'Este efecto se mantiene tras cambiar. La Habilidad Outro de La Guardacostas también cuenta como exitosas hasta 5 esquivas, incluso justo después de un derribo, y puede seguir un Contraataque evasivo.'},
+      {h:'El arma del Errante (Aero) aumenta un 26% el daño Aero',
+       d:'Según la wiki, cuando el Errante (Aero) lleva esta arma en rango 5, da al Resonador que entra un 26% de amplificación de daño Aero. Se mantiene tras cambiar, así que también potencia a Iuno, que es Aero. En su estado de luna creciente, la mayoría de los ataques de Iuno son daño de Liberación de resonancia.'}
+    ],
+    order:'La Guardacostas, luego el Errante (Aero) y después Iuno. Tras la Liberación de resonancia de La Guardacostas, las Habilidades Intro del Errante (Aero) y de Iuno suman las dos necesarias.',
+    memo:'El Errante (Aero) no puede aplicar Erosión eólica por sí solo, así que aquí no se aprovecha el aumento de límite de su Habilidad Outro. La wiki nombra a Lynae como la compañera que más aumenta el daño de un equipo de Iuno.'
+  },
+  'anna,lily,luchelle':{
+    aim:'Un equipo que se podrá formar cuando salgan Anna (primera fase de la V4.0) y Lucielle (segunda fase de la V4.0). Sus kits no se conocen hasta su salida, así que aquí se explican los efectos de Lily.',
+    points:[
+      {h:'La Habilidad Outro de Lily aumenta un 25% todo el daño del equipo durante 30 s',
+       d:'La Habilidad inherente de Lily reduce un 10% el daño recibido mientras el Resonador en campo tiene un 50% de PS o más.'},
+      {h:'La mejora floral de Lily aumenta hasta un 28% el ATQ de todo el equipo',
+       d:'Tras la Liberación de resonancia de Lily, cada Habilidad Intro de un aliado añade una carga. El ATQ sube hasta un 7% por carga y hasta un 28% con 4 cargas, durante 25 s.'},
+      {h:'Los Resonadores que luchan con Habilidades de Eco reciben una segunda mejora',
+       d:'Tras la Habilidad Outro de Lily, el Resonador en campo gana hasta un 28% de ATQ según sus cargas de amplificación, además de hasta un 10% de Prob. CRIT y hasta un 20% de Daño CRIT en Habilidades de Eco. Se sabrá tras su salida si Anna y Lucielle pueden aprovecharlo.'}
+    ],
+    order:'Lily sale primero. La wiki dice que Lily llega a su Habilidad Outro en unos 6,5 s sin Habilidad Intro, lo que encaja con el primer puesto.'
+  },
+  'encore,sanhua,verina':{
+    aim:'Encore lucha con Ataques básicos mientras Sanhua y Verina le acumulan mejoras.',
+    points:[
+      {h:'La Habilidad Outro de Sanhua aumenta un 38% el daño de Ataque básico de Encore durante 14 s',
+       d:'El daño principal de Encore viene de Ataques básicos potenciados, así que esta amplificación se aplica. La wiki nombra a Sanhua, que puede conseguir cualquier jugador, como compañera de Encore.'},
+      {h:'La Habilidad Outro de Verina aumenta un 15% todo el daño del equipo durante 30 s',
+       d:'Este efecto se mantiene tras cambiar. La Habilidad inherente de Verina también aumenta un 20% el ATQ de todo el equipo.'},
+      {h:'El poco tiempo en campo de Verina deja más tiempo a Encore para luchar',
+       d:'La wiki dice que Verina acumula Energía de Concierto rápido y llega pronto a su Habilidad Outro. Su Habilidad Outro cura al siguiente Resonador durante 6 s, y su Ataque aéreo también cura a todo el equipo.'}
+    ],
+    order:'Verina, luego Sanhua y después Encore. La mejora Outro de Sanhua solo va al siguiente Resonador y termina al cambiar.',
+    memo:'Encore no tiene aumento de Anti-interrupción, así que los aturdimientos y derribos le quitan oportunidades de atacar.'
+  },
+  'aemeath,lynae,shorekeeper':{
+    aim:'Aemeath lucha con Impacto de Tonalidad mientras Lynae y La Guardacostas suman mejoras.',
+    points:[
+      {h:'La Habilidad Outro de Lynae aumenta un 25% el daño de Liberación de resonancia de Aemeath',
+       d:'Con la Habilidad Outro de Lynae, el siguiente Resonador, Aemeath, recibe un 15% de amplificación de todo el daño y un 25% de amplificación de daño de Liberación de resonancia durante 14 s. La Liberación de resonancia de Lynae aumenta un 24% el daño de todo el equipo durante 30 s.'},
+      {h:'El campo estelar de La Guardacostas aumenta un 12,5% la Prob. CRIT y un 25% el Daño CRIT',
+       d:'Son valores máximos. Para llegar al máximo, usa dos Habilidades Intro poco después de la Liberación de resonancia de La Guardacostas. La Habilidad Outro de La Guardacostas aumenta un 15% todo el daño del equipo durante 30 s.'},
+      {h:'La Habilidad Outro de Aemeath aumenta un 20% todo el daño de Lynae durante 20 s',
+       d:'La Habilidad Outro de Aemeath aumenta un 10% todo el daño de los otros dos. Lynae puede aplicar Impacto de Tonalidad: Transición, así que recibe un 20%.'}
+    ],
+    memo:'Frente a la versión con Mornye, no hay marca que aumente hasta un 40% el daño infligido, pero a cambio se suma la mejora de CRIT de La Guardacostas. La página de La Guardacostas en la wiki no recoge ningún efecto que responda al Impacto de Tonalidad.'
+  },
+  'iuno,rover_aero,verina':{
+    aim:'Iuno, una atacante Aero, con mejoras del Errante (Aero) y de Verina.',
+    points:[
+      {h:'La Habilidad Outro de Verina aumenta un 15% todo el daño del equipo durante 30 s',
+       d:'Este efecto se mantiene tras cambiar. La Habilidad inherente de Verina también aumenta un 20% el ATQ de todo el equipo.'},
+      {h:'El poco tiempo en campo de Verina deja más tiempo a Iuno para luchar',
+       d:'La wiki dice que Verina acumula Energía de Concierto rápido y llega pronto a su Habilidad Outro.'},
+      {h:'El arma del Errante (Aero) aumenta un 26% el daño Aero',
+       d:'Según la wiki, cuando el Errante (Aero) lleva esta arma en rango 5, da al Resonador que entra un 26% de amplificación de daño Aero. Se mantiene tras cambiar, así que también potencia a Iuno, que es Aero.'}
+    ],
+    memo:'Frente a la versión con La Guardacostas, no hay mejora de CRIT (12,5% de Prob. CRIT y 25% de Daño CRIT), pero a cambio se suma la mejora de ATQ del 20% de Verina.'
+  },
+  'baizhi,hiyuki,sanhua':{
+    aim:'Hiyuki junto a Sanhua y Baizhi.',
+    points:[
+      {h:'La Energía de Concierto rápida de Sanhua acorta la rotación de Hiyuki',
+       d:'La wiki dice que la amplificación de Ataque básico de la Habilidad Outro de Sanhua no le sirve a Hiyuki, pero su Energía de Concierto rápida acorta la rotación de Hiyuki. Con el efecto de Cadena 6 de Sanhua o la mejora de ATQ del conjunto Nubes iluminadas, funciona como compañera alternativa.'},
+      {h:'La Habilidad Outro de Baizhi aumenta un 15% todo el daño del siguiente Resonador',
+       d:'La Habilidad Outro de Baizhi cura al siguiente Resonador durante 30 s, y todo su daño sube un 15% mientras dura la curación. Los Resonadores que recogen la nota de Baizhi ganan un 15% de ATQ durante 20 s.'},
+      {h:'El efecto de Cadena 6 de Baizhi aumenta el daño Gelio de todo el equipo',
+       d:'Hiyuki es Gelio, así que la wiki dice que una Baizhi con Cadena 6 da más mejoras que Verina y encaja mejor. Este efecto también requiere recoger la nota.'}
+    ],
+    memo:'El efecto de Cadena 6 de Baizhi solo se aplica con Baizhi en Cadena 6.'
+  },
+  'lynae,sanhua,verina':{
+    aim:'Un equipo con Lynae como atacante principal.',
+    points:[
+      {h:'La Habilidad Outro de Sanhua aumenta un 38% el daño de Ataque básico de Lynae durante 14 s',
+       d:'La wiki dice que, cuando Lynae es la atacante principal, conviene llevar la amplificación de daño de Ataque básico de Sanhua o de Roccia.'},
+      {h:'La Habilidad Outro de Verina aumenta un 15% todo el daño del equipo durante 30 s',
+       d:'Este efecto se mantiene tras cambiar. La Habilidad inherente de Verina también aumenta un 20% el ATQ de todo el equipo.'},
+      {h:'La Liberación de resonancia de Lynae aumenta un 24% el daño de todo el equipo durante 30 s',
+       d:'La Liberación de resonancia de Lynae se aplica a todo el equipo, así que la propia Lynae, que lucha como atacante principal, también inflige más daño.'}
+    ],
+    order:'Verina, luego Sanhua y después Lynae. La mejora Outro de Sanhua solo va al siguiente Resonador y termina al cambiar.'
+  }
+ }
+};
+const STAGE_LX = {
+ zh:{
+  'aemeath,lynae,mornye':{ title:'爱弥斯的震谐', big:[
+    ['40%','全队造成的伤害（最大）','莫宁的印记。共鸣效率260%时最大'],
+    ['25%','爱弥斯的共鸣解放伤害','琳奈的延奏技能（14秒）'],
+    ['25%','全队的全属性伤害','莫宁的延奏技能（30秒）'] ] },
+  'chisa,hiyuki,lucilla':{ title:'霜渐效应极限配置', big:[
+    ['60%','霜渐效应伤害','洛瑟菈的延奏技能（30秒）'],
+    ['+3','霜渐效应上限','千咲的延奏技能'],
+    ['18%','无视敌人防御','千咲的延奏技能'] ] },
+  'chisa,hiyuki,hoho':{ title:'雾之增益与霜渐效应上限', big:[
+    ['50%','绯雪的攻击（最大）','穗穗的雾之增益。共鸣效率260%时最大'],
+    ['+6','霜渐效应上限','千咲的延奏技能和穗穗的共鸣解放各3'],
+    ['25%','全队的全属性伤害','穗穗的延奏技能（30秒）'] ] },
+  'hiyuki,hoho,lynae':{ title:'绯雪的队伍', big:[
+    ['25%','绯雪的共鸣解放伤害','琳奈的延奏技能（14秒）。居合斩也适用'],
+    ['50%','绯雪的攻击（最大）','穗穗的雾之增益'],
+    ['24%','全队的伤害','琳奈的共鸣解放（30秒）。与穗穗的25%分开计算'] ] },
+  'iuno,rover_aero,shorekeeper':{ title:'尤诺与漂泊者（气动）', big:[
+    ['25%','暴击伤害（最大）','守岸人的星域。暴击也提高12.5%'],
+    ['15%','全队的全属性伤害','守岸人的延奏技能（30秒）'],
+    ['26%','气动伤害','漂泊者（气动）的武器（谐振5阶）'] ] },
+  'anna,lily,luchelle':{ title:'V4.0新共鸣者与莉莉', big:[
+    ['25%','全队的全属性伤害','莉莉的延奏技能（30秒）'],
+    ['28%','全队的攻击（最大）','莉莉的花之增益（25秒）'],
+    ['待定','安娜和露希尔的性能','实装前未知'] ] },
+  'encore,sanhua,verina':{ title:'安可的普攻', big:[
+    ['38%','安可的普攻伤害','散华的延奏技能（14秒）'],
+    ['15%','全队的全属性伤害','维里奈的延奏技能（30秒）'],
+    ['20%','全队的攻击','维里奈的固有技能'] ] },
+  'aemeath,lynae,shorekeeper':{ title:'与守岸人组队的爱弥斯', big:[
+    ['25%','爱弥斯的共鸣解放伤害','琳奈的延奏技能（14秒）'],
+    ['25%','暴击伤害（最大）','守岸人的星域。暴击也提高12.5%'],
+    ['20%','琳奈的全属性伤害','爱弥斯的延奏技能（20秒）'] ] },
+  'iuno,rover_aero,verina':{ title:'与维里奈组队的尤诺', big:[
+    ['15%','全队的全属性伤害','维里奈的延奏技能（30秒）'],
+    ['20%','全队的攻击','维里奈的固有技能'],
+    ['26%','气动伤害','漂泊者（气动）的武器（谐振5阶）'] ] },
+  'baizhi,hiyuki,sanhua':{ title:'与散华、白芷组队的绯雪', big:[
+    ['15%','下一位登场角色的全属性伤害','白芷的延奏技能'],
+    ['15%','拾取音符者的攻击','白芷的音符（20秒）'],
+    ['6链','全队的冷凝伤害','白芷6链的效果'] ] },
+  'lynae,sanhua,verina':{ title:'以琳奈为主输出', big:[
+    ['38%','琳奈的普攻伤害','散华的延奏技能（14秒）'],
+    ['15%','全队的全属性伤害','维里奈的延奏技能（30秒）'],
+    ['24%','全队的伤害','琳奈的共鸣解放（30秒）'] ] }
+ },
+ ko:{
+  'aemeath,lynae,mornye':{ title:'에이메스의 조화 파동', big:[
+    ['40%','팀 전체의 주는 피해(최대)','모니에의 표식. 공명 효율 260%에서 최대'],
+    ['25%','에이메스의 공명 해방 피해','린네의 반주 스킬(14초)'],
+    ['25%','팀 전체의 모든 속성 피해','모니에의 반주 스킬(30초)'] ] },
+  'chisa,hiyuki,lucilla':{ title:'서리효과 극대화 구성', big:[
+    ['60%','서리효과 피해','루실라의 반주 스킬(30초)'],
+    ['+3','서리효과 상한','치사의 반주 스킬'],
+    ['18%','적 방어력 무시','치사의 반주 스킬'] ] },
+  'chisa,hiyuki,hoho':{ title:'안개 버프와 서리효과 상한', big:[
+    ['50%','히유키의 공격력(최대)','수수의 안개 버프. 공명 효율 260%에서 최대'],
+    ['+6','서리효과 상한','치사의 반주 스킬과 수수의 공명 해방이 각 3'],
+    ['25%','팀 전체의 모든 속성 피해','수수의 반주 스킬(30초)'] ] },
+  'hiyuki,hoho,lynae':{ title:'히유키 팀', big:[
+    ['25%','히유키의 공명 해방 피해','린네의 반주 스킬(14초). 발도술 베기 포함'],
+    ['50%','히유키의 공격력(최대)','수수의 안개 버프'],
+    ['24%','팀 전체의 피해','린네의 공명 해방(30초). 수수의 25%와 별도'] ] },
+  'iuno,rover_aero,shorekeeper':{ title:'유노와 방랑자(기류)', big:[
+    ['25%','크리티컬 피해(최대)','파수인의 성역. 크리티컬도 12.5% 증가'],
+    ['15%','팀 전체의 모든 속성 피해','파수인의 반주 스킬(30초)'],
+    ['26%','기류 피해','방랑자(기류)의 무기(5단계)'] ] },
+  'anna,lily,luchelle':{ title:'V4.0 신규 공명자와 릴리', big:[
+    ['25%','팀 전체의 모든 속성 피해','릴리의 반주 스킬(30초)'],
+    ['28%','팀 전체의 공격력(최대)','릴리의 꽃 버프(25초)'],
+    ['미정','안나와 루시엘의 성능','출시 전이라 알 수 없음'] ] },
+  'encore,sanhua,verina':{ title:'앙코의 일반 공격', big:[
+    ['38%','앙코의 일반 공격 피해','산화의 반주 스킬(14초)'],
+    ['15%','팀 전체의 모든 속성 피해','벨리나의 반주 스킬(30초)'],
+    ['20%','팀 전체의 공격력','벨리나의 고유 스킬'] ] },
+  'aemeath,lynae,shorekeeper':{ title:'파수인과 함께하는 에이메스', big:[
+    ['25%','에이메스의 공명 해방 피해','린네의 반주 스킬(14초)'],
+    ['25%','크리티컬 피해(최대)','파수인의 성역. 크리티컬도 12.5% 증가'],
+    ['20%','린네의 모든 속성 피해','에이메스의 반주 스킬(20초)'] ] },
+  'iuno,rover_aero,verina':{ title:'벨리나와 함께하는 유노', big:[
+    ['15%','팀 전체의 모든 속성 피해','벨리나의 반주 스킬(30초)'],
+    ['20%','팀 전체의 공격력','벨리나의 고유 스킬'],
+    ['26%','기류 피해','방랑자(기류)의 무기(5단계)'] ] },
+  'baizhi,hiyuki,sanhua':{ title:'산화, 설지와 함께하는 히유키', big:[
+    ['15%','다음 등장 캐릭터의 모든 속성 피해','설지의 반주 스킬'],
+    ['15%','음표를 주운 캐릭터의 공격력','설지의 음표(20초)'],
+    ['6단계','팀 전체의 응결 피해','설지의 공명 체인 6단계 효과'] ] },
+  'lynae,sanhua,verina':{ title:'린네가 메인인 팀', big:[
+    ['38%','린네의 일반 공격 피해','산화의 반주 스킬(14초)'],
+    ['15%','팀 전체의 모든 속성 피해','벨리나의 반주 스킬(30초)'],
+    ['24%','팀 전체의 피해','린네의 공명 해방(30초)'] ] }
+ },
+ es:{
+  'aemeath,lynae,mornye':{ title:'Impacto de Tonalidad de Aemeath', big:[
+    ['40%','Daño infligido del equipo (máx.)','Marca de Mornye. Máximo con un 260% de Regen. de energía'],
+    ['25%','Daño de Liberación de resonancia de Aemeath','Habilidad Outro de Lynae (14 s)'],
+    ['25%','Todo el daño del equipo','Habilidad Outro de Mornye (30 s)'] ] },
+  'chisa,hiyuki,lucilla':{ title:'Rozadura gélida al máximo', big:[
+    ['60%','Daño de Rozadura gélida','Habilidad Outro de Lucilla (30 s)'],
+    ['+3','Límite de Rozadura gélida','Habilidad Outro de Chisa'],
+    ['18%','DEF enemiga ignorada','Habilidad Outro de Chisa'] ] },
+  'chisa,hiyuki,hoho':{ title:'Niebla y límite de Rozadura gélida', big:[
+    ['50%','ATQ de Hiyuki (máx.)','Mejora de niebla de Suisui. Máximo con un 260% de Regen. de energía'],
+    ['+6','Límite de Rozadura gélida','Habilidad Outro de Chisa y Liberación de Suisui, 3 cada una'],
+    ['25%','Todo el daño del equipo','Habilidad Outro de Suisui (30 s)'] ] },
+  'hiyuki,hoho,lynae':{ title:'Equipo de Hiyuki', big:[
+    ['25%','Daño de Liberación de resonancia de Hiyuki','Habilidad Outro de Lynae (14 s). Incluye los tajos iai'],
+    ['50%','ATQ de Hiyuki (máx.)','Mejora de niebla de Suisui'],
+    ['24%','Daño del equipo','Liberación de Lynae (30 s). Aparte del 25% de Suisui'] ] },
+  'iuno,rover_aero,shorekeeper':{ title:'Iuno y el Errante (Aero)', big:[
+    ['25%','Daño CRIT (máx.)','Campo estelar de La Guardacostas. También +12,5% de Prob. CRIT'],
+    ['15%','Todo el daño del equipo','Habilidad Outro de La Guardacostas (30 s)'],
+    ['26%','Daño Aero','Arma del Errante (Aero) (rango 5)'] ] },
+  'anna,lily,luchelle':{ title:'Nuevos Resonadores de la V4.0 y Lily', big:[
+    ['25%','Todo el daño del equipo','Habilidad Outro de Lily (30 s)'],
+    ['28%','ATQ del equipo (máx.)','Mejora floral de Lily (25 s)'],
+    ['Pendiente','Kits de Anna y Lucielle','Se conocerán tras su salida'] ] },
+  'encore,sanhua,verina':{ title:'Ataques básicos de Encore', big:[
+    ['38%','Daño de Ataque básico de Encore','Habilidad Outro de Sanhua (14 s)'],
+    ['15%','Todo el daño del equipo','Habilidad Outro de Verina (30 s)'],
+    ['20%','ATQ del equipo','Habilidad inherente de Verina'] ] },
+  'aemeath,lynae,shorekeeper':{ title:'Aemeath con La Guardacostas', big:[
+    ['25%','Daño de Liberación de resonancia de Aemeath','Habilidad Outro de Lynae (14 s)'],
+    ['25%','Daño CRIT (máx.)','Campo estelar de La Guardacostas. También +12,5% de Prob. CRIT'],
+    ['20%','Todo el daño de Lynae','Habilidad Outro de Aemeath (20 s)'] ] },
+  'iuno,rover_aero,verina':{ title:'Iuno con Verina', big:[
+    ['15%','Todo el daño del equipo','Habilidad Outro de Verina (30 s)'],
+    ['20%','ATQ del equipo','Habilidad inherente de Verina'],
+    ['26%','Daño Aero','Arma del Errante (Aero) (rango 5)'] ] },
+  'baizhi,hiyuki,sanhua':{ title:'Hiyuki con Sanhua y Baizhi', big:[
+    ['15%','Todo el daño del siguiente Resonador','Habilidad Outro de Baizhi'],
+    ['15%','ATQ de quien recoge la nota','Nota de Baizhi (20 s)'],
+    ['C6','Daño Gelio del equipo','Efecto de Cadena 6 de Baizhi'] ] },
+  'lynae,sanhua,verina':{ title:'Lynae como atacante principal', big:[
+    ['38%','Daño de Ataque básico de Lynae','Habilidad Outro de Sanhua (14 s)'],
+    ['15%','Todo el daño del equipo','Habilidad Outro de Verina (30 s)'],
+    ['24%','Daño del equipo','Liberación de resonancia de Lynae (30 s)'] ] }
+ }
+};
 
 const byId = Object.fromEntries(ALL.map(c => [c.id, c]));
 const $ = s => document.querySelector(s);
@@ -982,9 +1789,9 @@ function clone(t){ return t.map(r => r.slice()); }
 function loadSaved(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch(e){ return []; } }
 function writeSaved(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); return true; } catch(e){ return false; } }
 const elVar = c => c && c.el ? `var(${EL[c.el][1]})` : 'var(--el-none)';
-const elName = c => c && c.el ? tx(EL[c.el][0], termEn(EL[c.el][0])) : tx('属性未確認', 'Attribute unknown');
-const wpName = c => c.weapon ? tx(c.weapon, termEn(c.weapon)) : '';
-function elTag(el){ return el ? `<span class="el" style="--c:var(${EL[el][1]})">${tx(EL[el][0], termEn(EL[el][0]))}</span>` : `<span class="el" style="--c:var(--el-none)">${tx('未確認', 'Unknown')}</span>`; }
+const elName = c => c && c.el ? term(EL[c.el][0]) : tx('属性未確認', 'Attribute unknown');
+const wpName = c => c.weapon ? term(c.weapon) : '';
+function elTag(el){ return el ? `<span class="el" style="--c:var(${EL[el][1]})">${term(EL[el][0])}</span>` : `<span class="el" style="--c:var(--el-none)">${tx('未確認', 'Unknown')}</span>`; }
 function ringHTML(c, size){
   const im = IMG[c.id];
   const st = size ? `width:${size}px;height:${size}px;` : '';
@@ -1064,7 +1871,10 @@ function setReg(id, patch){
 }
 applyRoster();
 const FROM_EN = { 終奏:'Outro Skill', 固有スキル:'Inherent Skill', 共鳴回路:'Forte Circuit', 共鳴解放:'Resonance Liberation', 共鳴チェーン:'Resonance Chain', 共鳴スキル:'Resonance Skill', 変奏:'Intro Skill' };
+const FROM_TERM = { 終奏:'終奏スキル', 変奏:'変奏スキル' };
 const fromOf = e => EN() ? (e.from === '武器' ? 'weapon' : e.seq ? `S${e.seq} effect` : (FROM_EN[e.from] || e.from))
+  : LX() ? (e.from === '武器' ? { zh:'武器', ko:'무기', es:'arma' }[LANG]
+    : e.seq ? { zh:`${e.seq}链效果`, ko:`공명 체인 ${e.seq}단계 효과`, es:`Cadena de Resonancia ${e.seq}` }[LANG] : term(FROM_TERM[e.from] || e.from))
   : e.from === '武器' ? `武器「${e.needs.weapon}」` : e.seq ? `${e.seq}凸の効果` : e.from;
 const WD = window.WUWA_CHARS || {};
 const HAS_WD = Object.keys(WD).length > 0;
@@ -1077,7 +1887,19 @@ Object.entries(WD).forEach(([id, d]) => {
   (sy.wants || []).forEach((w, i) => { const x = (e.wants || [])[i] || {}; w.text_en = x.text; });
   (d.wiki_teams || []).forEach((t, i) => { t.en = (e.wiki_teams || [])[i] || null; });
 });
-const enOf = id => (EN() && WEN[id]) || null;
+const WLX = window.WUWA_LX || {};
+Object.entries(WLX).forEach(([L, pack]) => Object.entries(pack.chars || {}).forEach(([id, e]) => {
+  const d = WD[id]; if(!d) return;
+  const sy = d.synergy || {};
+  (sy.gives || []).forEach((g, i) => { const x = (e.gives || [])[i] || {}; (g.text_lx = g.text_lx || {})[L] = x.text; (g.note_lx = g.note_lx || {})[L] = x.note; });
+  (sy.wants || []).forEach((w, i) => { const x = (e.wants || [])[i] || {}; (w.text_lx = w.text_lx || {})[L] = x.text; });
+  (d.wiki_teams || []).forEach((t, i) => { (t.lx = t.lx || {})[L] = (e.wiki_teams || [])[i] || null; });
+}));
+const enOf = id => EN() ? WEN[id] || null : LX() ? ((WLX[LANG] || {}).chars || {})[id] || null : null;
+const noteL = e => LANG === 'ja' ? e.note : EN() ? e.note_en : (e.note_lx || {})[LANG];
+const textL = e => LANG === 'ja' ? e.text : EN() ? e.text_en : (e.text_lx || {})[LANG];
+const teamL = t => EN() ? t.en : LX() ? (t.lx || {})[LANG] : null;
+const tagL = t => LANG === 'ja' ? t : EN() ? TAG_EN[t] || t : (((WLX[LANG] || {}).style_tags || {})[t] || (I18N_MISS.add('札:' + t), TAG_EN[t] || t));
 const mateWhyText = (page, mate) => { const e = enOf(page); const ja = (((WD[page] || {}).mates || []).find(m => m.name === byId[mate].name) || {}).why; return (e && e.mates && e.mates[byId[mate].name]) || ja; };
 const synOf = id => (id && WD[id] && WD[id].synergy) || null;
 const ANOM = ['結霜効果','虚滅効果','風蝕効果','電磁効果','騒光効果','斉爆効果'];
@@ -1100,9 +1922,17 @@ const TRAIT_WHY_EN = {
   '漂泊者': () => 'There is no Rover on the team',
   '異常効果を消費': n => `${n} doesn't consume Negative Status stacks`
 };
-const TRAIT_WHY = new Proxy({}, { get:(o, k) => (EN() ? TRAIT_WHY_EN : TRAIT_WHY_JA)[k] });
+const TRAIT_WHY_LX = {
+  zh:{ 'シールドを獲得': n => `${n}没有获得护盾，也没有队友提供护盾`, '同奏レスポンス': n => `${n}不响应同奏`, '漂泊者': () => '队伍中没有漂泊者', '異常効果を消費': n => `${n}不消耗异常效应层数` },
+  ko:{ 'シールドを獲得': n => `${kj(n, '은')} 보호막을 얻지 않고, 보호막을 주는 아군도 없음`, '同奏レスポンス': n => `${kj(n, '은')} 합일에 반응하지 않음`, '漂泊者': () => '팀에 방랑자가 없음', '異常効果を消費': n => `${kj(n, '은')} 이상효과 중첩을 소모하지 않음` },
+  es:{ 'シールドを獲得': n => `${n} no recibe escudo y ningún aliado lo da`, '同奏レスポンス': n => `${n} no responde al Unísono`, '漂泊者': () => 'No hay ningún Errante en el equipo', '異常効果を消費': n => `${n} no consume acumulaciones de Efecto Negativo` }
+};
+const TRAIT_WHY = new Proxy({}, { get:(o, k) => (LANG === 'ja' ? TRAIT_WHY_JA : EN() ? TRAIT_WHY_EN : TRAIT_WHY_LX[LANG])[k] });
 const applyEn = a => a === 'anomaly' ? 'a Negative Status' : ANOM.includes(a) ? anomEn(a) : termEn(a);
 const orJa = a => a.join('か'), orEn = a => a.map(applyEn).join(' or ');
+const applyL = a => a === 'anomaly' ? { zh:'异常效应', ko:'이상효과', es:'un Efecto Negativo' }[LANG] : ANOM.includes(a) ? anomL(a) : TERMS[a + '・オフセット'] ? term(a + '・オフセット') : term(a);
+const orLx = a => orL(a.map(applyL));
+const noneApplies = (x, g) => ({ zh:`${g ? `除${g}外，` : ''}没有角色施加${x}`, ko:`${g ? `${g} 외에 ` : ''}${kj(x, '을')} 부여하는 캐릭터가 없음`, es:`Nadie${g ? ` aparte de ${g}` : ''} aplica ${x}` });
 
 function doesApply(id, what, ids){
   const s = synOf(id); if(!s) return false;
@@ -1120,38 +1950,40 @@ function receiversOf(g, gi, e, row){
 }
 function gate(g, e, r, ids){
   const s = synOf(r), rn = nm(r), n = e.needs || {};
-  const none = {st:'none', why:tx(`${rn}は実装前のため、計算に入れていない`, `${rn} isn't released yet, so it isn't counted`)};
-  if(e.seq && !(SEQ[g] >= e.seq)) return {st:'off', why:SEQ[g] == null ? tx(`${nm(g)}の凸数が登録されていない`, `${nm(g)}'s Sequence isn't registered`) : tx(`${nm(g)}は${SEQ[g]}凸で、${e.seq}凸に届いていない`, `${nm(g)} is S${SEQ[g]}, below S${e.seq}`)};
-  if(n.weapon && EQUIP[g] !== n.weapon) return {st:'off', why:tx(`${nm(g)}が${n.weapon}を装備している登録がない`, `${nm(g)} has no registered team-buff weapon`)};
+  const none = {st:'none', why:tx(`${rn}は実装前のため、計算に入れていない`, `${rn} isn't released yet, so it isn't counted`, { zh:`${rn}尚未实装，未计入计算`, ko:`${kj(rn, '은')} 아직 출시되지 않아 계산에 넣지 않음`, es:`${rn} aún no ha salido, así que no se cuenta` })};
+  if(e.seq && !(SEQ[g] >= e.seq)) return {st:'off', why:SEQ[g] == null ? tx(`${nm(g)}の凸数が登録されていない`, `${nm(g)}'s Sequence isn't registered`, { zh:`未登记${nm(g)}的共鸣链`, ko:`${nm(g)}의 공명 체인이 등록되지 않음`, es:`No se ha indicado la Cadena de Resonancia de ${nm(g)}` })
+    : tx(`${nm(g)}は${SEQ[g]}凸で、${e.seq}凸に届いていない`, `${nm(g)} is S${SEQ[g]}, below S${e.seq}`, { zh:`${nm(g)}为${SEQ[g]}链，未达到${e.seq}链`, ko:`${nm(g)}의 공명 체인은 ${SEQ[g]}단계로, ${e.seq}단계에 미치지 못함`, es:`${nm(g)} tiene la Cadena ${SEQ[g]}, por debajo de la ${e.seq}` })};
+  if(n.weapon && EQUIP[g] !== n.weapon) return {st:'off', why:tx(`${nm(g)}が${n.weapon}を装備している登録がない`, `${nm(g)} has no registered team-buff weapon`, { zh:`未登记${nm(g)}装备了提供队伍增益的武器`, ko:`${kj(nm(g), '이')} 팀 버프 무기를 장착했다는 등록이 없음`, es:`No se ha indicado que ${nm(g)} lleve el arma de apoyo al equipo` })};
   if(n.team_applies && !ids.some(x => n.team_applies.some(a => doesApply(x, a, ids))))
-    return {st:'off', why:tx(`${orJa(n.team_applies)}を付けるキャラがいない`, `No one applies ${orEn(n.team_applies)}`)};
+    return {st:'off', why:tx(`${orJa(n.team_applies)}を付けるキャラがいない`, `No one applies ${orEn(n.team_applies)}`, LX() && noneApplies(orLx(n.team_applies)))};
   if(n.other_applies && !ids.some(x => x !== g && n.other_applies.some(a => doesApply(x, a, ids))))
-    return {st:'off', why:tx(`${nm(g)}のほかに${orJa(n.other_applies)}を付けるキャラがいない`, `No one besides ${nm(g)} applies ${orEn(n.other_applies)}`)};
+    return {st:'off', why:tx(`${nm(g)}のほかに${orJa(n.other_applies)}を付けるキャラがいない`, `No one besides ${nm(g)} applies ${orEn(n.other_applies)}`, LX() && noneApplies(orLx(n.other_applies), nm(g)))};
   if(!s && (n.receiver_trait || n.receiver_applies || n.receiver_deals)) return none;
   if(n.receiver_trait){
     const t = n.receiver_trait;
     const ok = s.traits.includes(t) || (t === 'シールドを獲得' && ids.some(x => (synOf(x) || {traits:[]}).traits.includes('シールドを付与')));
-    if(!ok) return {st:'off', why:(TRAIT_WHY[t] || (x => tx(`${x}は条件に合わない`, `${x} doesn't meet the condition`)))(rn)};
+    if(!ok) return {st:'off', why:(TRAIT_WHY[t] || (x => tx(`${x}は条件に合わない`, `${x} doesn't meet the condition`, { zh:`${x}不满足条件`, ko:`${kj(x, '은')} 조건에 맞지 않음`, es:`${x} no cumple la condición` })))(rn)};
   }
   if(n.receiver_applies && !n.receiver_applies.some(a => doesApply(r, a, ids)))
-    return {st:'off', why:tx(`${rn}は${n.receiver_applies.map(a => a === 'anomaly' ? '異常効果' : a).join('か')}を付けない`, `${rn} doesn't apply ${orEn(n.receiver_applies)}`)};
+    return {st:'off', why:tx(`${rn}は${n.receiver_applies.map(a => a === 'anomaly' ? '異常効果' : a).join('か')}を付けない`, `${rn} doesn't apply ${orEn(n.receiver_applies)}`, LX() && { zh:`${rn}不施加${orLx(n.receiver_applies)}`, ko:`${kj(rn, '은')} ${kj(orLx(n.receiver_applies), '을')} 부여하지 않음`, es:`${rn} no aplica ${orLx(n.receiver_applies)}` })};
   if(n.receiver_deals && !s.deals.includes(n.receiver_deals))
-    return {st:'off', why:tx(`${rn}は${n.receiver_deals}ダメージをほとんど出さない`, `${rn} deals little ${termEn(n.receiver_deals)} DMG`)};
+    return {st:'off', why:tx(`${rn}は${n.receiver_deals}ダメージをほとんど出さない`, `${rn} deals little ${termEn(n.receiver_deals)} DMG`, LX() && { zh:`${rn}几乎不造成${term(n.receiver_deals)}伤害`, ko:`${kj(rn, '은')} ${term(n.receiver_deals)} 피해를 거의 주지 않음`, es:`${rn} apenas inflige daño de ${term(n.receiver_deals)}` })};
   const k = e.kind;
   const atk = ATK_TYPES.find(t => k === t + 'ダメージ');
   if(atk){
     if(!s) return none;
     if(s.deals[0] === atk) return {st:'on'};
-    if(s.deals.includes(atk)) return {st:'part', why:tx(`${atk}ダメージは、${rn}の主なダメージではない`, `${termEn(atk)} DMG isn't ${rn}'s main damage`)};
-    return {st:'off', why:s.deals.length ? tx(`${rn}の主なダメージは${s.deals.map(d => d + 'ダメージ').join('と')}`, `${rn}'s main damage is ${joinEn(s.deals.map(d => termEn(d) + ' DMG'))}`) : tx(`${rn}はダメージをあまり出さない`, `${rn} deals little damage`)};
+    if(s.deals.includes(atk)) return {st:'part', why:tx(`${atk}ダメージは、${rn}の主なダメージではない`, `${termEn(atk)} DMG isn't ${rn}'s main damage`, LX() && { zh:`${term(atk)}伤害不是${rn}的主要伤害`, ko:`${term(atk)} 피해는 ${rn}의 주된 피해가 아님`, es:`El daño de ${term(atk)} no es el principal de ${rn}` })};
+    return {st:'off', why:s.deals.length ? tx(`${rn}の主なダメージは${s.deals.map(d => d + 'ダメージ').join('と')}`, `${rn}'s main damage is ${joinEn(s.deals.map(d => termEn(d) + ' DMG'))}`, LX() && { zh:`${rn}的主要伤害是${joinL(s.deals.map(d => term(d) + '伤害'))}`, ko:`${rn}의 주된 피해는 ${joinL(s.deals.map(d => term(d) + ' 피해'))}`, es:`El daño principal de ${rn} es ${joinL(s.deals.map(d => 'daño de ' + term(d)))}` })
+      : tx(`${rn}はダメージをあまり出さない`, `${rn} deals little damage`, { zh:`${rn}不怎么造成伤害`, ko:`${kj(rn, '은')} 피해를 별로 주지 않음`, es:`${rn} apenas inflige daño` })};
   }
   const em = /^(凝縮|焦熱|電導|気動|回折|消滅)(ダメージ|耐性ダウン)$/.exec(k);
   if(em && !byId[r].el) return none;
-  if(em) return byId[r].el === EL_BY_NAME[em[1]] ? {st:'on'} : {st:'off', why:tx(`${rn}は${elName(byId[r])}属性`, `${rn} is ${elName(byId[r])}`)};
+  if(em) return byId[r].el === EL_BY_NAME[em[1]] ? {st:'on'} : {st:'off', why:tx(`${rn}は${elName(byId[r])}属性`, `${rn} is ${elName(byId[r])}`, { zh:`${rn}是${elName(byId[r])}属性`, ko:`${kj(rn, '은')} ${elName(byId[r])} 속성`, es:`${rn} es de atributo ${elName(byId[r])}` })};
   const an = /^(.+効果)ダメージ$/.exec(k);
   if(an && ANOM.includes(an[1])){
-    if(!ids.some(x => doesApply(x, an[1], ids))) return {st:'off', why:tx(`${an[1]}を付けるキャラがいない`, `No one applies ${anomEn(an[1])}`)};
-    return doesApply(r, an[1], ids) ? {st:'on'} : {st:'off', why:tx(`${rn}は${an[1]}を付けない`, `${rn} doesn't apply ${anomEn(an[1])}`)};
+    if(!ids.some(x => doesApply(x, an[1], ids))) return {st:'off', why:tx(`${an[1]}を付けるキャラがいない`, `No one applies ${anomEn(an[1])}`, LX() && noneApplies(anomL(an[1])))};
+    return doesApply(r, an[1], ids) ? {st:'on'} : {st:'off', why:tx(`${rn}は${an[1]}を付けない`, `${rn} doesn't apply ${anomEn(an[1])}`, LX() && { zh:`${rn}不施加${anomL(an[1])}`, ko:`${kj(rn, '은')} ${kj(anomL(an[1]), '을')} 부여하지 않음`, es:`${rn} no aplica ${anomL(an[1])}` })};
   }
   if(k === '異常効果の上限'){
     const conv = a => ((synOf(g) || {}).applies || []).includes(a + '*');
@@ -1159,9 +1991,9 @@ function gate(g, e, r, ids){
     if(!hit.length){
       const self = (e.targets || []).some(a => doesApply(g, a, ids));
       const why = self
-        ? (e.targets.length === 1 ? tx(`${nm(g)}のほかに${e.targets[0]}を付けるキャラがいない`, `No one but ${nm(g)} applies ${anomEn(e.targets[0])}`)
-          : tx(`${nm(g)}のほかに、上限が上がる異常効果を付けるキャラがいない`, `No one but ${nm(g)} applies a Negative Status whose cap this raises`))
-        : (e.targets.length === 1 ? tx(`${e.targets[0]}を付けるキャラがいない`, `No one applies ${anomEn(e.targets[0])}`)
+        ? (e.targets.length === 1 ? tx(`${nm(g)}のほかに${e.targets[0]}を付けるキャラがいない`, `No one but ${nm(g)} applies ${anomEn(e.targets[0])}`, LX() && noneApplies(anomL(e.targets[0]), nm(g)))
+          : tx(`${nm(g)}のほかに、上限が上がる異常効果を付けるキャラがいない`, `No one but ${nm(g)} applies a Negative Status whose cap this raises`, { zh:`除${nm(g)}外，没有角色施加可提高上限的异常效应`, ko:`${nm(g)} 외에 상한이 오르는 이상효과를 부여하는 캐릭터가 없음`, es:`Nadie aparte de ${nm(g)} aplica un Efecto Negativo cuyo límite aumente` }))
+        : (e.targets.length === 1 ? tx(`${e.targets[0]}を付けるキャラがいない`, `No one applies ${anomEn(e.targets[0])}`, LX() && noneApplies(anomL(e.targets[0])))
           : tx('上限が上がる異常効果を付けるキャラがいない', 'No one applies a Negative Status whose cap this raises'));
       return {st:'off', why};
     }
@@ -1198,8 +2030,11 @@ function synergy(row){
       const L = w.levels[Math.max(0, lv - 1)], top = w.levels[w.max - 1];
       items.push({key:`${g}|w${wi}`, g, gi, want:w, lv, who, st:lv ? 'on' : 'off', all:[g], recv:lv ? [g] : [],
         e:{from:'固有スキル', kind:L.kind, value:L.value, note:L.note}, value:L.value,
-        why:lv ? '' : tx(`${(n.other_applies || []).join('か')}を付けるキャラがいない`, `No one applies ${orEn(n.other_applies || [])}`),
-        more:lv < w.max ? tx(`条件を満たす味方があと${w.max - lv}人いると、${top.kind}が${top.value}になる`, `With ${w.max - lv} more qualifying all${w.max - lv === 1 ? 'y' : 'ies'}, ${kindEn(top.kind)} becomes ${top.value}`) : ''});
+        why:lv ? '' : tx(`${(n.other_applies || []).join('か')}を付けるキャラがいない`, `No one applies ${orEn(n.other_applies || [])}`, LX() && noneApplies(orLx(n.other_applies || []))),
+        more:lv < w.max ? tx(`条件を満たす味方があと${w.max - lv}人いると、${top.kind}が${top.value}になる`, `With ${w.max - lv} more qualifying all${w.max - lv === 1 ? 'y' : 'ies'}, ${kindEn(top.kind)} becomes ${top.value}`, LX() && {
+          zh:`再有${w.max - lv}名满足条件的队友，${kindL(top.kind)}就会变为${top.value}`,
+          ko:`조건을 충족하는 아군이 ${w.max - lv}명 더 있으면 ${kj(kindL(top.kind), '이')} ${kj(top.value, '으로')} 오름`,
+          es:`Con ${w.max - lv} ${w.max - lv === 1 ? 'aliado' : 'aliados'} más que ${w.max - lv === 1 ? 'cumpla' : 'cumplan'} la condición, ${kindL(top.kind)} pasa a ${top.value}` }) : ''});
     });
   });
   items.forEach(it => it.toMain = !!row[0] && it.recv.includes(row[0]));
@@ -1209,6 +2044,32 @@ function synergy(row){
 const ENEMY_KIND = k => k === '異常効果の上限' || k === '防御ダウン' || (/効果ダメージ$/.test(k) && ANOM.includes(k.replace(/ダメージ$/, '')));
 const TRAIT_WHO = { 'シールドを獲得':'シールドを得たキャラ', '同奏レスポンス':'同奏にレスポンスするキャラ', '漂泊者':'漂泊者' };
 const TRAIT_WHO_EN = { 'シールドを獲得':'Shielded allies', '同奏レスポンス':'Unison responders', '漂泊者':'Rover' };
+const TRAIT_WHO_LX = { zh:{ 'シールドを獲得':'获得护盾的角色', '同奏レスポンス':'响应同奏的角色', '漂泊者':'漂泊者' },
+  ko:{ 'シールドを獲得':'보호막을 얻은 캐릭터', '同奏レスポンス':'합일에 반응하는 캐릭터', '漂泊者':'방랑자' },
+  es:{ 'シールドを獲得':'Aliados con escudo', '同奏レスポンス':'Quienes responden al Unísono', '漂泊者':'Errante' } };
+const WHO_LX = { zh:{ enemy:'敌人', team:'全队', next:'下一位登场角色', all:'全队', others:g => `${g}以外的全员`, dealers:k => `造成${k}的角色` },
+  ko:{ enemy:'적', team:'팀 전체', next:'다음 등장 캐릭터', all:'팀 전체', others:g => `${g} 외 전원`, dealers:k => `${kj(k, '을')} 주는 캐릭터` },
+  es:{ enemy:'Enemigo', team:'Equipo', next:'Siguiente Resonador', all:'Todo el equipo', others:g => `Todos menos ${g}`, dealers:k => `Quienes infligen ${k.charAt(0).toLowerCase() + k.slice(1)}` } };
+const KIND_LX = {
+  zh:{ 全ダメージ:'全属性伤害', 会心ダメージ:'暴击伤害', 会心率:'暴击', 共鳴効率:'共鸣效率', 攻撃力:'攻击', 被ダメージ軽減:'受到伤害减免', 不協和値蓄積効率:'偏谐值累积效率',
+    ダメージアップ:'造成的伤害', 防御ダウン:'防御降低', 防御無視:'无视防御', 厳霜効果ダメージ:'强化霜渐效应伤害', 結霜効果を厳霜効果に強化:'霜渐效应强化' },
+  ko:{ 全ダメージ:'모든 속성 피해', 会心ダメージ:'크리티컬 피해', 会心率:'크리티컬', 共鳴効率:'공명 효율', 攻撃力:'공격력', 被ダメージ軽減:'받는 피해 감소', 不協和値蓄積効率:'부조화 수치 누적 효율',
+    ダメージアップ:'주는 피해', 防御ダウン:'방어력 감소', 防御無視:'방어력 무시', 厳霜効果ダメージ:'강화 서리효과 피해', 結霜効果を厳霜効果に強化:'서리효과 강화' },
+  es:{ 全ダメージ:'Todo el daño', 会心ダメージ:'Daño CRIT', 会心率:'Prob. CRIT', 共鳴効率:'Regen. de energía', 攻撃力:'ATQ', 被ダメージ軽減:'Reducción del daño recibido', 不協和値蓄積効率:'Eficiencia de Desentono',
+    ダメージアップ:'Daño infligido', 防御ダウン:'Reducción de DEF', 防御無視:'Ignorar DEF', 厳霜効果ダメージ:'Daño de Rozadura gélida potenciada', 結霜効果を厳霜効果に強化:'Mejora de Rozadura gélida' } };
+function kindL(k){
+  if(LANG === 'ja') return k;
+  if(EN()) return kindEn(k);
+  const t = KIND_LX[LANG][k]; if(t) return t;
+  let m;
+  if((m = /^(.+)耐性ダウン$/.exec(k))) return { zh:`${term(m[1])}抗性降低`, ko:`${term(m[1])} 저항 감소`, es:`Reducción de RES ${term(m[1])}` }[LANG];
+  if((m = /^(.+)ダメージ$/.exec(k))){
+    const n = ANOM.includes(m[1]) ? anomL(m[1]) : term(m[1]);
+    return { zh:`${n}伤害`, ko:`${n} 피해`, es:EL_BY_NAME[m[1]] ? `Daño ${n}` : `Daño de ${n}` }[LANG];
+  }
+  I18N_MISS.add('効果:' + k); return kindEn(k);
+}
+const stackCapL = t => t ? { zh:`${joinL(t)}的层数上限`, ko:`${joinL(t)} 중첩 상한`, es:`Máx. de acumulaciones de ${joinL(t)}` }[LANG] : { zh:'异常效应的层数上限', ko:'이상효과 중첩 상한', es:'Máx. de acumulaciones de Efecto Negativo' }[LANG];
 const KIND_EN = { 全ダメージ:'All DMG', 会心ダメージ:'Crit. DMG', 会心率:'Crit. Rate', 共鳴効率:'Energy Regen', 攻撃力:'ATK', 被ダメージ軽減:'DMG Reduction',
   不協和値蓄積効率:'Off-Tune Buildup Rate', ダメージアップ:'DMG Dealt', 防御ダウン:'DEF Down', 防御無視:'DEF Ignore', 厳霜効果ダメージ:'enhanced Glacio Chafe DMG', 結霜効果を厳霜効果に強化:'Glacio Chafe enhancement' };
 function kindEn(k){
@@ -1221,6 +2082,14 @@ function kindEn(k){
 function toText(it, R){
   const ids = R.ids, t = (it.e.needs || {}).receiver_trait;
   if(it.want) return nm(it.g);
+  if(LX()){
+    const W = WHO_LX[LANG];
+    if(ENEMY_KIND(it.e.kind) || /耐性ダウン$/.test(it.e.kind)) return W.enemy;
+    if(it.st === 'off' && TRAIT_WHO_LX[LANG][t]) return TRAIT_WHO_LX[LANG][t];
+    if(it.st === 'off' && (it.e.needs || {}).receiver_deals) return W.dealers(kindL(it.e.needs.receiver_deals + 'ダメージ'));
+    const L = it.st === 'off' ? it.all : it.recv;
+    return L.length === ids.length && ids.length > 1 ? W.team : joinL(L.map(nm));
+  }
   if(EN()){
     if(ENEMY_KIND(it.e.kind) || /耐性ダウン$/.test(it.e.kind)) return 'Enemy';
     if(it.st === 'off' && TRAIT_WHO_EN[t]) return TRAIT_WHO_EN[t];
@@ -1240,9 +2109,15 @@ function kindText(it){
   if(e.kind === '異常効果の上限'){
     const t = it.hit && it.hit.length ? it.hit : e.targets;
     if(EN()) return t.length <= 2 ? `Max ${t.map(anomEn).join(' & ')} stacks` : 'Max Negative Status stacks';
+    if(LX()) return stackCapL(t.length <= 2 ? t.map(anomL) : null);
     return t.length <= 2 ? `${t.join('と')}の上限` : '異常効果の上限';
   }
   if(EN()) return (e.needs || {}).receiver_deals && it.st !== 'off' ? `${kindEn(e.kind)} on ${termEn(e.needs.receiver_deals)} DMG` : kindEn(e.kind);
+  if(LX()){
+    const d = (e.needs || {}).receiver_deals;
+    if(d && it.st !== 'off') return { zh:`${term(d)}伤害的${kindL(e.kind)}`, ko:`${term(d)} 피해의 ${kindL(e.kind)}`, es:`${kindL(e.kind)} en daño de ${term(d)}` }[LANG];
+    return kindL(e.kind);
+  }
   if(e.kind === '防御ダウン') return '防御力ダウン';
   if(e.kind === 'ダメージアップ') return '与ダメージ';
   if((e.needs || {}).receiver_deals && it.st !== 'off') return `${e.needs.receiver_deals}ダメージの${e.kind}`;
@@ -1253,6 +2128,12 @@ function kindText(it){
 function fxLabel(it, R){
   if(it.e.kind === '結霜効果を厳霜効果に強化') return tx('味方が付ける結霜効果が厳霜効果になる', "Allies' Glacio Chafe becomes enhanced");
   if(EN()){ const who = toText(it, R), k = kindText(it); return who === 'Team' || who === 'Enemy' ? `${who} ${k}` : `${who}${/s$/.test(who) ? "'" : "'s"} ${k}`; }
+  if(LX()){
+    const who = toText(it, R), k = kindText(it), W = WHO_LX[LANG];
+    if(LANG === 'zh') return `${who}的${k}`;
+    if(LANG === 'ko') return `${who}의 ${k}`;
+    return who === W.team ? `${k} del equipo` : who === W.enemy ? `${k} del enemigo` : `${k} de ${who}`;
+  }
   return `${toText(it, R)}の${kindText(it)}`;
 }
 function fxSource(it, short){
@@ -1261,6 +2142,16 @@ function fxSource(it, short){
     if(it.want) return short ? `${g}'s Inherent Skill, stage ${it.lv}` : `${g}'s Inherent Skill. ${it.lv} qualifying Resonator${it.lv === 1 ? '' : 's'}${it.lv ? `, stage ${it.lv}` : ''}`;
     const te = [e.sec ? `${e.sec}s` : '', e.keep === false ? 'ends on swap' : ''].filter(Boolean).join(', ');
     return `${g}'s ${fromOf(e)}${te ? ` (${te})` : ''}`;
+  }
+  if(LX()){
+    const lv = it.lv;
+    if(it.want) return short ? { zh:`${g}的固有技能 第${lv}阶段`, ko:`${g}의 고유 스킬 ${lv}단계`, es:`Habilidad inherente de ${g}, fase ${lv}` }[LANG]
+      : { zh:`${g}的固有技能。满足条件的角色有${lv}人${lv ? `，第${lv}阶段` : ''}`, ko:`${g}의 고유 스킬. 조건을 충족하는 캐릭터 ${lv}명${lv ? `, ${lv}단계` : ''}`,
+          es:`Habilidad inherente de ${g}. ${lv} ${lv === 1 ? 'Resonador cumple' : 'Resonadores cumplen'} la condición${lv ? `, fase ${lv}` : ''}` }[LANG];
+    const te = [e.sec ? { zh:`${e.sec}秒`, ko:`${e.sec}초`, es:`${e.sec} s` }[LANG] : '', e.keep === false ? { zh:'切换后消失', ko:'교체 시 사라짐', es:'termina al cambiar' }[LANG] : ''].filter(Boolean);
+    if(LANG === 'zh') return `${g}的${fromOf(e)}${te.length ? `（${te.join('，')}）` : ''}`;
+    if(LANG === 'ko') return `${g}의 ${fromOf(e)}${te.length ? ` (${te.join(', ')})` : ''}`;
+    return `${capL(fromOf(e))} de ${g}${te.length ? ` (${te.join(', ')})` : ''}`;
   }
   if(it.want && short) return `${g}の固有スキル「${it.want.name}」${it.lv}段階目`;
   if(it.want) return `${g}の固有スキル「${it.want.name}」。条件を満たすキャラが${it.lv}人${it.lv ? `で${it.lv}段階目` : ''}`;
@@ -1293,16 +2184,29 @@ function synPanelHTML(row, withNote){
   if(!HAS_WD) return `<div class="fxs"><p class="fxnote">${tx('データを読み込めなかったので、乗る効果を計算できません。ページを読み込み直してください。', "Couldn't load the data, so effects can't be calculated. Please reload the page.")}</p></div>`;
   const R = synergy(row), on = R.items.filter(x => x.st !== 'off').sort(fxSort), off = R.items.filter(x => x.st === 'off').sort(fxSort);
   const li = it => {
-    const up = it.bonusOf ? tx(`条件を満たすので、${it.bonusOf}が${it.value}に上がる`, `Condition met, so ${it.bonusOf} rises to ${it.value}`) : '';
-    const d = [fxSource(it), EN() ? it.e.note_en : it.e.note, up, it.why, it.more].filter(Boolean).join(tx('。', '. '));
-    return `<div class="fx ${it.st}"><em>${EN() && it.value === '厳霜' ? 'On' : it.value}</em><div><b>${fxLabel(it, R)}${it.e.max ? tx('（最大）', ' (max)') : ''}${it.st === 'part' ? `<i>${tx('一部に乗る', 'Partial')}</i>` : ''}</b><p>${d}${tx('。', '.')}</p></div></div>`;
+    const up = it.bonusOf ? tx(`条件を満たすので、${it.bonusOf}が${it.value}に上がる`, `Condition met, so ${it.bonusOf} rises to ${it.value}`, { zh:`满足条件，因此由${it.bonusOf}提高到${it.value}`, ko:`조건을 충족하므로 ${it.bonusOf}에서 ${kj(it.value, '으로')} 오름`, es:`Se cumple la condición, así que sube de ${it.bonusOf} a ${it.value}` }) : '';
+    const d = [fxSource(it), noteL(it.e), up, it.why, it.more].filter(Boolean).join(tx('。', '. '));
+    return `<div class="fx ${it.st}"><em>${it.value === '厳霜' ? tx('厳霜', 'On', { zh:'强化', ko:'강화', es:'Sí' }) : it.value}</em><div><b>${fxLabel(it, R)}${it.e.max ? tx('（最大）', ' (max)') : ''}${it.st === 'part' ? `<i>${tx('一部に乗る', 'Partial')}</i>` : ''}</b><p>${d}${tx('。', '.')}</p></div></div>`;
   };
   return `<div class="fxs"><h4 class="fxh">${withNote ? tx('バフ一覧', 'Buffs') : tx('乗る効果', 'Active effects')}<small>${on.length}</small></h4>${on.map(li).join('') || `<p class="fxnote">${tx('乗る効果はありません。', 'No active effects.')}</p>`}`
     + (off.length ? `<h4 class="fxh off">${tx('乗らない効果', 'Inactive effects')}<small>${off.length}</small></h4>${off.map(li).join('')}` : '')
-    + (R.missing.length ? `<p class="fxnote">${tx(`${R.missing.map(nm).join('と')}は実装前のため、渡す効果を計算に入れていません。`, `${joinEn(R.missing.map(nm))} ${R.missing.length > 1 ? "aren't" : "isn't"} released yet, so their effects aren't counted.`)}</p>` : '')
+    + (R.missing.length ? `<p class="fxnote">${tx(`${R.missing.map(nm).join('と')}は実装前のため、渡す効果を計算に入れていません。`, `${joinEn(R.missing.map(nm))} ${R.missing.length > 1 ? "aren't" : "isn't"} released yet, so their effects aren't counted.`, LX() && notOutL(R.missing))}</p>` : '')
     + `<p class="fxnote">${tx('終奏の「次の登場キャラ」は、サブと回復・支援からはメインに、メインからはほかの2人に渡るとして計算しています。「最大」とある値は、共鳴効率やスタックの条件を満たしたときの値です。', 'Outro effects for "the next Resonator" are counted as going from the Sub DPS and Support to the Main DPS, and from the Main DPS to the other two. Values marked "max" assume the Energy Regen or stack conditions are met.')}</p></div>`;
 }
+const notOutL = ids => { const n = joinL(ids.map(nm)), many = ids.length > 1;
+  return { zh:`${n}尚未实装，因此未计入其给予的效果。`, ko:`${kj(n, '은')} 아직 출시되지 않아 주는 효과를 계산에 넣지 않았습니다.`, es:`${n} aún no ${many ? 'han' : 'ha'} salido, así que sus efectos no se cuentan.` }; };
 function giveText(g, e){
+  if(LX()){
+    const W = WHO_LX[LANG];
+    const to = ENEMY_KIND(e.kind) || /耐性ダウン$/.test(e.kind) ? W.enemy : ({ next:W.next, team:W.all, others:W.others(nm(g)) }[e.to] || '');
+    const kind = e.kind === '異常効果の上限' ? stackCapL(e.targets.length > 2 ? null : e.targets.map(anomL)) : kindL(e.kind);
+    const te = [fromOf(e), e.sec ? { zh:`${e.sec}秒`, ko:`${e.sec}초`, es:`${e.sec} s` }[LANG] : '', e.keep === false ? { zh:'切换后消失', ko:'교체 시 사라짐', es:'termina al cambiar' }[LANG] : ''].filter(Boolean);
+    const v = valOf(e), mx = e.max;
+    const head = e.kind === '結霜効果を厳霜効果に強化' ? tx('味方が付ける結霜効果が厳霜効果になる')
+      : { zh:`${to}的${kind}　${mx ? '最高' : ''}${v}`, ko:`${to}의 ${kind} ${mx ? '최대 ' : ''}${v}`, es:`${to}: ${kind} ${mx ? 'hasta ' : ''}${v}` }[LANG];
+    const note = noteL(e);
+    return LANG === 'zh' ? `<b>${head}</b>（${te.join('，')}）${note ? `。${note}` : ''}` : `<b>${head}</b> (${te.join(', ')})${note ? `. ${note}` : ''}`;
+  }
   if(EN()){
     const to = ENEMY_KIND(e.kind) || /耐性ダウン$/.test(e.kind) ? 'Enemy' : ({next:'Next Resonator', team:'Whole team', others:`Everyone but ${nm(g)}`}[e.to] || '');
     const kind = e.kind === '異常効果の上限' ? (e.targets.length > 2 ? 'Max Negative Status stacks' : `Max ${e.targets.map(anomEn).join(' & ')} stacks`) : kindEn(e.kind);
@@ -1325,7 +2229,11 @@ const keyOf = row => row.filter(Boolean).slice().sort().join(',');
 const noteOf = row => {
   const k = keyOf(row);
   if(!row.every(Boolean)) return null;
-  if(NOTES[k]) return EN() && NOTES_EN[k] ? Object.assign({title:'', big:[]}, NOTES_EN[k], STAGE_EN[k]) : Object.assign({title:'', big:[]}, NOTES[k], STAGE[k]);
+  if(NOTES[k]){
+    if(EN() && NOTES_EN[k]) return Object.assign({title:'', big:[]}, NOTES_EN[k], STAGE_EN[k]);
+    if(LX()) return NOTES_LX[LANG] && NOTES_LX[LANG][k] ? Object.assign({title:'', big:[]}, NOTES_LX[LANG][k], STAGE_LX[LANG][k]) : HAS_WD ? genNote(row) : null;
+    return Object.assign({title:'', big:[]}, NOTES[k], STAGE[k]);
+  }
   return HAS_WD ? genNote(row) : null;
 };
 const pad2 = n => String(n).padStart(2,'0');
@@ -1434,19 +2342,22 @@ function setHero(id, mode){
 function nameHTML(row){
   const id = row[0];
   const stTag = row.some(lacks) ? `<span class="st wait">${tx('まだ迎えていない共鳴者がいます', "Includes Resonators you don't own")}</span>` : '';
-  const pair = (a, b) => tx(`${nm(a)}と${nm(b)}`, `${nm(a)} & ${nm(b)}`);
+  const pair = (a, b) => tx(`${nm(a)}と${nm(b)}`, `${nm(a)} & ${nm(b)}`, LX() && { [LANG]:joinL([nm(a), nm(b)]) });
   const pairs = HAS_WD ? pairReasons(row).map(x => pair(x.a, x.b)) : [];
   if(!HAS_WD) for(let i=0;i<3;i++) for(let j=i+1;j<3;j++) if(isMate(row[i], row[j])) pairs.push(pair(row[i], row[j]));
   const foot = pairs.length ? `<div class="syn">${tx('相性が良い組み合わせ　', 'Good pairs: ')}${pairs.join(tx('、', ', '))}</div>` : '';
   if(!id) return `${stTag ? `<div>${stTag}</div>` : ''}${foot}`;
   const c = byId[id], nmc = nm(id), n = nmc.length;
-  const fs = PORT ? (EN() ? Math.max(30, Math.min(58, Math.floor(390 / (n * .6)))) : n <= 3 ? 58 : n <= 4 ? 52 : n <= 5 ? 46 : 38)
-    : EN() ? Math.max(52, Math.min(92, Math.floor(560 / (n * .6)))) : n <= 3 ? 92 : n <= 4 ? 84 : n <= 5 ? 76 : 64;
-  return `<b style="font-size:${fs}px">${nmc}</b><div><span>${EN() ? `Main DPS · ${elName(c)}${c.weapon ? ' · ' + wpName(c) : ''}` : `メイン　${elName(c)}${c.weapon ? '・' + c.weapon : ''}`}</span>${stTag}</div>${foot}`;
+  const kn = LANG === 'ko' ? Math.ceil(n * 1.1) : n;
+  const fs = PORT ? (LATIN() ? Math.max(30, Math.min(58, Math.floor(390 / (n * .6)))) : kn <= 3 ? 58 : kn <= 4 ? 52 : kn <= 5 ? 46 : 38)
+    : LATIN() ? Math.max(52, Math.min(92, Math.floor(560 / (n * .6)))) : kn <= 3 ? 92 : kn <= 4 ? 84 : kn <= 5 ? 76 : kn <= 7 ? 64 : 54;
+  const meta = LANG === 'ja' ? `メイン　${elName(c)}${c.weapon ? '・' + c.weapon : ''}` : [SLOT_LABELS[0], elName(c)].concat(c.weapon ? [wpName(c)] : []).join(tx('・', ' · '));
+  return `<b style="font-size:${fs}px">${nmc}</b><div><span>${meta}</span>${stTag}</div>${foot}`;
 }
+const chooseL = s => tx(`${SLOT_LABELS[s]}を選ぶ`, `Choose ${SLOT_LABELS[s]}`, { zh:`选择${SLOT_LABELS[s]}`, ko:`${SLOT_LABELS[s]} 선택`, es:`Elegir ${SLOT_LABELS[s].toLowerCase()}` });
 function subInner(row, s){
   const id = row[s];
-  if(!id) return `<div class="sw"><i></i>${tx(`${SLOT_LABELS[s]}を選ぶ`, `Choose ${SLOT_LABELS[s]}`)}</div>`;
+  if(!id) return `<div class="sw"><i></i>${chooseL(s)}</div>`;
   return `<div class="ph${lacks(id)?' grey':''}" data-c="${id}" data-z="1.35" data-fy=".34"></div><span class="role">${SLOT_LABELS[s]}</span>`
     + (lacks(id) ? `<i>${NOT_OWNED()}</i>` : '') + `<b>${nm(id)}</b>`;
 }
@@ -1467,6 +2378,8 @@ Object.values(WD).forEach(d => (d.wiki_teams || []).forEach(t => {
 const wikiOf = row => row.every(Boolean) ? (WIKI_TEAMS[keyOf(row)] || []).slice().sort((x, y) => (y.page === byId[row[0]].name) - (x.page === byId[row[0]].name)) : [];
 const uniq = a => [...new Set(a)];
 const pageEn = p => p === '編成集・キャラの役割' ? 'Team guide' : NAME_ID[p] ? nm(NAME_ID[p]) : TERMS[p] ? TERMS[p].en : p;
+const pageL = p => LANG === 'ja' ? p : EN() ? pageEn(p) : p === '編成集・キャラの役割' ? { zh:'配队与角色定位', ko:'팀 구성・캐릭터 역할', es:'Guía de equipos' }[LANG] : NAME_ID[p] ? nm(NAME_ID[p]) : term(p);
+const pageLabel = p => LANG === 'ja' ? `${p}のページ` : EN() ? `${pageEn(p)} page` : { zh:`${pageL(p)}页面`, ko:`${pageL(p)} 페이지`, es:`Página de ${pageL(p)}` }[LANG];
 function pairReasons(row){
   const out = [];
   for(let i=0;i<3;i++) for(let j=i+1;j<3;j++){
@@ -1482,9 +2395,11 @@ function wikiTeamsHTML(w){
   if(!w.length) return '';
   return `<div class="wk"><h4 class="fxh">${tx('編成・役割', 'Teams & Roles')}<small>${w.length}</small></h4>`
     + w.map(t0 => {
-      const e = EN() && t0.en, t = e ? Object.assign({}, t0, e) : t0;
-      const page = EN() ? pageEn(t.page) + ' page' : `${t.page}のページ`;
-      const mod = t.modality && !t.where.includes(t.modality) ? (EN() ? `, ${e ? t.modality : termEn(t.modality)} modality` : `、${t.modality}のモダリティ`) : '';
+      const e = teamL(t0), t = e ? Object.assign({}, t0, e) : t0;
+      const page = pageLabel(t.page);
+      const md = e && e.modality ? e.modality : term(t0.modality || '');
+      const mod = t.modality && !t.where.includes(t.modality) ? (LANG === 'ja' ? `、${t.modality}のモダリティ` : EN() ? `, ${e ? t.modality : termEn(t.modality)} modality`
+        : { zh:`，${md}模式`, ko:`, ${md} 모드`, es:`, modalidad ${md}` }[LANG]) : '';
       return `<div class="pt"><b>${page}<small>${t.where}${mod}</small></b><p>${t.why}${t.figure ? `<span class="fig">${t.figure}</span>` : ''}</p></div>`;
     }).join('')
     + `</div>`;
@@ -1492,7 +2407,7 @@ function wikiTeamsHTML(w){
 function pairsHTML(row){
   const pr = pairReasons(row);
   return `<div class="wk"><h4 class="fxh">${tx('2人組の相性', 'Pair synergy')}<small>${pr.length}</small></h4>`
-    + (pr.length ? pr.map(x => `<div class="pt"><b>${tx(`${nm(x.a)}と${nm(x.b)}`, `${nm(x.a)} & ${nm(x.b)}`)}</b>${x.why.length ? x.why.map(y => `<p><small>${EN() ? `${pageEn(y.page)} page` : `${y.page}のページ`}</small>${y.why}</p>`).join('') : `<p>${tx('鳴潮Wikiが、相性の良い相手に挙げています。', 'The Japanese wiki lists them as good partners.')}</p>`}</div>`).join('')
+    + (pr.length ? pr.map(x => `<div class="pt"><b>${tx(`${nm(x.a)}と${nm(x.b)}`, `${nm(x.a)} & ${nm(x.b)}`, LX() && { [LANG]:joinL([nm(x.a), nm(x.b)]) })}</b>${x.why.length ? x.why.map(y => `<p><small>${pageLabel(y.page)}</small>${y.why}</p>`).join('') : `<p>${tx('鳴潮Wikiが、相性の良い相手に挙げています。', 'The Japanese wiki lists them as good partners.')}</p>`}</div>`).join('')
       : `<p class="fxnote">${tx('この中には、相性が挙がっている2人組がありません。', 'No listed pairs among these Resonators.')}</p>`)
     + `</div>`;
 }
@@ -1591,7 +2506,7 @@ function genMemo(row, R, w, said){
   if(none.length) s.push(`${joinTo(none)}は、選んだ手持ちにいません。`);
   return s.filter(Boolean).join('');
 }
-function genNote(row){ return EN() ? genNoteEn(row) : genNoteJa(row); }
+function genNote(row){ return EN() ? genNoteEn(row) : LX() ? genNoteLx(row) : genNoteJa(row); }
 
 const partsEn = id => (WEN[id] && WEN[id].memo_parts) || null;
 const NODATA_EN = id => {
@@ -1692,6 +2607,152 @@ function genNoteEn(row){
     order, memo:genMemoEn(row, R, w, said)
   };
 }
+const locChar = id => (((WLX[LANG] || {}).chars || {})[id]) || {};
+const partsLx = id => locChar(id).memo_parts || null;
+const fillLx = (t, m) => t.replace(/\{(\w+)\}(이\(가\)|은\(는\)|을\(를\)|과\(와\)|으로\(로\))?/g, (_, k, p) => p ? kj(m[k] || '', p.split('(')[0]) : (m[k] || ''));
+const SP = () => LANG === 'zh' ? '' : ' ';
+const NODATA_LX = id => {
+  const N = nm(id), r = locChar(id).role_text;
+  if(!r) return { zh:`${N}尚未实装，性能未确认。`, ko:`${kj(N, '은')} 아직 출시되지 않아 성능이 확인되지 않았습니다.`, es:`${N} aún no ha salido, así que su kit no está confirmado.` }[LANG];
+  if(LANG === 'zh') return `${N}是${r.split('。')[0]}。`;
+  const t = r.split(/\.(\s|$)/)[0];
+  return LANG === 'ko' ? `${kj(N, '은')} ${t}입니다.` : `${N} es ${t.charAt(0).toLowerCase() + t.slice(1)}.`;
+};
+const applyNameLx = x => x === 'ハック' ? { zh:'骇破・偏移', ko:'해킹・이탈', es:'Transición de hackeo' }[LANG] : /効果$/.test(x) ? anomL(x) : term(x + '・オフセット');
+const plusV = v => /^[+\-]/.test(v) ? v : '+' + v;
+function genAimLx(row){
+  const [m, a, b] = row, pm = partsLx(m), s = [pm ? pm.as_main : NODATA_LX(m)];
+  [a, b].forEach(x => { const p = partsLx(x); s.push(p ? p.as_partner : NODATA_LX(x)); });
+  APPLY_KINDS.forEach(x => {
+    const who = row.filter(id => doesApply(id, x, row));
+    if(who.length < 2) return;
+    const A = applyNameLx(x), W = joinL(who.map(nm));
+    s.push(who.length === 3 ? { zh:`三人都会施加${A}。`, ko:`세 명 모두 ${kj(A, '을')} 부여합니다.`, es:`Los tres aplican ${A}.` }[LANG]
+      : { zh:`${W}两人都会施加${A}。`, ko:`${W} 두 명이 ${kj(A, '을')} 부여합니다.`, es:`${W} aplican ${A}.` }[LANG]);
+  });
+  return s.join(SP());
+}
+function strongHeadLx(it, R){
+  const g = nm(it.g), e = it.e, v = it.value, k = e.kind; let m;
+  if(LANG === 'zh'){
+    const mx = e.max ? '最多' : '', st = e.sec ? `，持续${e.sec}秒` : '';
+    if(it.want) return `${g}的固有技能达到第${it.lv}阶段，${g}的${kindL(k)}提高${v}`;
+    const src = `${g}的${fromOf(e)}`;
+    if(k === '異常効果の上限') return `${src}使敌人的${kindText(it)}增加${v.replace('+', '')}层${st}`;
+    if((m = /^(.+)耐性ダウン$/.exec(k))) return `${src}使敌人的${term(m[1])}抗性降低${mx}${v}${st}`;
+    if(k === '防御ダウン') return `${src}使敌人的防御降低${mx}${v}${st}`;
+    if(k === '防御無視') return `${src}使${toText(it, R)}无视敌人${v}的防御${st}`;
+    return `${src}使${fxLabel(it, R)}提高${mx}${v}${st}`;
+  }
+  if(LANG === 'ko'){
+    const mx = e.max ? '최대 ' : '', st = e.sec ? ` (${e.sec}초)` : '';
+    if(it.want) return `${g}의 고유 스킬이 ${it.lv}단계가 되어 ${g}의 ${kindL(k)} ${v} 상승`;
+    const src = kj(`${g}의 ${fromOf(e)}`, '으로');
+    if(k === '異常効果の上限') return `${src} 적의 ${kindText(it)} ${v.replace('+', '')} 증가${st}`;
+    if((m = /^(.+)耐性ダウン$/.exec(k))) return `${src} 적의 ${term(m[1])} 저항 ${mx}${v} 감소${st}`;
+    if(k === '防御ダウン') return `${src} 적의 방어력 ${mx}${v} 감소${st}`;
+    if(k === '防御無視') return `${src} ${toText(it, R)}의 적 방어력 ${v} 무시${st}`;
+    return `${src} ${fxLabel(it, R)} ${mx}${v} 상승${st}`;
+  }
+  const mx = e.max ? ' (máx.)' : '', st = e.sec ? ` durante ${e.sec} s` : '';
+  if(it.want) return `Habilidad inherente de ${g} en fase ${it.lv}: ${kindL(k)} de ${g} ${plusV(v)}`;
+  const src = `${capL(fromOf(e))} de ${g}`;
+  if(k === '異常効果の上限') return `${src}: ${kindText(it)} del enemigo ${plusV(v)}${st}`;
+  if((m = /^(.+)耐性ダウン$/.exec(k))) return `${src}: RES ${term(m[1])} del enemigo −${v}${mx}${st}`;
+  if(k === '防御ダウン') return `${src}: DEF del enemigo −${v}${mx}${st}`;
+  if(k === '防御無視') return `${src}: ${toText(it, R)} ignora el ${v} de la DEF del enemigo${st}`;
+  return `${src}: ${fxLabel(it, R)} ${plusV(v)}${mx}${st}`;
+}
+function strongBodyLx(it){
+  const out = [], t = it.want ? (it.want.text_lx || {})[LANG] : (it.e.text_lx || {})[LANG], nt = noteL(it.e);
+  if(t) out.push(t); else if(nt) out.push(LANG === 'zh' ? `${fxSource(it)}。${nt}。` : `${fxSource(it)}. ${nt}.`);
+  if(it.want){
+    const who = (it.lv > it.who.length ? [it.g] : []).concat(it.who), W = joinL(who.map(nm));
+    out.push({ zh:`本队中满足条件的角色有${it.lv}人：${W}。`, ko:`이 팀에서 조건을 충족하는 캐릭터는 ${W}, ${it.lv}명입니다.`,
+      es:`En este equipo, ${it.lv} ${it.lv === 1 ? 'Resonador cumple' : 'Resonadores cumplen'} la condición: ${W}.` }[LANG]);
+    if(it.more) out.push(LANG === 'zh' ? it.more + '。' : LANG === 'ko' ? it.more.replace(/오름$/, '오릅니다') + '.' : it.more + '.');
+  }
+  if(it.bonusOf) out.push({ zh:`满足条件，因此由${it.bonusOf}提高到${it.value}。`, ko:`조건을 충족하므로 ${it.bonusOf}에서 ${kj(it.value, '으로')} 오릅니다.`, es:`Se cumple la condición, así que sube de ${it.bonusOf} a ${it.value}.` }[LANG]);
+  if(it.st === 'part' && it.why) out.push({ zh:`不过，由于${it.why}，只部分生效。`, ko:`다만 일부에만 적용됩니다(${it.why}).`, es:`Sin embargo, solo se aplica en parte: ${it.why}.` }[LANG]);
+  return out.join(SP());
+}
+function genOrderLx(row, R){
+  const { m, info, seq } = orderPlan(row, R), M = nm(m);
+  const [A, B] = seq, NA = nm(A.p), NB = nm(B.p);
+  const kinds = list => joinL(uniq(list.map(it => kindText(it))));
+  const why = x => (partsLx(x.p) || {}).order_why || '';
+  const s = [{ zh:`按${NA}、${NB}、${M}的顺序出场。`, ko:`${NA}, ${NB}, ${M} 순서로 내보냅니다.`, es:`Saca a ${NA}, luego a ${NB} y después a ${M}.` }[LANG]];
+  if(A.when === 'first') s.push(fillLx(why(A), { main:M, next:NB }));
+  if(A.when === 'first' && B.when === 'first'){
+    const alt = fillLx(why(B), { main:M, next:NA });
+    s.push({ zh:`${NB}也是想最先出场的共鸣者，因此没有能让两人效果都达到最大的顺序。让${NB}先出场时：${alt}`,
+      ko:`${NB}도 먼저 내보내고 싶은 공명자이므로 두 사람의 효과를 모두 최대로 하는 순서는 없습니다. ${kj(NB, '을')} 먼저 내보내는 경우는 다음과 같습니다. ${alt}`,
+      es:`${NB} también quiere salir primero, así que ningún orden maximiza los efectos de ambos. Si sale primero ${NB}: ${alt}` }[LANG]);
+  }
+  const bm = seq.filter(x => x.when === 'before_main');
+  if(bm.length === 2) s.push({ zh:`${NA}和${NB}的延奏技能效果都只给下一位登场角色。${M}只能获得紧接在前出场的1人的效果，因此这里让${NB}紧接在前。计算时，两人的效果都按作用于${M}计入。`,
+    ko:`${kj(NA, '과')} ${NB}의 반주 스킬 효과는 모두 다음에 등장하는 캐릭터에게만 적용됩니다. ${kj(M, '은')} 직전에 나온 1명의 효과만 받을 수 있으므로 여기서는 ${kj(NB, '을')} 직전에 둡니다. 계산에서는 두 명의 효과를 모두 ${M}에게 적용되는 것으로 셉니다.`,
+    es:`Los efectos de Habilidad Outro de ${NA} y ${NB} van solo al siguiente Resonador. ${M} solo puede recibir los de quien entra justo antes, así que aquí ${NB} va justo antes. El cálculo cuenta ambos como aplicados a ${M}.` }[LANG]);
+  else if(bm.length === 1){
+    const x = bm[0], X = nm(x.p), K = kinds(x.nextOn), off = x.nextOn.some(it => it.e.keep === false);
+    s.push({ zh:`${X}延奏技能的${K}效果只给下一位登场角色${off ? '，且切换后消失' : ''}，因此让${X}紧接在${M}之前出场。`,
+      ko:`${X}의 반주 스킬의 ${K} 효과는 다음에 등장하는 캐릭터에게만 적용${off ? '되고 교체하면 사라지' : '되'}므로 ${kj(X, '을')} ${M} 바로 앞에 내보냅니다.`,
+      es:`El efecto de ${K} de la Habilidad Outro de ${X} va solo al siguiente Resonador${off ? ' y termina al cambiar' : ''}, así que ${X} sale justo antes de ${M}.` }[LANG]);
+  }
+  const free = info.filter(x => x.when === 'any' && x.nextOff.length), fixed = A.when === 'first';
+  free.forEach(x => {
+    const X = nm(x.p), K = kinds(x.nextOff);
+    s.push(fixed ? { zh:`${X}延奏技能的${K}效果不作用于${M}。`, ko:`${X}의 반주 스킬의 ${K} 효과는 ${M}에게 적용되지 않습니다.`, es:`El efecto de ${K} de la Habilidad Outro de ${X} no se aplica a ${M}.` }[LANG]
+      : { zh:`${X}延奏技能的${K}效果不作用于${M}，因此${X}的出场顺序没有限制。`, ko:`${X}의 반주 스킬의 ${K} 효과는 ${M}에게 적용되지 않으므로 ${X}의 출전 순서는 자유입니다.`,
+          es:`El efecto de ${K} de la Habilidad Outro de ${X} no se aplica a ${M}, así que ${X} puede salir en cualquier momento.` }[LANG]);
+  });
+  if(A.when === 'any' && B.when === 'any' && !free.length) s.push({ zh:`${NA}和${NB}的效果不受出场顺序影响，两人的顺序可以互换。`,
+    ko:`${kj(NA, '과')} ${NB}의 효과는 출전 순서에 따라 달라지지 않으므로 두 사람의 순서를 바꿔도 됩니다.`, es:`Los efectos de ${NA} y ${NB} no dependen del orden, así que pueden intercambiarse.` }[LANG]);
+  return s.join(SP());
+}
+function genMemoLx(row, R, w, said){
+  const m = row[0], s = [];
+  if(w.length){
+    const pages = uniq(w.map(t => pageL(t.page))), P = joinL(pages), many = pages.length > 1;
+    s.push({ zh:`日文鸣潮Wiki的${P}页面将这3人列为队伍。`, ko:`일본어 명조 위키의 ${P} 페이지에서 이 3명을 팀으로 꼽고 있습니다.`,
+      es:`${many ? 'Las páginas' : 'La página'} de ${P} de la wiki japonesa ${many ? 'incluyen' : 'incluye'} a estos tres como equipo.` }[LANG]
+      + w.filter(t => t.figure).map(t => { const f = (teamL(t) || {}).figure || t.figure, p = pageL(t.page);
+        return { zh:`${p}页面的数值为${f}。`, ko:` ${p} 페이지의 수치는 ${f}입니다.`, es:` La cifra de la página de ${p} es ${f}.` }[LANG]; }).join(''));
+  }
+  const off = R.items.filter(it => it.st === 'off' && !said.has(it) && it.all.includes(m)).sort((a, b) => ((a.g === m) - (b.g === m)) || fxSort(a, b));
+  off.slice(0, 2).forEach(it => {
+    const val = isNaN(pctOf(it.value)) ? '' : it.value, K = kindText(it), F = fromOf(it.e), G = nm(it.g);
+    s.push({ zh:`${G}的${F}带来的${K}${val}不生效：${it.why}。`, ko:`${G}의 ${F}에 의한 ${K}${val ? ' ' + val : ''} 효과는 적용되지 않습니다(${it.why}).`,
+      es:`El efecto de ${K}${val ? ' ' + val : ''} de ${F} de ${G} no se aplica: ${it.why}.` }[LANG]);
+  });
+  const n = off.length - 2;
+  if(n > 0) s.push({ zh:`另有${n}个效果不生效，理由列在下方的计算中。`, ko:`그 밖에 ${n}개의 효과가 적용되지 않습니다. 아래 계산에 이유를 적었습니다.`,
+    es:`${n === 1 ? 'Otro efecto no se aplica' : `Otros ${n} efectos no se aplican`}. El cálculo de abajo explica por qué.` }[LANG]);
+  const pm = partsOf(m), pe = partsLx(m);
+  const tips = (ja, lx) => (ja || []).map((t, i) => typeof t !== 'string' && t.unless && row.some(id => byId[id].name === t.unless) ? '' : (lx || [])[i] || '');
+  if(pm && pe) s.push(...tips(pm.tips_main, pe.tips_main));
+  row.forEach(id => { const p = partsOf(id), e = partsLx(id); if(p && e) s.push(...tips(p.tips, e.tips)); });
+  if(R.missing.length) s.push(notOutL(R.missing)[LANG]);
+  const none = row.filter(lacks).map(nm);
+  if(none.length){ const N = joinL(none); s.push({ zh:`${N}不在已选择的我的角色中。`, ko:`${kj(N, '은')} 내 공명자에 없습니다.`, es:`${N} no ${none.length > 1 ? 'están' : 'está'} entre tus Resonadores.` }[LANG]); }
+  return s.filter(Boolean).join(SP());
+}
+function genNoteLx(row){
+  const m = row[0], R = synergy(row), top = synTop(R), w = wikiOf(row), M = nm(m);
+  const O = joinL([row[1], row[2]].map(nm)), k = R.items.filter(it => it.g !== m && toMain(it, m)).length;
+  const said = new Set(R.items.filter(it => it.e.to === 'next' && it.g !== m && !toMain(it, m)));
+  const order = genOrderLx(row, R), cut = /[。]|\.(?=\s|$)/.exec(order), first = cut ? order.slice(0, cut.index + 1) : order;
+  const s1 = k ? { zh:`${O}共有${k}个效果作用于${M}。`, ko:`${O}의 효과 ${k}개가 ${M}에게 적용됩니다.`, es:`${k} ${k === 1 ? 'efecto' : 'efectos'} de ${O} se ${k === 1 ? 'aplica' : 'aplican'} a ${M}.` }[LANG]
+    : { zh:`${O}的效果不作用于${M}。`, ko:`${O}의 효과는 ${M}에게 적용되지 않습니다.`, es:`Ningún efecto de ${O} se aplica a ${M}.` }[LANG];
+  const lim = { zh:58, ko:70, es:110 }[LANG];
+  return {
+    gen:true, title:teamOf(m), big:synBig(R),
+    lead:s1 + (s1.length + first.length <= lim ? SP() + first : ''),
+    aim:genAimLx(row),
+    points:top.map(it => ({ h:strongHeadLx(it, R), d:strongBodyLx(it) })),
+    order, memo:genMemoLx(row, R, w, said)
+  };
+}
 function genNoteJa(row){
   const m = row[0], R = synergy(row), top = synTop(R), w = wikiOf(row);
   const others = [row[1], row[2]].map(nm), k = R.items.filter(it => it.g !== m && toMain(it, m)).length;
@@ -1707,18 +2768,20 @@ function genNoteJa(row){
   };
 }
 const countText = c => `${c.on}つの効果が乗り、${c.off ? c.off + 'つが乗りません' : '乗らない効果はありません'}`;
+const teamOf = id => tx(`${nm(id)}の編成`, `${nm(id)} team`, { zh:`${nm(id)}的队伍`, ko:`${nm(id)}의 팀`, es:`Equipo de ${nm(id)}` });
+const teamNo = n => tx(`編成${n}`, `Team ${n}`, { zh:`队伍${n}`, ko:`팀 ${n}`, es:`Equipo ${n}` });
 function titleHTML(row){
   const n = noteOf(row), ids = row.filter(Boolean), w = HAS_WD ? wikiOf(row) : [];
   let h, p;
   const auto = !n && ids.length >= 2 && HAS_WD;
-  const teamName = () => row[0] ? tx(`${nm(row[0])}の編成`, `${nm(row[0])} team`) : tx(`編成${team+1}`, `Team ${team+1}`);
+  const teamName = () => row[0] ? teamOf(row[0]) : teamNo(team + 1);
   if(n){ h = n.title; p = n.gen ? n.lead : n.aim; }
   else if(auto){ h = teamName(); p = tx('あと1人入れると、この3人のメモを組み立てます。', 'Add one more to build a memo for these three.'); }
   else if(ids.length === 3){ h = teamName(); p = tx('データを読み込めなかったので、この3人のメモを組み立てられません。', "Couldn't load the data, so no memo can be built for these three."); }
   else if(ids.length){ h = teamName(); p = tx('枠を押すと手札が開き、共鳴者を選べます。', 'Click a slot to open the hand and choose a Resonator.'); }
   else { h = tx('空いている編成', 'Empty team'); p = tx('メインの立ち絵の場所を押すと手札が開き、共鳴者を選べます。', 'Click the main portrait area to open the hand and choose a Resonator.'); }
   const nb = n || auto ? `<button class="nbtn" id="nbtn">${tx('詳細解説', 'Breakdown')}</button>` : '';
-  const tw = EN() ? h.length * .56 : [...h].length, fs = PORT ? (tw <= 14 ? 21 : 18) : tw <= 15 ? 28 : tw <= 17.5 ? 24 : 22;
+  const tw = LATIN() ? h.length * .56 : LANG === 'ko' ? [...h].length * 1.1 : [...h].length, fs = PORT ? (tw <= 14 ? 21 : 18) : tw <= 15 ? 28 : tw <= 17.5 ? 24 : 22;
   return `<h2 style="font-size:${fs}px">${h}</h2><p>${p}</p><div class="t-row">${nb}<span class="t-sp"></span>${toolsHTML(row)}</div>`;
 }
 const isNum = v => /^\+?[\d.]+%?$/.test(v);
@@ -1727,7 +2790,7 @@ function ptsHTML(row){
   const big = n ? n.big : (ids.length === 3 && HAS_WD ? synBig(synergy(row)) : null);
   if(big && big.length) return big.map(b => `<div class="A-pt"><em data-v="${b[0]}" class="${isNum(b[0])?'':'q'}">${isNum(b[0]) ? '' : b[0]}</em><span>${b[1]}<small>${b[2]}</small></span></div>`).join('');
   const sgo = ids.length < 3 && canSuggest(row) ? `<div><button class="tbtn sgo" id="sgo">${IC_SUG}${tx('おすすめ編成から選ぶ', 'Pick from suggestions')}</button></div>` : '';
-  return `<div class="A-empty">${ids.length === 3 ? (HAS_WD ? tx('この3人の間では、数字で示せる効果が乗りません。', 'No numeric effects apply among these three.') : tx('データを読み込めなかったので、強みの数字は出ません。', "Couldn't load the data, so no numbers are shown.")) : tx(`あと${3 - ids.length}人で3人そろいます。3人そろうと、強みの数字が出ます。`, `${3 - ids.length} more to complete the team. Numbers appear once all three are set.`)}${sgo}</div>`;
+  return `<div class="A-empty">${ids.length === 3 ? (HAS_WD ? tx('この3人の間では、数字で示せる効果が乗りません。', 'No numeric effects apply among these three.') : tx('データを読み込めなかったので、強みの数字は出ません。', "Couldn't load the data, so no numbers are shown.")) : tx(`あと${3 - ids.length}人で3人そろいます。3人そろうと、強みの数字が出ます。`, `${3 - ids.length} more to complete the team. Numbers appear once all three are set.`, { zh:`再加${3 - ids.length}人即可凑齐3人。凑齐3人后，会显示优势数值。`, ko:`${3 - ids.length}명 더 넣으면 3명이 됩니다. 3명이 모이면 강점 수치가 나옵니다.`, es:`${3 - ids.length === 1 ? 'Falta 1' : `Faltan ${3 - ids.length}`} para completar el equipo. Las cifras aparecen cuando estén los tres.` })}${sgo}</div>`;
 }
 function runCounts(delay, instant){
   $('#aPts').querySelectorAll('em[data-v]').forEach((em,i) => {
@@ -1804,8 +2867,8 @@ function renderDock(){
     return;
   }
   dockSig = sig;
-  d.innerHTML = teams.map((r,i) => `<button class="dchip${i===team?' on':''}" data-k="${i}" aria-label="${tx(`編成${i+1}`, `Team ${i+1}`)}"><span class="ic${r[0]?'':' none'}" style="${r[0] && IMG[r[0]] ? `background-image:url(${IMG[r[0]].icon})` : ''}"></span>${pad2(i+1)}<b>${r[0] ? nm(r[0]) : tx('空き', 'Empty')}</b></button>`).join('')
-    + `<button class="dchip add" id="addRow" aria-label="${tx('編成を足す', 'Add team')}" title="${teams.length >= MAX_TEAMS ? tx(`編成は${MAX_TEAMS}まで作れます`, `Up to ${MAX_TEAMS} teams`) : tx('編成を足す', 'Add team')}" ${teams.length >= MAX_TEAMS ? 'disabled' : ''}>＋</button>`;
+  d.innerHTML = teams.map((r,i) => `<button class="dchip${i===team?' on':''}" data-k="${i}" aria-label="${teamNo(i + 1)}"><span class="ic${r[0]?'':' none'}" style="${r[0] && IMG[r[0]] ? `background-image:url(${IMG[r[0]].icon})` : ''}"></span>${pad2(i+1)}<b>${r[0] ? nm(r[0]) : tx('空き', 'Empty')}</b></button>`).join('')
+    + `<button class="dchip add" id="addRow" aria-label="${tx('編成を足す', 'Add team')}" title="${teams.length >= MAX_TEAMS ? tx(`編成は${MAX_TEAMS}まで作れます`, `Up to ${MAX_TEAMS} teams`, { zh:`最多可创建${MAX_TEAMS}个队伍`, ko:`팀은 ${MAX_TEAMS}개까지 만들 수 있습니다`, es:`Hasta ${MAX_TEAMS} equipos` }) : tx('編成を足す', 'Add team')}" ${teams.length >= MAX_TEAMS ? 'disabled' : ''}>＋</button>`;
   d.querySelectorAll('.dchip[data-k]').forEach(b => b.onclick = () => { if(+b.dataset.k !== team) showTeam(+b.dataset.k); });
   $('#addRow').onclick = () => { if(teams.length < MAX_TEAMS){ teams.push([null,null,null]); showTeam(teams.length - 1); } };
 }
@@ -1861,6 +2924,7 @@ function suggest(m){
 }
 const SG_KIND = { wiki:['編成例', 'Team example'], mate:['相性の良い2人組から', 'From a good pair'], calc:['効果の計算から', 'From the calculation'] };
 function sgWhy(x){
+  if(LX()) return sgWhyLx(x);
   const m = x.row[0];
   if(x.kind === 'wiki'){
     const t = x.t, e = EN() && t.en ? Object.assign({}, t, t.en) : t;
@@ -1881,6 +2945,32 @@ function sgWhy(x){
   return EN() ? `In the calculation, this combination adds many effects to ${nm(m)}${guard ? `, with ${nm(guard)} to heal or shield` : ''}.`
     : `計算で、${nm(m)}に乗る効果が多い組み合わせです。${guard ? `${nm(guard)}が回復かシールドで味方を守ります。` : ''}`;
 }
+function sgWhyLx(x){
+  const m = x.row[0], M = nm(m);
+  if(x.kind === 'wiki'){
+    const t = x.t, e = teamL(t), where = (e && e.where) || t.where;
+    return { zh:`${pageLabel(t.page)}将此列为以${M}为主输出的队伍（${where}）。`, ko:`${pageLabel(t.page)}에서 ${kj(M, '을')} 메인으로 한 팀으로 꼽고 있습니다(${where}).`,
+      es:`La página de ${pageL(t.page)} incluye este equipo de ${M} (${where}).` }[LANG];
+  }
+  const guard = !sustains(m) && x.row.slice(1).filter(sustains).length === 1 ? x.row.slice(1).find(sustains) : null;
+  if(x.kind === 'mate'){
+    const pageOf = y => ((WD[m] || {}).mates || []).some(z => z.name === byId[y].name) ? m : y;
+    const ms = x.row.slice(1).filter(y => y === x.p || isMate(m, y)), mine = ms.filter(y => pageOf(y) === m);
+    const lists = (p, who, many) => ({ zh:`${nm(p)}的页面将${who}列为契合的搭档。`, ko:`${nm(p)} 페이지에서 ${kj(who, '을')} 궁합이 좋은 상대로 꼽고 있습니다.`,
+      es:`La página de ${nm(p)} incluye a ${who} como ${many ? 'buenos compañeros' : 'buen compañero'}.` }[LANG]);
+    const said = (mine.length ? [lists(m, joinL(mine.map(nm)), mine.length > 1)] : []).concat(ms.filter(y => pageOf(y) !== m).map(y => lists(y, M, false)));
+    const sp = LANG === 'zh' ? '' : ' ';
+    if(ms.includes(x.q)) return said.join(sp);
+    const among = guard === x.q, Q = nm(x.q);
+    return said.join(sp) + { zh:`第3人${Q}是${among ? '从能用治疗或护盾保护队友的共鸣者中，' : ''}通过计算选出的。`,
+      ko:` 세 번째 ${kj(Q, '은')} ${among ? '회복이나 보호막으로 아군을 지킬 수 있는 공명자 중에서 ' : ''}계산으로 골랐습니다.`,
+      es:` El cálculo eligió a ${Q} como tercer miembro${among ? ' entre los Resonadores que curan o dan escudo' : ''}.` }[LANG];
+  }
+  const G = guard ? nm(guard) : '';
+  return { zh:`根据计算，这是对${M}生效效果较多的组合。${G ? `${G}用治疗或护盾保护队友。` : ''}`,
+    ko:`계산상 ${M}에게 적용되는 효과가 많은 조합입니다.${G ? ` ${kj(G, '이')} 회복이나 보호막으로 아군을 지킵니다.` : ''}`,
+    es:`Según el cálculo, esta combinación da muchos efectos a ${M}${G ? `, con ${G} para curar o dar escudo` : ''}.` }[LANG];
+}
 let SG = [];
 function openSuggest(){
   const row = teams[team], m = row[0]; if(!canSuggest(row)) return;
@@ -1889,7 +2979,7 @@ function openSuggest(){
   const u = usage(), cur = keyOf(row);
   const mem = (id, i) => {
     const away = i === 0 ? [] : (u[id] || []).filter(r => r !== team);
-    return `<div class="sg-m"><i class="ic" style="--ec:${elVar(byId[id])};${IMG[id] ? `background-image:url(${IMG[id].icon})` : ''}"></i><span><b>${nm(id)}</b><small>${SLOT_LABELS[i]}${away.length ? `<br><i>${tx(`編成${away[0] + 1}から移す`, `From team ${away[0] + 1}`)}</i>` : ''}</small></span></div>`;
+    return `<div class="sg-m"><i class="ic" style="--ec:${elVar(byId[id])};${IMG[id] ? `background-image:url(${IMG[id].icon})` : ''}"></i><span><b>${nm(id)}</b><small>${SLOT_LABELS[i]}${away.length ? `<br><i>${tx(`編成${away[0] + 1}から移す`, `From team ${away[0] + 1}`, { zh:`从队伍${away[0] + 1}移来`, ko:`팀 ${away[0] + 1}에서 이동`, es:`Desde el equipo ${away[0] + 1}` })}</i>` : ''}</small></span></div>`;
   };
   const card = (x, i) => {
     const big = synBig(x.R), same = keyOf(x.row) === cur && row.every(Boolean);
@@ -1900,10 +2990,13 @@ function openSuggest(){
       + `<button class="tbtn sg-use" data-i="${i}"${same ? ' disabled' : ''}>${same ? tx('いまの編成', 'Current team') : tx('この編成にする', 'Use this team')}</button></div>`;
   };
   const aim = tx(`${nm(m)}をメインにした編成を、${ROSTER ? '迎えた共鳴者' : '全員'}から3つまで出します。鳴潮Wikiのページが挙げる編成、相性の良い2人組、効果の計算の順に並べます。`,
-      `Up to three ${nm(m)} teams from ${ROSTER ? 'the Resonators you own' : 'all Resonators'}, in this order: teams listed on wiki pages, good pairs, then the effect calculation.`)
+      `Up to three ${nm(m)} teams from ${ROSTER ? 'the Resonators you own' : 'all Resonators'}, in this order: teams listed on wiki pages, good pairs, then the effect calculation.`,
+      { zh:`从${ROSTER ? '已获得的共鸣者' : '全部共鸣者'}中，列出最多3个以${nm(m)}为主输出的队伍。按Wiki页面列出的队伍、契合的两人组合、效果计算的顺序排列。`,
+        ko:`${ROSTER ? '획득한 공명자' : '모든 공명자'} 중에서 ${kj(nm(m), '을')} 메인으로 한 팀을 최대 3개까지 보여 줍니다. 위키 페이지가 꼽은 팀, 궁합이 좋은 2인 조합, 효과 계산 순으로 나열합니다.`,
+        es:`Hasta tres equipos de ${nm(m)} con ${ROSTER ? 'los Resonadores que tienes' : 'todos los Resonadores'}, en este orden: equipos de las páginas de la wiki, buenas parejas y, por último, el cálculo de efectos.` })
     + (ROSTER ? '' : tx('手持ちを選ぶと、迎えた共鳴者だけで組みます。', ' Choose your roster to use only your own.'));
   $('#npanel').innerHTML = `<button class="nclose" id="nclose">${tx('閉じる', 'Close')}</button><h3>${tx('おすすめ編成', 'Suggested teams')}</h3><p class="aim">${aim}</p>`
-    + (SG.length ? SG.map(card).join('') : `<p class="fxnote">${tx(`迎えた共鳴者が足りないので、${nm(m)}と組める編成がありません。`, `You don't own enough Resonators to build a team with ${nm(m)}.`)}</p>`);
+    + (SG.length ? SG.map(card).join('') : `<p class="fxnote">${tx(`迎えた共鳴者が足りないので、${nm(m)}と組める編成がありません。`, `You don't own enough Resonators to build a team with ${nm(m)}.`, { zh:`已获得的共鸣者不足，无法组成包含${nm(m)}的队伍。`, ko:`획득한 공명자가 부족해 ${kj(nm(m), '과')} 짤 수 있는 팀이 없습니다.`, es:`No tienes suficientes Resonadores para formar un equipo con ${nm(m)}.` })}</p>`);
   $('#npanel').dataset.mode = 'sg';
   $('#nclose').onclick = closeNote;
   $('#npanel').querySelectorAll('.sg-use').forEach(b => b.onclick = () => useSuggest(+b.dataset.i));
@@ -1927,7 +3020,10 @@ function openNote(){
     + n.points.map(p => `<div class="pt"><b>${p.h}</b><p>${p.d}</p></div>`).join('')
     + `<div class="foot">${n.order ? `<div><b>${tx('出す順番', 'Rotation')}</b><p>${n.order}</p></div>` : ''}${n.memo ? `<div><b>${tx('補足', 'Notes')}</b><p>${n.memo}</p></div>` : ''}</div>`
     + wikiTeamsHTML(w) + (n.gen ? pairsHTML(row) : '');
-  else { const c = synCount(synergy(row)); h += `<h3>${row[0] ? tx(`${nm(row[0])}の編成`, `${nm(row[0])} team`) : tx(`編成${team+1}`, `Team ${team+1}`)}</h3><p class="aim">${tx(`あと1人入れると、この3人のメモを組み立てます。いまの2人について、相性の理由と、効果の表からの計算を並べます。計算では${countText(c)}。`, `Add one more to build a memo for these three. Below are the pair synergy and the effect calculation for the current two. ${c.on} effect${c.on === 1 ? '' : 's'} apply and ${c.off} ${c.off === 1 ? 'does' : 'do'} not.`)}</p>`
+  else { const c = synCount(synergy(row)); h += `<h3>${row[0] ? teamOf(row[0]) : teamNo(team + 1)}</h3><p class="aim">${tx(`あと1人入れると、この3人のメモを組み立てます。いまの2人について、相性の理由と、効果の表からの計算を並べます。計算では${countText(c)}。`, `Add one more to build a memo for these three. Below are the pair synergy and the effect calculation for the current two. ${c.on} effect${c.on === 1 ? '' : 's'} apply and ${c.off} ${c.off === 1 ? 'does' : 'do'} not.`, {
+      zh:`再加入1人，就会为这3人生成备注。下面列出当前2人的契合理由和根据效果表的计算。计算结果：${c.on}个效果生效，${c.off}个不生效。`,
+      ko:`1명을 더 넣으면 이 3명의 메모를 만듭니다. 아래에 지금 2명의 궁합 이유와 효과 표에 따른 계산을 보여 줍니다. 계산상 ${c.on}개의 효과가 적용되고 ${c.off}개는 적용되지 않습니다.`,
+      es:`Añade uno más para crear una nota sobre los tres. Abajo están la sinergia en pareja y el cálculo de efectos de los dos actuales. Se ${c.on === 1 ? 'aplica 1 efecto' : `aplican ${c.on} efectos`} y ${c.off === 1 ? '1 no' : `${c.off} no`}.` })}</p>`
     + pairsHTML(row); }
   $('#npanel').innerHTML = h + synPanelHTML(row, true);
   $('#npanel').dataset.mode = 'note';
@@ -1945,7 +3041,7 @@ function moveTeam(d){
 }
 function delTeam(){
   const ids = teams[team].filter(Boolean);
-  if(ids.length && !confirm(tx(`編成${team + 1}（${ids.map(nm).join('、')}）を消しますか？`, `Delete team ${team + 1} (${ids.map(nm).join(', ')})?`))) return;
+  if(ids.length && !confirm(tx(`編成${team + 1}（${ids.map(nm).join('、')}）を消しますか？`, `Delete team ${team + 1} (${ids.map(nm).join(', ')})?`, { zh:`要删除队伍${team + 1}（${ids.map(nm).join('、')}）吗？`, ko:`${kj(`팀 ${team + 1}`, '을')} 삭제할까요? (${ids.map(nm).join(', ')})`, es:`¿Eliminar el equipo ${team + 1} (${ids.map(nm).join(', ')})?` }))) return;
   teams.splice(team, 1);
   if(!teams.length) teams.push([null,null,null]);
   dockSig = ''; showTeam(Math.min(team, teams.length - 1));
@@ -1989,16 +3085,16 @@ function handList(){
 }
 function gainHTML(id){
   const g = handGain[id]; if(!g || !(pick.s === 0 ? g.recvd : g.got).length) return '';
-  const cnt = k => tx(`${k}つ`, String(k)), effs = k => tx('乗る効果', k === 1 ? 'effect' : 'effects');
+  const cnt = k => tx(`${k}つ`, String(k), { zh:`${k}个`, ko:`${k}개`, es:String(k) }), effs = k => tx('乗る効果', k === 1 ? 'effect' : 'effects', { zh:'生效效果', ko:'적용 효과', es:k === 1 ? 'efecto' : 'efectos' });
   if(pick.s === 0) return g.recvd.length && teams[team].some((x,i) => x && i !== 0) ? `<div class="gain"><em>${cnt(g.recvd.length)}</em><span>${effs(g.recvd.length)}</span></div>` : '';
   const top = g.got.find(it => !isNaN(pctOf(it.value))) || g.got[0], more = g.got.length - 1;
   const num = !isNaN(pctOf(top.value));
-  return `<div class="gain"><em>${num ? top.value : cnt(g.got.length)}</em><span>${num ? kindText(top) + (more > 0 ? tx(`、ほか${more}つ`, `, +${more}`) : '') : effs(g.got.length)}</span></div>`;
+  return `<div class="gain"><em>${num ? top.value : cnt(g.got.length)}</em><span>${num ? kindText(top) + (more > 0 ? tx(`、ほか${more}つ`, `, +${more}`, { zh:`等${more + 1}个`, ko:` 외 ${more}개`, es:`, +${more}` }) : '') : effs(g.got.length)}</span></div>`;
 }
 const hinfo = () => (PORT ? tx('カードの数字は、その共鳴者を入れたときに乗る効果です。', 'The number on each card is the effect that Resonator adds.') : tx('カードに触れると、その共鳴者を入れたときに乗る効果が出ます。', 'Hover a card to see the effects that Resonator adds.'))
   + tx('金色の枠と「相性◎」は、鳴潮Wikiが相性の良い相手に挙げている共鳴者です。', ' A gold frame and ◎ mark partners listed on the Japanese wiki.')
   + (ROSTER ? '' : tx('「手持ちを選ぶ」で迎えた共鳴者を選ぶと、手札がその共鳴者だけになります。', ' Choose your roster to see only your own.'))
-  + (roverIn() ? tx(`漂泊者は1つの編成に1人だけ入れられるので、${nm(roverIn())}のほかの形態は手札に出していません。`, ` Only one Rover fits in a team, so the other forms of ${nm(roverIn())} are hidden.`) : '');
+  + (roverIn() ? tx(`漂泊者は1つの編成に1人だけ入れられるので、${nm(roverIn())}のほかの形態は手札に出していません。`, ` Only one Rover fits in a team, so the other forms of ${nm(roverIn())} are hidden.`, { zh:`每个队伍只能加入1名漂泊者，因此手牌中不显示${nm(roverIn())}以外的形态。`, ko:` 한 팀에는 방랑자를 1명만 넣을 수 있어 ${nm(roverIn())} 외의 형태는 패에 표시하지 않습니다.`, es:` Solo cabe un Errante por equipo, así que las otras formas de ${nm(roverIn())} no aparecen.` }) : '');
 const PREV_AT = [{x:300, y:150}, {x:760, y:78}, {x:976, y:78}];
 function showPrev(id){
   const el = $('#hPrev'), g = handGain[id], s = pick && pick.s, row = teams[team];
@@ -2009,11 +3105,11 @@ function showPrev(id){
     const top = L.find(it => !isNaN(pctOf(it.value))) || L[0];
     const pl = k => k === 1 ? '' : 's';
     html = s === 0
-      ? `<em>${tx(`${L.length}つ`, L.length)}</em><span>${tx(`${nm(id)}に乗る効果`, `effect${pl(L.length)} on ${nm(id)}`)}</span><small>${fxLabel(top, g.W)}${isNaN(pctOf(top.value)) ? '' : ' ' + top.value}${L.length > 1 ? tx('など', ', and more') : ''}</small>`
-      : `<em>${isNaN(pctOf(top.value)) ? tx(`${L.length}つ`, L.length) : top.value}</em><span>${isNaN(pctOf(top.value)) ? tx('乗る効果', `effect${pl(L.length)}`) : fxLabel(top, g.W)}</span>${L.length > 1 ? `<small>${tx(`ほかに${L.length - 1}つの効果が乗る`, `+${L.length - 1} more effect${pl(L.length - 1)}`)}</small>` : ''}`;
+      ? `<em>${tx(`${L.length}つ`, L.length, { zh:`${L.length}个`, ko:`${L.length}개`, es:String(L.length) })}</em><span>${tx(`${nm(id)}に乗る効果`, `effect${pl(L.length)} on ${nm(id)}`, { zh:`作用于${nm(id)}的效果`, ko:`${nm(id)}에게 적용되는 효과`, es:`${L.length === 1 ? 'efecto' : 'efectos'} para ${nm(id)}` })}</span><small>${fxLabel(top, g.W)}${isNaN(pctOf(top.value)) ? '' : ' ' + top.value}${L.length > 1 ? tx('など', ', and more') : ''}</small>`
+      : `<em>${isNaN(pctOf(top.value)) ? tx(`${L.length}つ`, L.length, { zh:`${L.length}个`, ko:`${L.length}개`, es:String(L.length) }) : top.value}</em><span>${isNaN(pctOf(top.value)) ? tx('乗る効果', `effect${pl(L.length)}`, { zh:'生效效果', ko:'적용 효과', es:L.length === 1 ? 'efecto' : 'efectos' }) : fxLabel(top, g.W)}</span>${L.length > 1 ? `<small>${tx(`ほかに${L.length - 1}つの効果が乗る`, `+${L.length - 1} more effect${pl(L.length - 1)}`, { zh:`另有${L.length - 1}个效果生效`, ko:`그 밖에 ${L.length - 1}개의 효과 적용`, es:`+${L.length - 1} ${L.length - 1 === 1 ? 'efecto más' : 'efectos más'}` })}</small>` : ''}`;
   } else if(g.lost.length){
     const x = g.lost[0]; off = true;
-    html = `<em>${x.value}</em><span>${tx(`${fxLabel(x, g.W)}は乗らない`, `${fxLabel(x, g.W)}: inactive`)}</span><small>${x.why}</small>`;
+    html = `<em>${x.value}</em><span>${tx(`${fxLabel(x, g.W)}は乗らない`, `${fxLabel(x, g.W)}: inactive`, { zh:`${fxLabel(x, g.W)}不生效`, ko:`${fxLabel(x, g.W)} 적용 안 됨`, es:`${fxLabel(x, g.W)}: inactivo` })}</span><small>${x.why}</small>`;
   } else html = `<em>${tx('0つ', '0')}</em><span>${tx('新しく乗る効果はない', 'No new effects')}</span>`;
   const mw = mateWhy(id);
   if(mw) html += `<small class="mt">${mw}</small>`;
@@ -2036,20 +3132,24 @@ function mateOf(id){
 }
 function mateWhy(id){
   const m = mateOf(id); if(!m) return '';
-  return tx(`相性◎　${nm(m.page)}のページが、${nm(m.other)}を相性の良い相手に挙げています`, `Good pair: the ${nm(m.page)} page lists ${nm(m.other)} as a partner`);
+  return tx(`相性◎　${nm(m.page)}のページが、${nm(m.other)}を相性の良い相手に挙げています`, `Good pair: the ${nm(m.page)} page lists ${nm(m.other)} as a partner`, { zh:`契合◎　${nm(m.page)}的页面将${nm(m.other)}列为契合的搭档`, ko:`궁합◎ ${nm(m.page)} 페이지에서 ${kj(nm(m.other), '을')} 궁합이 좋은 상대로 꼽고 있습니다`, es:`◎ La página de ${nm(m.page)} incluye a ${nm(m.other)} como buen compañero` });
 }
 function infoOf(id){
   const c = byId[id], g = handGain[id];
   const N = nm(id);
   if(!HAS_WD) return tx('データを読み込めなかったので、乗る効果を計算できません。', "Couldn't load the data, so effects can't be calculated.");
-  if(!synOf(id)) return tx(`${N}は実装前なので、効果の表がまだありません。`, `${N} isn't released yet, so there is no effect table.`);
-  if(!g) return tx(`${N}は、いまこの枠に入っています。`, `${N} is already in this slot.`);
+  if(!synOf(id)) return tx(`${N}は実装前なので、効果の表がまだありません。`, `${N} isn't released yet, so there is no effect table.`, { zh:`${N}尚未实装，还没有效果表。`, ko:`${kj(N, '은')} 아직 출시되지 않아 효과 표가 없습니다.`, es:`${N} aún no ha salido, así que no hay tabla de efectos.` });
+  if(!g) return tx(`${N}は、いまこの枠に入っています。`, `${N} is already in this slot.`, { zh:`${N}已在此位置。`, ko:`${kj(N, '은')} 이미 이 칸에 들어 있습니다.`, es:`${N} ya está en esta casilla.` });
   const L = pick.s === 0 ? g.recvd : g.got;
   const on = L.slice(0, 3).map(it => `<b>${fxLabel(it, g.W)}${isNaN(pctOf(it.value)) ? '' : ' ' + it.value}</b>`);
-  let t = EN()
+  let t = LX() ? (on.length ? { zh:`${pick.s === 0 ? `让${N}担任主输出` : `加入${N}`}后，${on.join('、')}${L.length > 3 ? '等' : ''}生效。`,
+        ko:`${pick.s === 0 ? `${kj(N, '을')} 메인으로 하면` : `${kj(N, '을')} 넣으면`} ${on.join(', ')}${L.length > 3 ? ' 등' : ''}의 효과가 적용됩니다.`,
+        es:`${pick.s === 0 ? `Con ${N} como principal` : `Al añadir a ${N}`}: ${on.join(', ')}${L.length > 3 ? ' y más' : ''}.` }[LANG]
+      : { zh:`加入${N}也没有新增的生效效果。`, ko:`${kj(N, '을')} 넣어도 새로 적용되는 효과는 없습니다.`, es:`Añadir a ${N} no aporta efectos nuevos.` }[LANG])
+    : EN()
     ? (on.length ? `${pick.s === 0 ? `With ${N} as main DPS` : `Adding ${N}`}: ${on.join(', ')}${L.length > 3 ? ', and more' : ''}.` : `Adding ${N} brings no new effects.`)
     : (on.length ? `${N}を${pick.s === 0 ? 'メインにすると' : '入れると'}、${on.join('、')}${L.length > 3 ? 'など' : ''}が乗ります。` : `${N}を入れても、新しく乗る効果はありません。`);
-  if(g.lost.length) t += tx(`${fxLabel(g.lost[0], g.W)}は乗りません（${g.lost[0].why}）。`, ` ${fxLabel(g.lost[0], g.W)} is inactive (${g.lost[0].why}).`);
+  if(g.lost.length) t += tx(`${fxLabel(g.lost[0], g.W)}は乗りません（${g.lost[0].why}）。`, ` ${fxLabel(g.lost[0], g.W)} is inactive (${g.lost[0].why}).`, { zh:`${fxLabel(g.lost[0], g.W)}不生效（${g.lost[0].why}）。`, ko:` ${fxLabel(g.lost[0], g.W)}: 적용되지 않습니다(${g.lost[0].why}).`, es:` ${fxLabel(g.lost[0], g.W)}: no se aplica (${g.lost[0].why}).` });
   return t;
 }
 let HAND_ROWS = 2;
@@ -2064,8 +3164,8 @@ function cardPos(i, n){
   return {cx: 640 + t*spread, cy: 624 + t*t*90, rot: t*24};
 }
 function renderHandHead(){
-  $('#hTitle').innerHTML = `<small>TEAM ${pad2(team+1)}</small>${tx(`${SLOT_LABELS[pick.s]}を選ぶ`, `Choose ${SLOT_LABELS[pick.s]}`)}`;
-  const els = [['all', tx('すべての属性', 'All attributes')]].concat(Object.entries(EL).map(([k,v]) => [k, tx(v[0], termEn(v[0]))]));
+  $('#hTitle').innerHTML = `<small>TEAM ${pad2(team+1)}</small>${chooseL(pick.s)}`;
+  const els = [['all', tx('すべての属性', 'All attributes')]].concat(Object.entries(EL).map(([k,v]) => [k, term(v[0])]));
   $('#hChips').innerHTML = els.map(([k,l]) => `<button class="chip ${k!=='all'?'elc':''}" style="${k!=='all'?`--c:var(${EL[k][1]})`:''}" data-el="${k}" aria-pressed="${pf.el===k}">${l}</button>`).join('')
     + (ROSTER ? `<button class="chip" data-all aria-pressed="${pf.all}">${tx('まだ迎えていない共鳴者も出す', "Show Resonators you don't own")}</button>` : '')
     + `<span class="h-sort">${tx('相性◎、実装日の新しい順に並べています', 'Sorted by ◎, then newest release')}</span>`;
@@ -2076,7 +3176,7 @@ function renderHandHead(){
 function cardHTML(id){
   const c = byId[id], row = teams[team], s = pick.s, u = usage(), used = u[id] || [];
   const others = row.filter((x,i) => x && i !== s);
-  const label = row[s] === id ? tx('この枠', 'This slot') : used.length ? tx('編成' + used.map(x => x+1).join('・'), 'Team ' + used.map(x => x+1).join('·')) : lacks(id) ? NOT_OWNED() : '';
+  const label = row[s] === id ? tx('この枠', 'This slot') : used.length ? tx('編成' + used.map(x => x+1).join('・'), 'Team ' + used.map(x => x+1).join('·'), { zh:'队伍' + used.map(x => x+1).join('・'), ko:'팀 ' + used.map(x => x+1).join('·'), es:'Equipo ' + used.map(x => x+1).join('·') }) : lacks(id) ? NOT_OWNED() : '';
   return `<div class="hp ph" data-c="${id}" data-z="1.35" data-fy=".36"></div>${gainHTML(id)}<div class="hs"><b>${nm(id)}</b><span class="col">${mateOf(id) ? `<span class="u mt">${tx('相性◎', '◎')}</span>` : ''}${label ? `<span class="u${row[s]===id?' cur':''}">${label}</span>` : ''}</span></div>`;
 }
 function dealHand(quick){
@@ -2161,7 +3261,7 @@ async function pickChar(id){
   }
   handEls[id].style.visibility = 'hidden';
   closeHand();
-  const done = () => { place(id, {r:team, s}); applyChanges(before, s); toast(tx(`${nm(id)}を入れました`, `Added ${nm(id)}`)); };
+  const done = () => { place(id, {r:team, s}); applyChanges(before, s); toast(tx(`${nm(id)}を入れました`, `Added ${nm(id)}`, { zh:`已加入${nm(id)}`, ko:`${kj(nm(id), '을')} 넣었습니다`, es:`${nm(id)} añadido al equipo` })); };
   if(s === 0){ setTimeout(done, RM ? 0 : FX.flyMs * .6); await fly(id, from, {cx:g.cx, cy:g.cy, rot:0, s:g.s}, true); }
   else { await fly(id, from, {cx:g.cx, cy:g.cy, rot:0, s:g.s}, false); done(); }
   busy = false;
@@ -2216,22 +3316,30 @@ $('#lbtn').onclick = e => {
 function applyStatic(){
   document.querySelectorAll('[data-en]').forEach(el => {
     if(el.dataset.ja == null) el.dataset.ja = el.innerHTML;
-    el.innerHTML = EN() ? el.dataset.en : el.dataset.ja;
+    el.innerHTML = LANG === 'ja' ? el.dataset.ja : el.dataset[LANG] != null ? el.dataset[LANG] : el.dataset.en;
   });
   document.querySelectorAll('[data-aria-en]').forEach(el => {
     if(el.dataset.ariaJa == null) el.dataset.ariaJa = el.getAttribute('aria-label');
-    el.setAttribute('aria-label', EN() ? el.dataset.ariaEn : el.dataset.ariaJa);
+    const ax = { zh:'ariaZh', ko:'ariaKo', es:'ariaEs' }[LANG];
+    el.setAttribute('aria-label', LANG === 'ja' ? el.dataset.ariaJa : ax && el.dataset[ax] != null ? el.dataset[ax] : el.dataset.ariaEn);
   });
-  document.documentElement.lang = LANG;
-  app.classList.toggle('en', EN());
-  $('#ver').textContent = tx(`${APP_NAME_JA} ${APP_VERSION}（ベータ版）　${UPDATED}更新`, `${APP_NAME_EN} ${APP_VERSION} (beta), updated ${UPDATED}`);
+  document.documentElement.lang = LANG === 'zh' ? 'zh-Hans' : LANG;
+  loadFontFor(LANG);
+  app.classList.toggle('en', LATIN());
+  $('#ver').textContent = verL();
   document.title = tx('鳴潮　編成舞台（ベータ版）', 'Wuthering Waves Team Stage (Beta)');
   renderBeta();
+}
+const FONT_URL = { zh:'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap', ko:'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap' };
+function loadFontFor(l){
+  if(!FONT_URL[l] || document.querySelector(`link[data-font="${l}"]`)) return;
+  const k = document.createElement('link'); k.rel = 'stylesheet'; k.href = FONT_URL[l]; k.dataset.font = l; document.head.appendChild(k);
 }
 function setLang(l){
   closeLang();
   if(l === LANG) return;
   LANG = l; try { localStorage.setItem(LANG_KEY, l); } catch(e){}
+  try { const u = new URL(location.href); if(u.searchParams.has('lang')){ u.searchParams.set('lang', l); history.replaceState(history.state, '', u.href); } } catch(e){}
   const noteOn = $('#npanel').classList.contains('on'), sgOn = noteOn && $('#npanel').dataset.mode === 'sg';
   applyStatic(); renderLang(); renderPresets(); closeHand(); dockSig = '';
   if(app.classList.contains('roster')) renderRoster();
@@ -2249,7 +3357,7 @@ $('#preset').onchange = e => {
 $('#saveBtn').onclick = () => {
   closeMenu();
   const d = new Date();
-  const name = prompt(tx('保存する名前を入れてください', 'Name for these teams'), tx(`${d.getMonth()+1}/${d.getDate()}の案`, `${d.getMonth()+1}/${d.getDate()} plan`));
+  const name = prompt(tx('保存する名前を入れてください', 'Name for these teams'), tx(`${d.getMonth()+1}/${d.getDate()}の案`, `${d.getMonth()+1}/${d.getDate()} plan`, { zh:`${d.getMonth()+1}/${d.getDate()}的方案`, ko:`${d.getMonth()+1}/${d.getDate()} 안`, es:`Plan del ${d.getDate()}/${d.getMonth()+1}` }));
   if(!name) return;
   saved.push({ name, teams: clone(teams) });
   if(writeSaved()){ presetKey = 's' + (saved.length-1); renderPresets(); toast(tx('編成を保存しました', 'Teams saved')); }
@@ -2263,7 +3371,7 @@ $('#delSaved').onclick = () => {
 };
 $('#copyBtn').onclick = async () => {
   closeMenu();
-  const text = teams.map((row,r) => tx(`編成${r+1} `, `Team ${r+1}: `) + row.map((id,s) => `${SLOT_LABELS[s]} ${id ? nm(id) : tx('空き', 'Empty')}`).join(tx('／', ' / '))).join('\n');
+  const text = teams.map((row,r) => tx(`編成${r+1} `, `Team ${r+1}: `, { zh:`队伍${r+1} `, ko:`팀 ${r+1}: `, es:`Equipo ${r+1}: ` }) + row.map((id,s) => `${SLOT_LABELS[s]} ${id ? nm(id) : tx('空き', 'Empty')}`).join(tx('／', ' / '))).join('\n');
   try { await navigator.clipboard.writeText(text); toast(tx('編成をテキストでコピーしました', 'Copied teams as text')); }
   catch(e){ toast(tx('コピーできませんでした', "Couldn't copy")); }
 };
@@ -2285,7 +3393,7 @@ function renderFilters(){
   if(!ROSTER) rf.own = 'all';
   mk('#f-own','own', ROSTER ? [['all',tx('すべて','All')],['have',tx('迎えている','Owned')],['none',tx('迎えていない','Not owned')]] : []);
   mk('#f-role','role',[['all',tx('すべての役割','All roles')],['main',ROLE.main],['sub',ROLE.sub],['support',ROLE.support]]);
-  mk('#f-el','el',[['all',tx('すべての属性','All attributes')]].concat(Object.entries(EL).map(([k,v]) => [k, tx(v[0], termEn(v[0])), v[1]])));
+  mk('#f-el','el',[['all',tx('すべての属性','All attributes')]].concat(Object.entries(EL).map(([k,v]) => [k, term(v[0]), v[1]])));
 }
 function renderRoster(still){
   renderFilters();
@@ -2295,15 +3403,15 @@ function renderRoster(still){
     (rf.role==='all' || c.role===rf.role) &&
     (rf.el==='all' || c.el===rf.el));
   const nh = ALL.filter(c => c.have).length, nn = ALL.length - nh;
-  $('#rcount').textContent = (!ROSTER ? tx(`全${ALL.length}人`, `${ALL.length} Resonators`) : tx(`迎えている${nh}人、迎えていない${nn}人`, `Owned ${nh}, not owned ${nn}`)) + tx('・実装日の新しい順', ' · newest first');
+  $('#rcount').textContent = (!ROSTER ? tx(`全${ALL.length}人`, `${ALL.length} Resonators`, { zh:`共${ALL.length}人`, ko:`전체 ${ALL.length}명`, es:`${ALL.length} Resonadores` }) : tx(`迎えている${nh}人、迎えていない${nn}人`, `Owned ${nh}, not owned ${nn}`, { zh:`已获得${nh}人，未获得${nn}人`, ko:`획득 ${nh}명, 미획득 ${nn}명`, es:`Obtenidos: ${nh}, no obtenidos: ${nn}` })) + tx('・実装日の新しい順', ' · newest first');
   renderRegbar(nh);
   $('#grid').classList.toggle('regmode', !!ROSTER);
   $('#grid').innerHTML = list.map((c,i) => {
-    const N = nameOf(c), own = ROSTER ? `<span class="own">${c.have ? tx('迎えている', 'Owned') + (SEQ[c.id] != null ? tx(`・${SEQ[c.id]}凸`, ` · S${SEQ[c.id]}`) : '') : tx('迎えていない', 'Not owned')}</span>` : '';
+    const N = nameOf(c), own = ROSTER ? `<span class="own">${c.have ? tx('迎えている', 'Owned') + (SEQ[c.id] != null ? seqL(SEQ[c.id], true) : '') : tx('迎えていない', 'Not owned')}</span>` : '';
     return `
-    <div class="rcard${c.have ? '' : ' none'}" role="button" tabindex="0" style="--c:${elVar(c)};--d:${Math.min(i,16)*0.03}s" data-id="${c.id}"${ROSTER ? ` aria-pressed="${c.have}"` : ''} aria-label="${ROSTER ? tx(`${N}。押すと迎えている、迎えていないが切り替わります`, `${N}. Press to toggle owned`) : tx(`${N}の詳細を開く`, `Open ${N}`)}">
+    <div class="rcard${c.have ? '' : ' none'}" role="button" tabindex="0" style="--c:${elVar(c)};--d:${Math.min(i,16)*0.03}s" data-id="${c.id}"${ROSTER ? ` aria-pressed="${c.have}"` : ''} aria-label="${ROSTER ? tx(`${N}。押すと迎えている、迎えていないが切り替わります`, `${N}. Press to toggle owned`, { zh:`${N}。点击可切换已获得或未获得`, ko:`${N}. 누르면 획득, 미획득이 바뀝니다`, es:`${N}. Pulsa para marcar como obtenido o no` }) : tx(`${N}の詳細を開く`, `Open ${N}`, { zh:`打开${N}的详情`, ko:`${N} 상세 열기`, es:`Abrir ${N}` })}">
       <span class="pic" style="${picStyle(c.id, 1.45, .34, 4.2/3)}"></span>
-      <span class="top"><span class="stars-mini star${c.star}">${'★'.repeat(c.star)}</span><span class="tr">${own}<button class="ri" data-ri="${c.id}" aria-label="${tx(`${N}の詳細`, `${N} details`)}" title="${tx('詳細', 'Details')}">i</button></span></span>
+      <span class="top"><span class="stars-mini star${c.star}">${'★'.repeat(c.star)}</span><span class="tr">${own}<button class="ri" data-ri="${c.id}" aria-label="${tx(`${N}の詳細`, `${N} details`, { zh:`${N}的详情`, ko:`${N} 상세`, es:`Detalles de ${N}` })}" title="${tx('詳細', 'Details')}">i</button></span></span>
       <span class="bot"><b>${N}</b><span>${elName(c)}${c.weapon ? tx('・', ' · ') + wpName(c) : ''}　${ROLE[c.role]}</span></span>
     </div>`; }).join('') || `<p class="empty-msg">${tx('条件に合う共鳴者がいません。', 'No Resonators match.')}</p>`;
   const act = id => ROSTER ? toggleOwn(id) : openDetail(id);
@@ -2328,7 +3436,7 @@ function renderRegbar(nh){
   $('#regbar').innerHTML = !ROSTER
     ? `<p>${tx('まだ手持ちを選んでいません。いまは全員を迎えた共鳴者として扱っています。手持ちを選ぶと、手札に迎えた共鳴者だけが並びます。', "You haven't chosen your roster yet, so everyone counts as owned. Once you choose, the hand shows only the Resonators you own.")}</p>
        <button class="pill" id="regStart">${tx('手持ちを選ぶ', 'Choose your roster')}</button>`
-    : `<p>${tx(`迎えた共鳴者は${nh}人です。カードを押すと、迎えている、迎えていないが切り替わります。凸数と武器は、右上の「i」から選べます（選ばなくても使えます）。`, `You own ${nh}. Press a card to toggle it. Set Sequence and weapon from the "i" button (optional).`)}</p>
+    : `<p>${tx(`迎えた共鳴者は${nh}人です。カードを押すと、迎えている、迎えていないが切り替わります。凸数と武器は、右上の「i」から選べます（選ばなくても使えます）。`, `You own ${nh}. Press a card to toggle it. Set Sequence and weapon from the "i" button (optional).`, { zh:`已获得的共鸣者有${nh}人。点击卡牌可切换已获得或未获得。共鸣链和武器可从右上角的“i”选择（不选也可以使用）。`, ko:`획득한 공명자는 ${nh}명입니다. 카드를 누르면 획득, 미획득이 바뀝니다. 공명 체인과 무기는 오른쪽 위의 "i"에서 고를 수 있습니다(고르지 않아도 됩니다).`, es:`Tienes ${nh}. Pulsa una carta para marcarla o desmarcarla. La Cadena de Resonancia y el arma se indican con el botón «i» (opcional).` })}</p>
        <button class="pill ghost" id="regAll">${tx('全員を迎える', 'Own all')}</button>
        <button class="pill ghost" id="regNone">${tx('全員を外す', 'Clear all')}</button>`;
   if(!ROSTER){ $('#regStart').onclick = startSelect; return; }
@@ -2338,12 +3446,14 @@ function renderRegbar(nh){
     setAll(false); renderRoster();
   };
 }
+const seqL = (k, withDot) => withDot ? tx(`・${k}凸`, ` · S${k}`, { zh:`・${k}链`, ko:` · 공명 체인 ${k}`, es:` · Cadena ${k}` })
+  : tx(k ? `${k}凸` : '無凸', `S${k}`, { zh:`${k}链`, ko:`${k}`, es:`${k}` });
 function regHTML(c){
   const r = ROSTER ? ROSTER.chars[c.id] : null, st = !ROSTER ? null : r && r.st === 'own' ? 'own' : 'none';
   const b = (k, v, l, on) => `<button class="chip" data-${k}="${v}" aria-pressed="${!!on}">${l}</button>`;
   let h = `<div class="rrow"><span>${tx('手持ち', 'Roster')}</span>${b('st', 'own', tx('迎えている', 'Owned'), st === 'own')}${b('st', 'none', tx('迎えていない', 'Not owned'), st === 'none')}</div>`;
-  if(st === 'own') h += `<div class="rrow"><span>${tx('凸数', 'Sequence')}</span>${[0,1,2,3,4,5,6].map(k => b('seq', k, tx(k ? `${k}凸` : '無凸', `S${k}`), r.seq === k)).join('')}</div>`;
-  if(st === 'own' && WEAPON_FX[c.id]) h += `<label><input type="checkbox" data-wp${r.wp ? ' checked' : ''}>${tx(`${WEAPON_FX[c.id]}を調律ランク5で装備している`, 'Has the team-buff weapon at Rank 5')}</label>`;
+  if(st === 'own') h += `<div class="rrow"><span>${tx('凸数', 'Sequence')}</span>${[0,1,2,3,4,5,6].map(k => b('seq', k, seqL(k), r.seq === k)).join('')}</div>`;
+  if(st === 'own' && WEAPON_FX[c.id]) h += `<label><input type="checkbox" data-wp${r.wp ? ' checked' : ''}>${tx(`${WEAPON_FX[c.id]}を調律ランク5で装備している`, 'Has the team-buff weapon at Rank 5', { zh:'装备了提供队伍增益的武器（谐振5阶）', ko:'팀 버프 무기를 재련 5단계로 장착함', es:'Lleva el arma de apoyo al equipo en rango 5' })}</label>`;
   const first = !ROSTER ? tx('まだ手持ちを選んでいません。ここで選ぶと、ほかの共鳴者は「迎えていない」から始まります（漂泊者は迎えている）。', "You haven't chosen your roster yet. Choosing here starts it, and everyone else starts as not owned (Rover is owned).") : '';
   const opt = st === 'own' ? tx('凸数と武器は、選ばなくても使えます。選ぶと、凸の効果と武器の効果を計算に入れます。', ' Sequence and weapon are optional. Setting them adds those effects to the calculation.') : '';
   return `<div class="mine reg">${h}<p class="hint">${first}${opt}${tx('登録は、このブラウザの中にだけ保存します。', ' Your roster is saved only in this browser.')}</p></div>`;
@@ -2365,7 +3475,7 @@ const BETA_KEY = 'wuwa_stage_beta_seen_v1';
 function renderBeta(){
   const n = $('#betanote'); if(!n) return;
   const x = '<a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>';
-  n.innerHTML = `<p>${tx(`編成舞台は<b>ベータ版</b>です。データや計算の誤りは、Xの${x}までお知らせください。`, `Team Stage is in <b>beta</b>. If you spot wrong data or a calculation error, please let ${x} on X know.`)}</p>`
+  n.innerHTML = `<p>${tx(`編成舞台は<b>ベータ版</b>です。データや計算の誤りは、Xの${x}までお知らせください。`, `Team Stage is in <b>beta</b>. If you spot wrong data or a calculation error, please let ${x} on X know.`, { zh:`配队舞台目前为<b>测试版</b>。如发现数据或计算有误，请通过X告知${x}。`, ko:`팀 스테이지는 <b>베타 버전</b>입니다. 데이터나 계산의 오류는 X의 ${x}로 알려 주세요.`, es:`El Escenario de equipos está en <b>beta</b>. Si ves datos o cálculos erróneos, avisa a ${x} en X.` })}</p>`
     + `<button class="go" data-b="about">${tx('詳しく', 'Details')}</button><button data-b="close">${tx('閉じる', 'Close')}</button>`;
   n.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { seenBeta(); if(b.dataset.b === 'about') openAbout(); });
 }
@@ -2390,7 +3500,7 @@ function openAbout(){
       <p>${tx('登録した手持ち、保存した編成、演出の設定は、このブラウザの中にだけ保存し、どこにも送りません。このツールは、文字の形（フォント）をGoogle Fontsから読み込みます。', 'Your roster, saved teams, and motion setting are stored only in this browser and are never sent anywhere. Fonts are loaded from Google Fonts.')}</p>
       <p>${tx('感想や誤りの連絡は、Xの<a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>までお寄せください。<a href="https://x.com/hashtag/%E9%B3%B4%E6%BD%AE%E7%B7%A8%E6%88%90%E8%88%9E%E5%8F%B0" target="_blank" rel="noopener">#鳴潮編成舞台</a>を付けてポストしてもらえたら、見に行きます。', 'For feedback or corrections, please contact <a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a> on X. Post with <a href="https://x.com/hashtag/WuWaTeamStage" target="_blank" rel="noopener">#WuWaTeamStage</a> and I\'ll come check it out.')}</p>
       <p class="bye">${tx('それでは、良い旅を。', 'Journey well.')}</p>
-      <p class="src">${tx(`${APP_NAME_JA} ${APP_VERSION}（ベータ版）　${UPDATED}更新`, `${APP_NAME_EN} ${APP_VERSION} (beta), updated ${UPDATED}`)}</p>
+      <p class="src">${verL()}</p>
     </div>`;
   $('#dclose').onclick = closeDetail;
   $('#detail').classList.add('on'); $('#scrim').classList.add('on');
@@ -2398,7 +3508,8 @@ function openAbout(){
 $('#aboutBtn').onclick = openAbout;
 
 const SHOT_W = 1200, SHOT_H = 675;
-const F_BODY = "'Zen Kaku Gothic New', sans-serif", F_NUM = "'Saira Semi Condensed', 'Zen Kaku Gothic New', sans-serif";
+const CJK_FONT = () => ({ zh:"'Noto Sans SC', ", ko:"'Noto Sans KR', " }[LANG] || '');
+const F_BODY = { toString:() => `${CJK_FONT()}'Zen Kaku Gothic New', sans-serif` }, F_NUM = { toString:() => `'Saira Semi Condensed', ${CJK_FONT()}'Zen Kaku Gothic New', sans-serif` };
 let shotUrl = null;
 const cssCol = v => { const m = /var\((--[\w-]+)\)/.exec(v || ''); return m ? (getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim() || '#c7ccd2') : (v || '#c7ccd2'); };
 const loadImg = src => new Promise(res => { if(!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
@@ -2417,7 +3528,16 @@ function wrapText(ctx, text, maxW, maxLines){
   }
   return lines;
 }
-const fitText = (ctx, text, maxW) => wrapText(ctx, text, maxW, 1)[0] || '';
+const fitText = (ctx, text, maxW) => {
+  text = String(text || ''); if(ctx.measureText(text).width <= maxW) return text;
+  let l = text; while(l && ctx.measureText(l.trimEnd() + '…').width > maxW) l = l.slice(0, -1);
+  return l.trimEnd() + '…';
+};
+const fitName = (ctx, text, maxW, weight, px) => {
+  let z = px; ctx.font = `${weight} ${z}px ${F_BODY}`;
+  while(z > px * .7 && ctx.measureText(text).width > maxW){ z -= 1; ctx.font = `${weight} ${z}px ${F_BODY}`; }
+  return fitText(ctx, text, maxW);
+};
 function drawCover(ctx, im, x, y, w, h, m, faceAt){
   const s = Math.max(w / im.naturalWidth, h / im.naturalHeight);
   const dw = im.naturalWidth * s, dh = im.naturalHeight * s;
@@ -2445,6 +3565,7 @@ function shotFooter(ctx, left, x, short){
   ctx.textAlign = 'left';
 }
 async function teamShot(k, withImg){
+  try { await document.fonts.ready; } catch(e){}
   const row = teams[k], m = row[0], c = byId[m], ids = row.filter(Boolean);
   const n = noteOf(row), col = cssCol(colorOf(m));
   const [cv, ctx] = shotCanvas();
@@ -2458,13 +3579,13 @@ async function teamShot(k, withImg){
   ctx.restore();
   ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(480, 0); ctx.lineTo(494, 0); ctx.lineTo(434, SHOT_H); ctx.lineTo(420, SHOT_H); ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.font = `700 52px ${F_BODY}`; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 12;
-  ctx.fillText(fitText(ctx, nm(m), 380), 30, 596); ctx.shadowBlur = 0;
-  const tag = `${SLOT_LABELS[0]}　${elName(c)}${c.weapon ? tx('・', ' · ') + wpName(c) : ''}`;
+  ctx.fillText(fitName(ctx, nm(m), 380, 700, 52), 30, 596); ctx.shadowBlur = 0;
+  const tag = `${SLOT_LABELS[0]}${tx('　', '　', { zh:'　', ko:'  ', es:'  ' })}${elName(c)}${c.weapon ? tx('・', ' · ') + wpName(c) : ''}`;
   ctx.font = `700 15px ${F_BODY}`; const tw = ctx.measureText(tag).width;
   ctx.fillStyle = col; ctx.fillRect(30, 614, tw + 24, 30); ctx.fillStyle = '#0b1220'; ctx.fillText(tag, 42, 635);
   const X = 520, W = SHOT_W - X - 30;
   ctx.fillStyle = col; ctx.font = `700 16px ${F_NUM}`; ctx.letterSpacing = '5px'; ctx.fillText(`TEAM ${pad2(k + 1)}`, X, 58); ctx.letterSpacing = '0px';
-  const title = n ? n.title : tx(`${nm(m)}の編成`, `${nm(m)} team`);
+  const title = n ? n.title : teamOf(m);
   ctx.fillStyle = '#f4f6f8'; ctx.font = `700 36px ${F_BODY}`; ctx.fillText(fitText(ctx, title, W), X, 102);
   const lead = n ? (n.gen ? n.lead : n.aim) : (ids.length < 3 ? tx('あと1人入れると、乗る効果を計算します。', 'Add one more to calculate the effects.') : '');
   ctx.fillStyle = '#b9c0c8'; ctx.font = `400 16px ${F_BODY}`;
@@ -2480,7 +3601,7 @@ async function teamShot(k, withImg){
     ctx.fillStyle = id ? cssCol(colorOf(id)) : '#4b535c'; ctx.fillRect(x, y + h - 5, w, 5);
     ctx.font = `700 12px ${F_BODY}`; const lw = ctx.measureText(SLOT_LABELS[s]).width;
     ctx.fillStyle = 'rgba(6,9,15,.78)'; ctx.fillRect(x + 6, y + 6, lw + 14, 22); ctx.fillStyle = '#dfe4e9'; ctx.fillText(SLOT_LABELS[s], x + 13, y + 22);
-    ctx.fillStyle = '#fff'; ctx.font = `700 18px ${F_BODY}`; ctx.fillText(fitText(ctx, id ? nm(id) : tx('空き', 'Empty'), w - 16), x + 9, y + h - 15);
+    ctx.fillStyle = '#fff'; ctx.fillText(fitName(ctx, id ? nm(id) : tx('空き', 'Empty'), w - 16, 700, 18), x + 9, y + h - 15);
   });
   const big = n ? n.big : (ids.length === 3 && HAS_WD ? synBig(synergy(row)) : []);
   const BX = X + 352, BW = SHOT_W - 30 - BX;
@@ -2496,7 +3617,7 @@ async function teamShot(k, withImg){
     const R = synergy(row), on = R.items.filter(x => x.st !== 'off').sort(fxSort);
     ctx.fillStyle = '#f4f6f8'; ctx.font = `700 17px ${F_BODY}`; ctx.fillText(tx('バフ一覧', 'Buffs'), X, 446);
     ctx.fillStyle = '#8a939c'; ctx.font = `500 13px ${F_BODY}`;
-    ctx.fillText(tx(`乗る効果${on.length}つ`, `${on.length} active effect${on.length === 1 ? '' : 's'}`), X + ctx.measureText(tx('バフ一覧', 'Buffs')).width + 44, 446);
+    ctx.fillText(tx(`乗る効果${on.length}つ`, `${on.length} active effect${on.length === 1 ? '' : 's'}`, { zh:`生效效果${on.length}个`, ko:`적용 효과 ${on.length}개`, es:`${on.length} ${on.length === 1 ? 'efecto activo' : 'efectos activos'}` }), X + ctx.measureText(tx('バフ一覧', 'Buffs')).width + 44, 446);
     ctx.fillStyle = 'rgba(241,241,236,.12)'; ctx.fillRect(X, 458, W, 1);
     const per = 4, shown = on.slice(0, per * 2);
     shown.forEach((it, i) => {
@@ -2506,18 +3627,19 @@ async function teamShot(k, withImg){
       ctx.fillStyle = '#e6e9ec'; ctx.font = `500 14px ${F_BODY}`;
       ctx.fillText(fitText(ctx, fxLabel(it, R) + (it.e.max ? tx('（最大）', ' (max)') : '') + (it.st === 'part' ? tx('（一部）', ' (partial)') : ''), cw - 84), x + 84, y - 2);
     });
-    if(on.length > shown.length){ ctx.fillStyle = '#8a939c'; ctx.font = `500 13px ${F_BODY}`; ctx.fillText(tx(`ほか${on.length - shown.length}つ`, `+${on.length - shown.length} more`), X, 486 + per * 34 - 6); }
+    if(on.length > shown.length){ ctx.fillStyle = '#8a939c'; ctx.font = `500 13px ${F_BODY}`; ctx.fillText(tx(`ほか${on.length - shown.length}つ`, `+${on.length - shown.length} more`, { zh:`另有${on.length - shown.length}个`, ko:`외 ${on.length - shown.length}개`, es:`+${on.length - shown.length} más` }), X, 486 + per * 34 - 6); }
     if(!on.length){ ctx.fillStyle = '#8a939c'; ctx.font = `500 14px ${F_BODY}`; ctx.fillText(tx('この3人の間で乗る効果はありません。', 'No effects apply among these three.'), X, 490); }
   }
-  shotFooter(ctx, tx(`${APP_NAME_JA}　${ids.map(nm).join('・')}`, `${APP_NAME_EN} · ${ids.map(nm).join(', ')}`), undefined, tx(APP_NAME_JA, APP_NAME_EN));
+  shotFooter(ctx, tx(`${APP_NAME_JA}　${ids.map(nm).join('・')}`, `${APP_NAME_EN} · ${ids.map(nm).join(', ')}`, { zh:`${APP_NAME_LX.zh}　${ids.map(nm).join('・')}`, ko:`${APP_NAME_LX.ko} · ${ids.map(nm).join(', ')}`, es:`${APP_NAME_LX.es} · ${ids.map(nm).join(', ')}` }), undefined, appName());
   return cv;
 }
 async function allShot(withImg){
+  try { await document.fonts.ready; } catch(e){}
   const [cv, ctx] = shotCanvas();
   const ims = {};
   if(withImg) await Promise.all(uniq(teams.flat().filter(Boolean)).map(async id => { ims[id] = IMG[id] ? await loadImg(IMG[id].icon) : null; }));
   ctx.fillStyle = '#f4f6f8'; ctx.font = `700 34px ${F_BODY}`; ctx.fillText(tx('編成一覧', 'Team lineup'), 40, 66);
-  ctx.fillStyle = '#8a939c'; ctx.font = `500 14px ${F_BODY}`; ctx.fillText(tx(`${teams.length}つの編成`, `${teams.length} teams`), 44, 92);
+  ctx.fillStyle = '#8a939c'; ctx.font = `500 14px ${F_BODY}`; ctx.fillText(tx(`${teams.length}つの編成`, `${teams.length} teams`, { zh:`${teams.length}个队伍`, ko:`팀 ${teams.length}개`, es:`${teams.length} equipos` }), 44, 92);
   const top = 112, rh = Math.min(104, (626 - top) / teams.length), d = Math.min(64, rh - 22);
   teams.forEach((row, k) => {
     const y = top + k * rh, col = cssCol(colorOf(row[0]));
@@ -2532,15 +3654,15 @@ async function allShot(withImg){
       ctx.restore();
       ctx.strokeStyle = id ? cssCol(colorOf(id)) : '#4b535c'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x + d / 2, cy, d / 2, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = '#8a939c'; ctx.font = `500 11px ${F_BODY}`; ctx.fillText(SLOT_LABELS[s], x + d + 10, cy - 8);
-      ctx.fillStyle = '#f1f1ec'; ctx.font = `700 16px ${F_BODY}`; ctx.fillText(fitText(ctx, id ? nm(id) : tx('空き', 'Empty'), 200 - d - 18), x + d + 10, cy + 13);
+      ctx.fillStyle = '#f1f1ec'; ctx.fillText(fitName(ctx, id ? nm(id) : tx('空き', 'Empty'), 200 - d - 18, 700, 16), x + d + 10, cy + 13);
     });
     const n = noteOf(row), ids = row.filter(Boolean);
-    const title = n ? n.title : ids.length ? tx(`${nm(row[0] || ids[0])}の編成`, `${nm(row[0] || ids[0])} team`) : tx('空いている編成', 'Empty team');
+    const title = n ? n.title : ids.length ? teamOf(row[0] || ids[0]) : tx('空いている編成', 'Empty team');
     const big = n ? n.big : (ids.length === 3 && HAS_WD ? synBig(synergy(row)) : []);
     ctx.fillStyle = '#f4f6f8'; ctx.font = `700 18px ${F_BODY}`; ctx.fillText(fitText(ctx, title, 1150 - 790), 790, y + rh / 2 - (big && big.length ? 4 : -6));
     if(big && big.length){ ctx.fillStyle = col; ctx.font = `700 14px ${F_BODY}`; ctx.fillText(fitText(ctx, `${big[0][0]}　${big[0][1]}`, 1150 - 790), 790, y + rh / 2 + 18); }
   });
-  shotFooter(ctx, tx(APP_NAME_JA, APP_NAME_EN), 44);
+  shotFooter(ctx, appName(), 44);
   return cv;
 }
 const toBlob = cv => new Promise((res, rej) => { try { cv.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/png'); } catch(e){ rej(e); } });
@@ -2564,7 +3686,7 @@ async function openShot(kind){
       <h2 class="dname">${tx('共有用の画像', 'Image to share')}</h2>
       <img class="simg" src="${shotUrl}" alt="${tx('編成の画像', 'Team image')}">
       <div class="srow">
-        <button class="chip" data-kind="team" aria-pressed="${kind === 'team'}">${tx(`編成${team + 1}`, `Team ${team + 1}`)}</button>
+        <button class="chip" data-kind="team" aria-pressed="${kind === 'team'}">${teamNo(team + 1)}</button>
         <button class="chip" data-kind="all" aria-pressed="${kind === 'all'}">${tx('全部の編成', 'All teams')}</button>
         <span class="sp"></span>
         <button class="pill ghost" id="shotCopy">${tx('画像をコピー', 'Copy image')}</button>
@@ -2587,7 +3709,7 @@ function openDetail(id){
   const mates = (c.mates||[]).filter(m => byId[m]);
   const back = ALL.filter(x => x.id!==id && (x.mates||[]).includes(id) && !mates.includes(x.id)).map(x => x.id);
   const allM = mates.concat(back);
-  const inTeams = (u[id]||[]).map(r => tx(`編成${r+1}`, `team ${r+1}`)).join(tx('、', ', '));
+  const inTeams = (u[id]||[]).map(r => tx(`編成${r+1}`, `team ${r+1}`, { zh:`队伍${r+1}`, ko:`팀 ${r+1}`, es:`el equipo ${r+1}` })).join(tx('、', ', '));
   const N = nameOf(c), E = enOf(id);
   $('#dbox').dataset.id = id; $('#dbox').dataset.about = ''; $('#dbox').classList.remove('about', 'shot');
   const sec = (t, body) => body ? `<div class="dsec"><h4>${t}</h4>${body}</div>` : '';
@@ -2602,15 +3724,15 @@ function openDetail(id){
     <div class="dbody">
       <div class="dmeta">${elTag(c.el)}<span>${c.weapon ? wpName(c) : tx('武器種未確認', 'Weapon type unknown')}</span><span class="star${c.star}">${'★'.repeat(c.star)}</span>${c.ver?`<span>${tx('実装 Ver', 'Released in Ver')}${c.ver}</span>`:''}<span>${ROLE[c.role]}</span></div>
       <h2 class="dname">${N}</h2>
-      <p class="dline">${(E && E.role_text) || (EN() && c.line_en) || c.line || ''}</p>
-      ${sec(tx('手持ちの登録', 'Your roster'), regHTML(c) + (inTeams ? `<p style="margin-top:6px;color:var(--muted);font-size:.84rem">${tx(`いま開いている編成では${inTeams}に入っています。`, `In the open plan, this Resonator is in ${inTeams}.`)}</p>` : ''))}
-      ${sec(tx('戦闘スタイル', 'Combat style'), c.tags && c.tags.length ? `<div class="tagrow">${c.tags.map(t => `<span class="tag">${EN() ? TAG_EN[t] || t : t}</span>`).join('')}</div>` : '')}
+      <p class="dline">${(E && E.role_text) || (EN() && c.line_en) || (LX() && c.line_lx && c.line_lx[LANG]) || c.line || ''}</p>
+      ${sec(tx('手持ちの登録', 'Your roster'), regHTML(c) + (inTeams ? `<p style="margin-top:6px;color:var(--muted);font-size:.84rem">${tx(`いま開いている編成では${inTeams}に入っています。`, `In the open plan, this Resonator is in ${inTeams}.`, { zh:`在当前打开的方案中，此共鸣者位于${inTeams}。`, ko:`지금 열린 안에서는 ${inTeams}에 들어 있습니다.`, es:`En el plan abierto, este Resonador está en ${inTeams}.` })}</p>` : ''))}
+      ${sec(tx('戦闘スタイル', 'Combat style'), c.tags && c.tags.length ? `<div class="tagrow">${c.tags.map(t => `<span class="tag">${tagL(t)}</span>`).join('')}</div>` : '')}
       ${sec(tx('終奏スキル', 'Outro Skill'), c.outro ? `<p>${(E && E.outro) || c.outro}</p>` : '')}
       ${sec(tx('チームへの効果', 'Team effects'), ul(E && E.team_effects ? E.team_effects : c.buffs))}
       ${sec(tx('ほかのキャラに渡す効果', 'Effects given to others'), synOf(id) ? (synOf(id).gives.length ? `<ul>${synOf(id).gives.map(e => `<li>${giveText(id, e)}</li>`).join('')}</ul>` : `<p>${tx('ほかのキャラに渡す効果はありません。', 'Gives no effects to others.')}</p>`) : '')}
       ${sec(tx('相性の良い共鳴者', 'Good partners'), allM.length ? `<div class="mates">${allM.map(m => `<button class="ava" data-go="${m}">${ringHTML(byId[m])}${nm(m)}</button>`).join('')}</div>` : '')}
-      ${sec(tx('相性が良い理由', 'Why they work well together'), WD[id] && WD[id].mates && WD[id].mates.length ? `<ul>${WD[id].mates.map(m => `<li><b>${NAME_ID[m.name] ? nm(NAME_ID[m.name]) : m.name}</b>${tx('　', ': ')}${(E && E.mates && E.mates[m.name]) || m.why}</li>`).join('')}</ul>` : '')}
-      ${sec(tx('育成の要点', 'Build tips'), c.build ? `<p>${c.build}</p>` : '')}
+      ${sec(tx('相性が良い理由', 'Why they work well together'), WD[id] && WD[id].mates && WD[id].mates.length ? `<ul>${WD[id].mates.map(m => `<li><b>${NAME_ID[m.name] ? nm(NAME_ID[m.name]) : term(m.name)}</b>${tx('　', ': ')}${(E && E.mates && E.mates[m.name]) || m.why}</li>`).join('')}</ul>` : '')}
+      ${sec(tx('育成の要点', 'Build tips'), c.build && LANG === 'ja' ? `<p>${c.build}</p>` : '')}
     </div>`;
   $('#dclose').onclick = closeDetail; wireReg(id);
   $('#dbox').querySelectorAll('[data-go]').forEach(b => b.onclick = () => openDetail(b.dataset.go));
