@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鳴潮　編成舞台（ベータ版）</title>
 <meta name="description" content="鳴潮のファンが個人で作った非公式の編成ツールのベータ版です。迎えた共鳴者を登録すると、3人の編成で味方にかかるバフを一覧で確かめられます。">
-<meta name="robots" content="noindex">
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -37,7 +36,7 @@ if (location.hostname === 'coffee-echo-ww.github.io') loadTag();
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-:root{
+:root{--mx:#c9364f;
   --abyss:#06090f;--night:#0b1220;--panel-solid:#0b111c;
   --fg:#eef1f2;--fg-dim:#c9d0d6;--muted:#8d99a4;--faint:#56616c;
   --line:rgba(220,232,242,.14);--line-strong:rgba(220,232,242,.32);
@@ -118,6 +117,13 @@ select.pill option{background:#0b1220;color:var(--fg)}
 .A-name span{display:inline-block;margin:12px 8px 0 0;padding:3px 14px;background:var(--c);color:#0b0d11;font-weight:700;font-size:15px;text-shadow:none;transition:background-color .6s}
 .A-name span.st{background:#f4f6f8}
 .A-name span.st.wait{background:rgba(10,12,16,.82);color:#f4f6f8;box-shadow:inset 0 0 0 2px #f4f6f8}
+.A-mx{position:absolute;left:744px;top:26px;z-index:3;display:none;padding:3px 11px;border-radius:999px;background:var(--mx);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+#app.mx.port .mbtn{box-shadow:inset 0 0 0 2px var(--mx)}
+.mxbtn{background:rgba(10,12,16,.8);color:#aab3bc;font-size:13px;padding:5px 14px;box-shadow:inset 0 0 0 1px var(--line-strong)}
+.mxbtn[aria-pressed="true"]{background:var(--mx);color:#fff;font-weight:700;box-shadow:none}
+.hcard .u.mx2{background:var(--mx);color:#fff;font-weight:700}
+.hcard .u.bst{background:#e8eef4;color:#10141a;font-weight:700}
+.mxinfo{margin:6px 0 0;padding:8px 12px;border-radius:4px;background:rgba(201,54,79,.12);box-shadow:inset 3px 0 0 var(--mx);font-size:.86rem;line-height:1.7}
 .A-no{position:absolute;left:640px;top:30px;font-family:var(--f-num);font-weight:700;line-height:.8;overflow:hidden;padding-bottom:6px}
 .A-no small{display:block;font-size:16px;letter-spacing:.4em;color:var(--c);margin-bottom:10px;transition:color .6s}
 .A-no em{display:block;font-style:normal;font-size:150px;color:var(--c);transition:color .6s}
@@ -159,7 +165,9 @@ select.pill option{background:#0b1220;color:var(--fg)}
 .A-pt span{font-size:16px;line-height:1.4}
 .A-pt span small{display:block;color:#9aa4ae;font-size:13px}
 .A-empty{margin-top:28px;font-size:15px;color:#9aa4ae}
-.A-dock{position:absolute;left:0;right:0;bottom:0;height:86px;background:#111419;display:flex;align-items:center;gap:8px;padding:0 24px;z-index:3}
+.A-dock{position:absolute;left:0;right:0;bottom:0;height:86px;background:#111419;display:flex;align-items:center;gap:8px;padding:0 24px;z-index:3;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.A-dock::-webkit-scrollbar{display:none}
+.A-dock .dchip{flex:none}
 .dchip{display:flex;align-items:center;gap:8px;height:54px;padding:0 14px 0 5px;border:0;border-radius:999px;background:#1c2028;font-family:var(--f-num);font-weight:600;font-size:17px;color:#aab3bc;cursor:pointer;transition:background-color .4s,color .4s,padding .4s}
 .dchip .ic{width:44px;height:44px;border-radius:50%;background-size:cover;background-color:#2a303a}
 .dchip .ic.none{box-shadow:inset 0 0 0 2px #56616c}
@@ -359,15 +367,16 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 .rcard .ri{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:50%;padding:0;background:rgba(6,9,15,.72);box-shadow:inset 0 0 0 1px var(--line-strong);color:var(--fg);font-family:var(--f-num);font-weight:700;font-size:13px;cursor:pointer}
 .rcard .ri:hover{background:var(--pill);color:var(--pill-ink)}
 .rcard.none .bot b{color:#9aa3ad}
-.detail .box.about{grid-template-columns:1fr;width:min(660px,100%)}
-.about p{margin:0 0 12px;line-height:1.85}
+.detail .box.about{grid-template-columns:1fr;width:min(780px,100%)}
+.about p{margin:0 0 10px;line-height:1.75}
+.about .fine{color:var(--muted);font-size:.86rem;line-height:1.7}
 .about .src{color:var(--muted);font-size:.84rem}
 .hand.two .h-tray{top:268px}
 .hand.two .h-head{top:298px}
 .hand.three .h-tray{top:236px}
 .hand.three .h-head{top:262px}
 .detail .box.shot{grid-template-columns:1fr;width:min(960px,100%)}
-.shot .simg{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 0 0 1px var(--line)}
+.shot .simg{display:block;width:auto;height:auto;max-width:100%;max-height:min(68vh,640px);margin:0 auto;border-radius:4px;box-shadow:0 0 0 1px var(--line)}
 .shot .srow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 0}
 .shot .srow .sp{flex:1}
 .shot a.pill{text-decoration:none}
@@ -394,6 +403,9 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 #app.port .A-name span{margin-top:8px;font-size:13px;padding:2px 10px}
 #app.port .A-name .syn{max-width:398px;font-size:12px;margin-top:6px;padding:3px 10px}
 #app.port .A-no{left:14px;top:10px}
+#app.port .A-mx{left:84px;top:7px;font-size:10.5px;padding:2px 9px}
+#app.port .mxbtn{display:none}
+#app:not(.port) .mmx{display:none}
 #app.port .A-no small{font-size:11px;margin-bottom:6px}
 #app.port .A-no em{font-size:64px}
 #app.port .A-title,#app.port .A-subs,#app.port .A-pts{position:relative;left:auto;top:auto;width:auto}
@@ -469,6 +481,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
     <div class="A-band"></div>
     <div class="A-name" id="aName"></div>
     <div class="A-no"><small>TEAM</small><em id="aNo">01</em></div>
+    <div class="A-mx" id="mxTag"></div>
     <div class="A-title" id="aTitle"></div>
     <div class="A-subs"><div class="A-sub" id="aSub1" role="button" tabindex="0" aria-label="サブを選ぶ" data-aria-en="Choose Sub DPS" data-aria-zh="选择副输出" data-aria-ko="서브 딜러 선택" data-aria-es="Elegir secundario"></div><div class="A-sub" id="aSub2" role="button" tabindex="0" aria-label="回復・支援を選ぶ" data-aria-en="Choose Support" data-aria-zh="选择治疗・辅助" data-aria-ko="힐러・서포터 선택" data-aria-es="Elegir apoyo"></div></div>
     <div class="A-pts" id="aPts"></div>
@@ -499,6 +512,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   </section>
 
   <div class="tbar">
+    <button class="pill mxbtn" id="mxBtn" aria-pressed="false" hidden></button>
     <div class="seg"><button id="goTeam" aria-pressed="true" data-en="Teams" data-zh="队伍" data-ko="팀" data-es="Equipos">編成</button><button id="goRoster" aria-pressed="false" data-en="Resonators" data-zh="共鸣者" data-ko="공명자" data-es="Resonadores">共鳴者</button></div>
     <div class="lang" id="lang"><button class="pill lbtn" id="lbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="言語" data-aria-en="Language" data-aria-zh="语言" data-aria-ko="언어" data-aria-es="Idioma"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.6 3.9 9.2s-1.3 6.6-3.9 9.2M12 2.8c-2.6 2.6-3.9 5.6-3.9 9.2s1.3 6.6 3.9 9.2"/></g></svg><span id="lcur"></span></button><div class="lmenu" id="lmenu" role="listbox"></div></div>
     <button class="mbtn" id="mbtn" aria-label="メニュー" data-aria-en="Menu" data-aria-zh="菜单" data-aria-ko="메뉴" data-aria-es="Menú"><svg width="14" height="12" viewBox="0 0 14 12"><path d="M0 1h14M0 6h14M0 11h14" stroke="currentColor" stroke-width="1.8"/></svg></button>
@@ -506,6 +520,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   <div class="menu" id="menu">
     <label class="mpre"><span data-en="Team plan" data-zh="队伍方案" data-ko="팀 구성안" data-es="Plan de equipos">編成案</span><select class="pill" id="preset" aria-label="編成案" data-aria-en="Team plan" data-aria-zh="队伍方案" data-aria-ko="팀 구성안" data-aria-es="Plan de equipos"></select></label>
     <div class="mmo" role="group" aria-label="演出" data-aria-en="Motion" data-aria-zh="动画" data-aria-ko="연출" data-aria-es="Animaciones"><span data-en="Motion" data-zh="动画" data-ko="연출" data-es="Animaciones">演出</span><div class="sw"><button data-mo="full" aria-pressed="true" data-en="Full" data-zh="开启" data-ko="켜기" data-es="Completas">あり</button><button data-mo="calm" aria-pressed="false" data-en="Reduced" data-zh="减少" data-ko="줄이기" data-es="Reducidas">控えめ</button></div></div>
+    <div class="mmo mmx" id="mmx" role="group" hidden><span id="mmxL"></span><div class="sw"><button data-mx="off" aria-pressed="true"></button><button data-mx="on" aria-pressed="false"></button></div></div>
     <button id="saveBtn" data-en="Save these teams" data-zh="保存这些队伍" data-ko="이 팀들 저장" data-es="Guardar estos equipos">この編成を保存</button>
     <button id="copyBtn" data-en="Copy teams as text" data-zh="将队伍复制为文本" data-ko="팀을 텍스트로 복사" data-es="Copiar equipos como texto">編成をテキストでコピー</button>
     <button id="shotAll" data-en="All teams as an image" data-zh="将全部队伍生成图片" data-ko="모든 팀을 이미지로 만들기" data-es="Crear imagen de todos los equipos">全部の編成を画像にする</button>
@@ -528,13 +543,13 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 
 <script src="data/chars.js"></script>
 <script>
-const APP_VERSION = 'v0.33';
+const APP_VERSION = 'v0.36';
 const APP_NAME_JA = '鳴潮　編成舞台', APP_NAME_EN = 'Wuthering Waves Team Stage';
 const APP_NAME_LX = { zh:'鸣潮　配队舞台', ko:'명조 팀 스테이지', es:'Escenario de equipos de Wuthering Waves' };
 const appName = () => tx(APP_NAME_JA, APP_NAME_EN, APP_NAME_LX);
 const verL = () => tx(`${APP_NAME_JA} ${APP_VERSION}（ベータ版）　${UPDATED}更新`, `${APP_NAME_EN} ${APP_VERSION} (beta), updated ${UPDATED}`,
   { zh:`${APP_NAME_LX.zh} ${APP_VERSION}（测试版）　${UPDATED}更新`, ko:`${APP_NAME_LX.ko} ${APP_VERSION} (베타) ${UPDATED} 업데이트`, es:`${APP_NAME_LX.es} ${APP_VERSION} (beta), actualizado el ${UPDATED}` });
-const UPDATED = '2026/12/15';
+const UPDATED = '2026/12/17';
 
 const LANGS = [{k:'ja', label:'日本語'}, {k:'en', label:'English'}, {k:'zh', label:'简体中文'}, {k:'ko', label:'한국어'}, {k:'es', label:'Español'}];
 const LANG_KEY = 'wuwa_stage_lang';
@@ -705,10 +720,10 @@ const I18N = {
     '已登记的角色、已保存的队伍和动画设置只保存在此浏览器中，不会发送到任何地方。本工具从Google Fonts加载字体。',
     '등록한 공명자, 저장한 팀, 연출 설정은 이 브라우저에만 저장되며 어디에도 보내지 않습니다. 이 도구는 Google Fonts에서 글꼴을 불러옵니다.',
     'Tus Resonadores, tus equipos guardados y el ajuste de animaciones se guardan solo en este navegador y no se envían a ningún sitio. Las fuentes se cargan desde Google Fonts.'],
-  'このツールは、使う人の数を知るために、Googleアナリティクスを使っています。Googleアナリティクスは、Cookieを使って、開いたページ、ブラウザと端末の種類、おおよその地域をGoogleに送ります。登録した手持ちと編成は送りません。広告のためのCookieは使わず、欧州経済領域（EEA）、イギリス、スイスからのアクセスでは、Cookieを使いません。Googleがこのデータをどう扱うかは、<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Googleの説明</a>にあります。':[
-    '为了了解使用人数，本工具使用Google Analytics。Google Analytics会使用Cookie，将打开的页面、浏览器和设备类型以及大致地区发送给Google。已登记的角色和队伍不会被发送。本工具不使用广告Cookie，来自欧洲经济区（EEA）、英国和瑞士的访问不使用Cookie。关于Google如何处理这些数据，请参阅<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google的说明</a>。',
-    '이 도구는 이용자 수를 알기 위해 Google 애널리틱스를 사용합니다. Google 애널리틱스는 쿠키를 사용해 연 페이지, 브라우저와 기기 종류, 대략적인 지역을 Google에 보냅니다. 등록한 공명자와 팀은 보내지 않습니다. 광고용 쿠키는 사용하지 않으며, 유럽 경제 지역(EEA), 영국, 스위스에서 접속하면 쿠키를 사용하지 않습니다. Google의 데이터 처리 방식은 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google 안내</a>에서 확인할 수 있습니다.',
-    'Para saber cuántas personas la usan, esta herramienta utiliza Google Analytics. Google Analytics usa cookies para enviar a Google las páginas que abres, el tipo de navegador y dispositivo, y tu región aproximada. Tus Resonadores y equipos no se envían. No se usan cookies publicitarias, y en las visitas desde el EEE, el Reino Unido y Suiza no se usan cookies. Consulta <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">cómo usa Google estos datos</a>.'],
+  'このツールは、使う人の数を知るために、Googleアナリティクスを使っています。Googleアナリティクスは、Cookieを使って、開いたページ、端末の種類、おおよその地域をGoogleに送ります。広告のためのCookieは使わず、欧州経済領域（EEA）、イギリス、スイスではCookieを使いません（<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Googleの説明</a>）。':[
+    '为了了解使用人数，本工具使用Google Analytics。Google Analytics会使用Cookie，将打开的页面、设备类型和大致地区发送给Google。本工具不使用广告Cookie，在欧洲经济区（EEA）、英国和瑞士不使用Cookie（<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google的说明</a>）。',
+    '이 도구는 이용자 수를 알기 위해 Google 애널리틱스를 사용합니다. Google 애널리틱스는 쿠키를 사용해 연 페이지, 기기 종류, 대략적인 지역을 Google에 보냅니다. 광고용 쿠키는 사용하지 않으며, 유럽 경제 지역(EEA), 영국, 스위스에서는 쿠키를 사용하지 않습니다(<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google 안내</a>).',
+    'Para saber cuántas personas la usan, esta herramienta utiliza Google Analytics, que usa cookies para enviar a Google las páginas que abres, el tipo de dispositivo y tu región aproximada. No se usan cookies publicitarias, ni ninguna cookie en el EEE, el Reino Unido o Suiza (<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">cómo usa Google estos datos</a>).'],
   '感想や誤りの連絡は、Xの<a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>までお寄せください。<a href="https://x.com/hashtag/%E9%B3%B4%E6%BD%AE%E7%B7%A8%E6%88%90%E8%88%9E%E5%8F%B0" target="_blank" rel="noopener">#鳴潮編成舞台</a>を付けてポストしてもらえたら、見に行きます。':[
     '意见或错误报告，请通过X联系<a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>。带上<a href="https://x.com/hashtag/WuWaTeamStage" target="_blank" rel="noopener">#WuWaTeamStage</a>发帖的话，我会去看看。',
     '감상이나 오류 제보는 X의 <a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>로 보내 주세요. <a href="https://x.com/hashtag/WuWaTeamStage" target="_blank" rel="noopener">#WuWaTeamStage</a>를 붙여 게시해 주시면 보러 가겠습니다.',
@@ -987,47 +1002,47 @@ const IMG = Object.fromEntries(Object.entries(IMG_META).filter(([id]) => id.star
 const artBg = (im, big) => big && im.hd ? `url(${im.hd}),url(${im.art})` : `url(${im.art})`;
 
 const STAGE = {
-  'aemeath,lynae,mornye':{ title:'エイメスの震撃協和', big:[
+  'aemeath,lynae,mornye':{ big:[
     ['40%','全員の与ダメージ（最大）','モーニエの干渉マーク。共鳴効率260%で最大'],
     ['25%','エイメスの共鳴解放ダメージ','リンネーの終奏（14秒）'],
     ['25%','全員の全ダメージ','モーニエの終奏（30秒）'] ] },
-  'chisa,hiyuki,lucilla':{ title:'結霜効果を最も伸ばす型', big:[
+  'chisa,hiyuki,lucilla':{ big:[
     ['60%','結霜効果ダメージ','ルシラーの終奏（30秒）'],
     ['+3','結霜効果の上限','千咲の終奏'],
     ['18%','敵の防御力を無視','千咲の終奏の「虚ろなる線」'] ] },
-  'chisa,hiyuki,hoho':{ title:'山霧と結霜効果の上限', big:[
+  'chisa,hiyuki,hoho':{ big:[
     ['50%','緋雪の攻撃力（最大）','穂穂の山霧。共鳴効率260%で最大'],
     ['+6','結霜効果の上限','千咲の終奏と穂穂の共鳴解放で3つずつ'],
     ['25%','全員の全ダメージ','穂穂の終奏（30秒）'] ] },
-  'hiyuki,hoho,lynae':{ title:'緋雪の編成', big:[
+  'hiyuki,hoho,lynae':{ big:[
     ['25%','緋雪の共鳴解放ダメージ','リンネーの終奏（14秒）。居合も対象'],
     ['50%','緋雪の攻撃力（最大）','穂穂の山霧'],
     ['24%','全員のダメージ','リンネーの共鳴解放（30秒）。穂穂の25%と別の枠'] ] },
-  'iuno,rover_aero,shorekeeper':{ title:'ユーノと漂泊者（気動）', big:[
+  'iuno,rover_aero,shorekeeper':{ big:[
     ['25%','会心ダメージ（最大）','ショアキーパーの星域。会心率も12.5%上がる'],
     ['15%','全員の全ダメージ','ショアキーパーの終奏（30秒）'],
     ['26%','気動ダメージ','漂泊者（気動）の血の盟約（調律ランク5）'] ] },
-  'anna,lily,luchelle':{ title:'V4.0の新しい共鳴者とリリー', big:[
+  'anna,lily,luchelle':{ big:[
     ['25%','全員の全ダメージ','リリーの終奏（30秒）'],
     ['28%','全員の攻撃力（最大）','リリーの夢の花（25秒）'],
     ['未確認','アンナとルシェルの性能','実装前のため、性能は未確認'] ] },
-  'encore,sanhua,verina':{ title:'アンコの通常攻撃', big:[
+  'encore,sanhua,verina':{ big:[
     ['38%','アンコの通常攻撃ダメージ','散華の終奏（14秒）'],
     ['15%','全員の全ダメージ','ヴェリーナの終奏（30秒）'],
     ['20%','全員の攻撃力','ヴェリーナの固有スキル'] ] },
-  'aemeath,lynae,shorekeeper':{ title:'ショアキーパーと組むエイメス', big:[
+  'aemeath,lynae,shorekeeper':{ big:[
     ['25%','エイメスの共鳴解放ダメージ','リンネーの終奏（14秒）'],
     ['25%','会心ダメージ（最大）','ショアキーパーの星域。会心率も12.5%上がる'],
     ['20%','リンネーの全ダメージ','エイメスの終奏（20秒）'] ] },
-  'iuno,rover_aero,verina':{ title:'ヴェリーナと組むユーノ', big:[
+  'iuno,rover_aero,verina':{ big:[
     ['15%','全員の全ダメージ','ヴェリーナの終奏（30秒）'],
     ['20%','全員の攻撃力','ヴェリーナの固有スキル'],
     ['26%','気動ダメージ','漂泊者（気動）の血の盟約（調律ランク5）'] ] },
-  'baizhi,hiyuki,sanhua':{ title:'散華と白芷で組む緋雪', big:[
+  'baizhi,hiyuki,sanhua':{ big:[
     ['15%','次に出たキャラの全ダメージ','白芷の終奏'],
     ['15%','天の音を拾ったキャラの攻撃力','白芷の天の音（20秒）'],
     ['6凸','全員の凝縮ダメージ','白芷の6凸の効果'] ] },
-  'lynae,sanhua,verina':{ title:'リンネーがメインの編成', big:[
+  'lynae,sanhua,verina':{ big:[
     ['38%','リンネーの通常攻撃ダメージ','散華の終奏（14秒）'],
     ['15%','全員の全ダメージ','ヴェリーナの終奏（30秒）'],
     ['24%','全員のダメージ','リンネーの共鳴解放（30秒）'] ] }
@@ -1173,47 +1188,47 @@ const NOTES_EN = {
   }
 };
 const STAGE_EN = {
-  'aemeath,lynae,mornye':{ title:"Aemeath's Tune Rupture", big:[
+  'aemeath,lynae,mornye':{ big:[
     ['40%','Team DMG dealt (max)',"Mornye's mark. Max at 260% Energy Regen"],
     ['25%',"Aemeath's Resonance Liberation DMG","Lynae's Outro Skill (14s)"],
     ['25%','Team All DMG',"Mornye's Outro Skill (30s)"] ] },
-  'chisa,hiyuki,lucilla':{ title:'Max Glacio Chafe build', big:[
+  'chisa,hiyuki,lucilla':{ big:[
     ['60%','Glacio Chafe DMG',"Lucilla's Outro Skill (30s)"],
     ['+3','Glacio Chafe cap',"Chisa's Outro Skill"],
     ['18%','Enemy DEF ignored',"Chisa's Outro Skill"] ] },
-  'chisa,hiyuki,hoho':{ title:'Mist buff and Glacio Chafe cap', big:[
+  'chisa,hiyuki,hoho':{ big:[
     ['50%',"Hiyuki's ATK (max)","Suisui's mist buff. Max at 260% Energy Regen"],
     ['+6','Glacio Chafe cap',"Chisa's Outro Skill and Suisui's Liberation, 3 each"],
     ['25%','Team All DMG',"Suisui's Outro Skill (30s)"] ] },
-  'hiyuki,hoho,lynae':{ title:'Hiyuki team', big:[
+  'hiyuki,hoho,lynae':{ big:[
     ['25%',"Hiyuki's Resonance Liberation DMG","Lynae's Outro Skill (14s). Covers iai slashes"],
     ['50%',"Hiyuki's ATK (max)","Suisui's mist buff"],
     ['24%','Team DMG',"Lynae's Liberation (30s). Separate from Suisui's 25%"] ] },
-  'iuno,rover_aero,shorekeeper':{ title:'Iuno and Rover (Aero)', big:[
+  'iuno,rover_aero,shorekeeper':{ big:[
     ['25%','Crit. DMG (max)',"The Shorekeeper's star field. Crit. Rate +12.5% too"],
     ['15%','Team All DMG',"The Shorekeeper's Outro Skill (30s)"],
     ['26%','Aero DMG',"Rover (Aero)'s weapon (Rank 5)"] ] },
-  'anna,lily,luchelle':{ title:'New V4.0 Resonators and Lily', big:[
+  'anna,lily,luchelle':{ big:[
     ['25%','Team All DMG',"Lily's Outro Skill (30s)"],
     ['28%','Team ATK (max)',"Lily's flower buff (25s)"],
     ['TBD',"Anna's and Lucielle's kits",'Unknown until release'] ] },
-  'encore,sanhua,verina':{ title:"Encore's Basic Attacks", big:[
+  'encore,sanhua,verina':{ big:[
     ['38%',"Encore's Basic Attack DMG","Sanhua's Outro Skill (14s)"],
     ['15%','Team All DMG',"Verina's Outro Skill (30s)"],
     ['20%','Team ATK',"Verina's Inherent Skill"] ] },
-  'aemeath,lynae,shorekeeper':{ title:'Aemeath with The Shorekeeper', big:[
+  'aemeath,lynae,shorekeeper':{ big:[
     ['25%',"Aemeath's Resonance Liberation DMG","Lynae's Outro Skill (14s)"],
     ['25%','Crit. DMG (max)',"The Shorekeeper's star field. Crit. Rate +12.5% too"],
     ['20%',"Lynae's All DMG","Aemeath's Outro Skill (20s)"] ] },
-  'iuno,rover_aero,verina':{ title:'Iuno with Verina', big:[
+  'iuno,rover_aero,verina':{ big:[
     ['15%','Team All DMG',"Verina's Outro Skill (30s)"],
     ['20%','Team ATK',"Verina's Inherent Skill"],
     ['26%','Aero DMG',"Rover (Aero)'s weapon (Rank 5)"] ] },
-  'baizhi,hiyuki,sanhua':{ title:'Hiyuki with Sanhua and Baizhi', big:[
+  'baizhi,hiyuki,sanhua':{ big:[
     ['15%',"Next Resonator's All DMG","Baizhi's Outro Skill"],
     ['15%','ATK for whoever picks up the drop',"Baizhi's drop (20s)"],
     ['S6','Team Glacio DMG',"Baizhi's S6 effect"] ] },
-  'lynae,sanhua,verina':{ title:'Lynae as main DPS', big:[
+  'lynae,sanhua,verina':{ big:[
     ['38%',"Lynae's Basic Attack DMG","Sanhua's Outro Skill (14s)"],
     ['15%','Team All DMG',"Verina's Outro Skill (30s)"],
     ['24%','Team DMG',"Lynae's Resonance Liberation (30s)"] ] }
@@ -1639,139 +1654,139 @@ const NOTES_LX = {
 };
 const STAGE_LX = {
  zh:{
-  'aemeath,lynae,mornye':{ title:'爱弥斯的震谐', big:[
+  'aemeath,lynae,mornye':{ big:[
     ['40%','全队造成的伤害（最大）','莫宁的印记。共鸣效率260%时最大'],
     ['25%','爱弥斯的共鸣解放伤害','琳奈的延奏技能（14秒）'],
     ['25%','全队的全属性伤害','莫宁的延奏技能（30秒）'] ] },
-  'chisa,hiyuki,lucilla':{ title:'霜渐效应极限配置', big:[
+  'chisa,hiyuki,lucilla':{ big:[
     ['60%','霜渐效应伤害','洛瑟菈的延奏技能（30秒）'],
     ['+3','霜渐效应上限','千咲的延奏技能'],
     ['18%','无视敌人防御','千咲的延奏技能'] ] },
-  'chisa,hiyuki,hoho':{ title:'雾之增益与霜渐效应上限', big:[
+  'chisa,hiyuki,hoho':{ big:[
     ['50%','绯雪的攻击（最大）','穗穗的雾之增益。共鸣效率260%时最大'],
     ['+6','霜渐效应上限','千咲的延奏技能和穗穗的共鸣解放各3'],
     ['25%','全队的全属性伤害','穗穗的延奏技能（30秒）'] ] },
-  'hiyuki,hoho,lynae':{ title:'绯雪的队伍', big:[
+  'hiyuki,hoho,lynae':{ big:[
     ['25%','绯雪的共鸣解放伤害','琳奈的延奏技能（14秒）。居合斩也适用'],
     ['50%','绯雪的攻击（最大）','穗穗的雾之增益'],
     ['24%','全队的伤害','琳奈的共鸣解放（30秒）。与穗穗的25%分开计算'] ] },
-  'iuno,rover_aero,shorekeeper':{ title:'尤诺与漂泊者（气动）', big:[
+  'iuno,rover_aero,shorekeeper':{ big:[
     ['25%','暴击伤害（最大）','守岸人的星域。暴击也提高12.5%'],
     ['15%','全队的全属性伤害','守岸人的延奏技能（30秒）'],
     ['26%','气动伤害','漂泊者（气动）的武器（谐振5阶）'] ] },
-  'anna,lily,luchelle':{ title:'V4.0新共鸣者与莉莉', big:[
+  'anna,lily,luchelle':{ big:[
     ['25%','全队的全属性伤害','莉莉的延奏技能（30秒）'],
     ['28%','全队的攻击（最大）','莉莉的花之增益（25秒）'],
     ['待定','安娜和露希尔的性能','实装前未知'] ] },
-  'encore,sanhua,verina':{ title:'安可的普攻', big:[
+  'encore,sanhua,verina':{ big:[
     ['38%','安可的普攻伤害','散华的延奏技能（14秒）'],
     ['15%','全队的全属性伤害','维里奈的延奏技能（30秒）'],
     ['20%','全队的攻击','维里奈的固有技能'] ] },
-  'aemeath,lynae,shorekeeper':{ title:'与守岸人组队的爱弥斯', big:[
+  'aemeath,lynae,shorekeeper':{ big:[
     ['25%','爱弥斯的共鸣解放伤害','琳奈的延奏技能（14秒）'],
     ['25%','暴击伤害（最大）','守岸人的星域。暴击也提高12.5%'],
     ['20%','琳奈的全属性伤害','爱弥斯的延奏技能（20秒）'] ] },
-  'iuno,rover_aero,verina':{ title:'与维里奈组队的尤诺', big:[
+  'iuno,rover_aero,verina':{ big:[
     ['15%','全队的全属性伤害','维里奈的延奏技能（30秒）'],
     ['20%','全队的攻击','维里奈的固有技能'],
     ['26%','气动伤害','漂泊者（气动）的武器（谐振5阶）'] ] },
-  'baizhi,hiyuki,sanhua':{ title:'与散华、白芷组队的绯雪', big:[
+  'baizhi,hiyuki,sanhua':{ big:[
     ['15%','下一位登场角色的全属性伤害','白芷的延奏技能'],
     ['15%','拾取音符者的攻击','白芷的音符（20秒）'],
     ['6链','全队的冷凝伤害','白芷6链的效果'] ] },
-  'lynae,sanhua,verina':{ title:'以琳奈为主输出', big:[
+  'lynae,sanhua,verina':{ big:[
     ['38%','琳奈的普攻伤害','散华的延奏技能（14秒）'],
     ['15%','全队的全属性伤害','维里奈的延奏技能（30秒）'],
     ['24%','全队的伤害','琳奈的共鸣解放（30秒）'] ] }
  },
  ko:{
-  'aemeath,lynae,mornye':{ title:'에이메스의 조화 파동', big:[
+  'aemeath,lynae,mornye':{ big:[
     ['40%','팀 전체의 주는 피해(최대)','모니에의 표식. 공명 효율 260%에서 최대'],
     ['25%','에이메스의 공명 해방 피해','린네의 반주 스킬(14초)'],
     ['25%','팀 전체의 모든 속성 피해','모니에의 반주 스킬(30초)'] ] },
-  'chisa,hiyuki,lucilla':{ title:'서리효과 극대화 구성', big:[
+  'chisa,hiyuki,lucilla':{ big:[
     ['60%','서리효과 피해','루실라의 반주 스킬(30초)'],
     ['+3','서리효과 상한','치사의 반주 스킬'],
     ['18%','적 방어력 무시','치사의 반주 스킬'] ] },
-  'chisa,hiyuki,hoho':{ title:'안개 버프와 서리효과 상한', big:[
+  'chisa,hiyuki,hoho':{ big:[
     ['50%','히유키의 공격력(최대)','수수의 안개 버프. 공명 효율 260%에서 최대'],
     ['+6','서리효과 상한','치사의 반주 스킬과 수수의 공명 해방이 각 3'],
     ['25%','팀 전체의 모든 속성 피해','수수의 반주 스킬(30초)'] ] },
-  'hiyuki,hoho,lynae':{ title:'히유키 팀', big:[
+  'hiyuki,hoho,lynae':{ big:[
     ['25%','히유키의 공명 해방 피해','린네의 반주 스킬(14초). 발도술 베기 포함'],
     ['50%','히유키의 공격력(최대)','수수의 안개 버프'],
     ['24%','팀 전체의 피해','린네의 공명 해방(30초). 수수의 25%와 별도'] ] },
-  'iuno,rover_aero,shorekeeper':{ title:'유노와 방랑자(기류)', big:[
+  'iuno,rover_aero,shorekeeper':{ big:[
     ['25%','크리티컬 피해(최대)','파수인의 성역. 크리티컬도 12.5% 증가'],
     ['15%','팀 전체의 모든 속성 피해','파수인의 반주 스킬(30초)'],
     ['26%','기류 피해','방랑자(기류)의 무기(5단계)'] ] },
-  'anna,lily,luchelle':{ title:'V4.0 신규 공명자와 릴리', big:[
+  'anna,lily,luchelle':{ big:[
     ['25%','팀 전체의 모든 속성 피해','릴리의 반주 스킬(30초)'],
     ['28%','팀 전체의 공격력(최대)','릴리의 꽃 버프(25초)'],
     ['미정','안나와 루시엘의 성능','출시 전이라 알 수 없음'] ] },
-  'encore,sanhua,verina':{ title:'앙코의 일반 공격', big:[
+  'encore,sanhua,verina':{ big:[
     ['38%','앙코의 일반 공격 피해','산화의 반주 스킬(14초)'],
     ['15%','팀 전체의 모든 속성 피해','벨리나의 반주 스킬(30초)'],
     ['20%','팀 전체의 공격력','벨리나의 고유 스킬'] ] },
-  'aemeath,lynae,shorekeeper':{ title:'파수인과 함께하는 에이메스', big:[
+  'aemeath,lynae,shorekeeper':{ big:[
     ['25%','에이메스의 공명 해방 피해','린네의 반주 스킬(14초)'],
     ['25%','크리티컬 피해(최대)','파수인의 성역. 크리티컬도 12.5% 증가'],
     ['20%','린네의 모든 속성 피해','에이메스의 반주 스킬(20초)'] ] },
-  'iuno,rover_aero,verina':{ title:'벨리나와 함께하는 유노', big:[
+  'iuno,rover_aero,verina':{ big:[
     ['15%','팀 전체의 모든 속성 피해','벨리나의 반주 스킬(30초)'],
     ['20%','팀 전체의 공격력','벨리나의 고유 스킬'],
     ['26%','기류 피해','방랑자(기류)의 무기(5단계)'] ] },
-  'baizhi,hiyuki,sanhua':{ title:'산화, 설지와 함께하는 히유키', big:[
+  'baizhi,hiyuki,sanhua':{ big:[
     ['15%','다음 등장 캐릭터의 모든 속성 피해','설지의 반주 스킬'],
     ['15%','음표를 주운 캐릭터의 공격력','설지의 음표(20초)'],
     ['6단계','팀 전체의 응결 피해','설지의 공명 체인 6단계 효과'] ] },
-  'lynae,sanhua,verina':{ title:'린네가 메인인 팀', big:[
+  'lynae,sanhua,verina':{ big:[
     ['38%','린네의 일반 공격 피해','산화의 반주 스킬(14초)'],
     ['15%','팀 전체의 모든 속성 피해','벨리나의 반주 스킬(30초)'],
     ['24%','팀 전체의 피해','린네의 공명 해방(30초)'] ] }
  },
  es:{
-  'aemeath,lynae,mornye':{ title:'Impacto de Tonalidad de Aemeath', big:[
+  'aemeath,lynae,mornye':{ big:[
     ['40%','Daño infligido del equipo (máx.)','Marca de Mornye. Máximo con un 260% de Regen. de energía'],
     ['25%','Daño de Liberación de resonancia de Aemeath','Habilidad Outro de Lynae (14 s)'],
     ['25%','Todo el daño del equipo','Habilidad Outro de Mornye (30 s)'] ] },
-  'chisa,hiyuki,lucilla':{ title:'Rozadura gélida al máximo', big:[
+  'chisa,hiyuki,lucilla':{ big:[
     ['60%','Daño de Rozadura gélida','Habilidad Outro de Lucilla (30 s)'],
     ['+3','Límite de Rozadura gélida','Habilidad Outro de Chisa'],
     ['18%','DEF enemiga ignorada','Habilidad Outro de Chisa'] ] },
-  'chisa,hiyuki,hoho':{ title:'Niebla y límite de Rozadura gélida', big:[
+  'chisa,hiyuki,hoho':{ big:[
     ['50%','ATQ de Hiyuki (máx.)','Mejora de niebla de Suisui. Máximo con un 260% de Regen. de energía'],
     ['+6','Límite de Rozadura gélida','Habilidad Outro de Chisa y Liberación de Suisui, 3 cada una'],
     ['25%','Todo el daño del equipo','Habilidad Outro de Suisui (30 s)'] ] },
-  'hiyuki,hoho,lynae':{ title:'Equipo de Hiyuki', big:[
+  'hiyuki,hoho,lynae':{ big:[
     ['25%','Daño de Liberación de resonancia de Hiyuki','Habilidad Outro de Lynae (14 s). Incluye los tajos iai'],
     ['50%','ATQ de Hiyuki (máx.)','Mejora de niebla de Suisui'],
     ['24%','Daño del equipo','Liberación de Lynae (30 s). Aparte del 25% de Suisui'] ] },
-  'iuno,rover_aero,shorekeeper':{ title:'Iuno y el Errante (Aero)', big:[
+  'iuno,rover_aero,shorekeeper':{ big:[
     ['25%','Daño CRIT (máx.)','Campo estelar de La Guardacostas. También +12,5% de Prob. CRIT'],
     ['15%','Todo el daño del equipo','Habilidad Outro de La Guardacostas (30 s)'],
     ['26%','Daño Aero','Arma del Errante (Aero) (rango 5)'] ] },
-  'anna,lily,luchelle':{ title:'Nuevos Resonadores de la V4.0 y Lily', big:[
+  'anna,lily,luchelle':{ big:[
     ['25%','Todo el daño del equipo','Habilidad Outro de Lily (30 s)'],
     ['28%','ATQ del equipo (máx.)','Mejora floral de Lily (25 s)'],
     ['Pendiente','Kits de Anna y Lucielle','Se conocerán tras su salida'] ] },
-  'encore,sanhua,verina':{ title:'Ataques básicos de Encore', big:[
+  'encore,sanhua,verina':{ big:[
     ['38%','Daño de Ataque básico de Encore','Habilidad Outro de Sanhua (14 s)'],
     ['15%','Todo el daño del equipo','Habilidad Outro de Verina (30 s)'],
     ['20%','ATQ del equipo','Habilidad inherente de Verina'] ] },
-  'aemeath,lynae,shorekeeper':{ title:'Aemeath con La Guardacostas', big:[
+  'aemeath,lynae,shorekeeper':{ big:[
     ['25%','Daño de Liberación de resonancia de Aemeath','Habilidad Outro de Lynae (14 s)'],
     ['25%','Daño CRIT (máx.)','Campo estelar de La Guardacostas. También +12,5% de Prob. CRIT'],
     ['20%','Todo el daño de Lynae','Habilidad Outro de Aemeath (20 s)'] ] },
-  'iuno,rover_aero,verina':{ title:'Iuno con Verina', big:[
+  'iuno,rover_aero,verina':{ big:[
     ['15%','Todo el daño del equipo','Habilidad Outro de Verina (30 s)'],
     ['20%','ATQ del equipo','Habilidad inherente de Verina'],
     ['26%','Daño Aero','Arma del Errante (Aero) (rango 5)'] ] },
-  'baizhi,hiyuki,sanhua':{ title:'Hiyuki con Sanhua y Baizhi', big:[
+  'baizhi,hiyuki,sanhua':{ big:[
     ['15%','Todo el daño del siguiente Resonador','Habilidad Outro de Baizhi'],
     ['15%','ATQ de quien recoge la nota','Nota de Baizhi (20 s)'],
     ['C6','Daño Gelio del equipo','Efecto de Cadena 6 de Baizhi'] ] },
-  'lynae,sanhua,verina':{ title:'Lynae como atacante principal', big:[
+  'lynae,sanhua,verina':{ big:[
     ['38%','Daño de Ataque básico de Lynae','Habilidad Outro de Sanhua (14 s)'],
     ['15%','Todo el daño del equipo','Habilidad Outro de Verina (30 s)'],
     ['24%','Daño del equipo','Liberación de resonancia de Lynae (30 s)'] ] }
@@ -1781,6 +1796,14 @@ const STAGE_LX = {
 const byId = Object.fromEntries(ALL.map(c => [c.id, c]));
 const $ = s => document.querySelector(s);
 const app = $('#app');
+const MXD = window.WUWA_MATRIX || null;
+const MX_KEY = 'wuwa_stage_mode_v1', MX_CUR_KEY = 'wuwa_stage_matrix_v1', MX_STORE_KEY = 'wuwa_stage_matrix_saved_v1';
+const MX_TWICE = new Set(MXD ? MXD.twice.map(n => NAME_ID[n]).filter(Boolean) : []);
+const MX_CRISIS = MXD && MXD.crisis ? NAME_ID[MXD.crisis.name] || null : null;
+const MX_BOOST = Object.fromEntries(MXD ? MXD.boosted.map(b => [NAME_ID[b.name], b]).filter(x => x[0]) : []);
+let MX = (() => { try { return !!MXD && localStorage.getItem(MX_KEY) === 'matrix'; } catch(e){ return false; } })();
+const capOf = id => MX && (MX_TWICE.has(id) || id === MX_CRISIS) ? 2 : 1;
+const mxName = () => term('終焉マトリクス').replace(/\s*\([A-Za-z]+\)$/, '');
 let saved = loadSaved();
 const CUR_KEY = 'wuwa_stage_current_v1';
 const restored = (() => {
@@ -1790,15 +1813,29 @@ const restored = (() => {
 })();
 let teams = restored || clone(PRESETS[0].teams);
 let presetKey = restored ? 'c' : 'p0';
+function mxFix(t){
+  const n = {};
+  return t.map(row => { const seen = new Set(); return row.map(id => {
+    if(!id || seen.has(id) || (n[id] || 0) >= capOf(id)) return null;
+    seen.add(id); n[id] = (n[id] || 0) + 1; return id; }); });
+}
+function mxLoad(base, baseKey){
+  try { const t = JSON.parse(localStorage.getItem(MX_CUR_KEY));
+    if(Array.isArray(t) && t.length && t.every(r => Array.isArray(r) && r.length === 3 && r.every(x => x === null || byId[x]))) return { teams:mxFix(t), presetKey:'c' }; }
+  catch(e){}
+  return { teams:clone(base), presetKey:baseKey[0] === 's' ? 'c' : baseKey };
+}
+let mxOther = null;
+if(MX){ const m = mxLoad(teams, presetKey); mxOther = { teams, presetKey, team:0 }; teams = m.teams; presetKey = m.presetKey; }
 let curSig = JSON.stringify(teams);
 function saveCurrent(){
   const sig = JSON.stringify(teams); if(sig === curSig) return;
-  curSig = sig; try { localStorage.setItem(CUR_KEY, sig); } catch(e){}
+  curSig = sig; try { localStorage.setItem(MX ? MX_CUR_KEY : CUR_KEY, sig); } catch(e){}
 }
 setInterval(saveCurrent, 1500);
 addEventListener('pagehide', saveCurrent);
 let team = 0;
-const MAX_TEAMS = 10;
+const MAX_TEAMS = 20;
 let pick = null;
 let busy = false;
 let rv = 0;
@@ -1806,8 +1843,9 @@ const pf = { el:'all', all:false };
 const rf = { own:'all', role:'all', el:'all' };
 
 function clone(t){ return t.map(r => r.slice()); }
-function loadSaved(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch(e){ return []; } }
-function writeSaved(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); return true; } catch(e){ return false; } }
+function storeKey(){ return MX ? MX_STORE_KEY : STORE_KEY; }
+function loadSaved(){ try { return JSON.parse(localStorage.getItem(storeKey())) || []; } catch(e){ return []; } }
+function writeSaved(){ try { localStorage.setItem(storeKey(), JSON.stringify(saved)); return true; } catch(e){ return false; } }
 const elVar = c => c && c.el ? `var(${EL[c.el][1]})` : 'var(--el-none)';
 const elName = c => c && c.el ? term(EL[c.el][0]) : tx('属性未確認', 'Attribute unknown');
 const wpName = c => c.weapon ? term(c.weapon) : '';
@@ -2246,16 +2284,20 @@ function toast(msg){
   clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2200);
 }
 const keyOf = row => row.filter(Boolean).slice().sort().join(',');
-const noteOf = row => {
+const NOTE_MAIN = { 'aemeath,lynae,mornye':'aemeath', 'chisa,hiyuki,lucilla':'hiyuki', 'chisa,hiyuki,hoho':'hiyuki', 'hiyuki,hoho,lynae':'hiyuki',
+  'iuno,rover_aero,shorekeeper':'iuno', 'anna,lily,luchelle':'anna', 'encore,sanhua,verina':'encore', 'aemeath,lynae,shorekeeper':'aemeath',
+  'iuno,rover_aero,verina':'iuno', 'baizhi,hiyuki,sanhua':'hiyuki', 'lynae,sanhua,verina':'lynae' };
+const noteRaw = row => {
   const k = keyOf(row);
   if(!row.every(Boolean)) return null;
-  if(NOTES[k]){
+  if(NOTES[k] && NOTE_MAIN[k] === row[0]){
     if(EN() && NOTES_EN[k]) return Object.assign({title:'', big:[]}, NOTES_EN[k], STAGE_EN[k]);
     if(LX()) return NOTES_LX[LANG] && NOTES_LX[LANG][k] ? Object.assign({title:'', big:[]}, NOTES_LX[LANG][k], STAGE_LX[LANG][k]) : HAS_WD ? genNote(row) : null;
     return Object.assign({title:'', big:[]}, NOTES[k], STAGE[k]);
   }
   return HAS_WD ? genNote(row) : null;
 };
+const noteOf = row => { const n = noteRaw(row); if(n) n.title = teamTitle(row); return n; };
 const pad2 = n => String(n).padStart(2,'0');
 const colorOf = id => id ? elVar(byId[id]) : 'var(--el-none)';
 const lacks = id => !!id && !byId[id].have;
@@ -2620,7 +2662,7 @@ function genNoteEn(row){
   const order = genOrderEn(row, R), first = order.slice(0, order.indexOf('.') + 1);
   const s1 = k ? `${k} ${plS(k, 'effect', 'effects')} from ${others.join(' and ')} ${plS(k, 'applies', 'apply')} to ${nm(m)}.` : `No effects from ${others.join(' and ')} apply to ${nm(m)}.`;
   return {
-    gen:true, title:`${nm(m)} team`, big:synBig(R),
+    gen:true, title:teamTitle(row), big:synBig(R),
     lead:s1 + (s1.length + first.length <= 100 ? ' ' + first : ''),
     aim:genAimEn(row),
     points:top.map(it => ({ h:strongHeadEn(it, R), d:strongBodyEn(it) })),
@@ -2766,7 +2808,7 @@ function genNoteLx(row){
     : { zh:`${O}的效果不作用于${M}。`, ko:`${O}의 효과는 ${M}에게 적용되지 않습니다.`, es:`Ningún efecto de ${O} se aplica a ${M}.` }[LANG];
   const lim = { zh:58, ko:70, es:110 }[LANG];
   return {
-    gen:true, title:teamOf(m), big:synBig(R),
+    gen:true, title:teamTitle(row), big:synBig(R),
     lead:s1 + (s1.length + first.length <= lim ? SP() + first : ''),
     aim:genAimLx(row),
     points:top.map(it => ({ h:strongHeadLx(it, R), d:strongBodyLx(it) })),
@@ -2780,7 +2822,7 @@ function genNoteJa(row){
   const order = genOrder(row, R), first = order.slice(0, order.indexOf('。') + 1);
   const s1 = k ? `${joinTo(others)}から、${nm(m)}に${k}つの効果が乗る編成です。` : `${joinTo(others)}の効果は、${nm(m)}に乗りません。`;
   return {
-    gen:true, title:`${nm(m)}の編成`, big:synBig(R),
+    gen:true, title:teamTitle(row), big:synBig(R),
     lead:s1 + (s1.length + first.length <= 58 ? first : ''),
     aim:genAim(row),
     points:top.map(it => ({ h:strongHead(it, R), d:strongBody(it) })),
@@ -2789,6 +2831,33 @@ function genNoteJa(row){
 }
 const countText = c => `${c.on}つの効果が乗り、${c.off ? c.off + 'つが乗りません' : '乗らない効果はありません'}`;
 const teamOf = id => tx(`${nm(id)}の編成`, `${nm(id)} team`, { zh:`${nm(id)}的队伍`, ko:`${nm(id)}의 팀`, es:`Equipo de ${nm(id)}` });
+const MOD_KIND = { 結霜:'結霜効果', 斉爆:'斉爆効果', 風蝕:'風蝕効果', 騒光:'騒光効果', 電磁:'電磁効果', 虚滅:'虚滅効果' };
+const ANOM_KINDS = ['結霜効果','虚滅効果','風蝕効果','電磁効果','騒光効果','斉爆効果'];
+function titleKind(row){
+  const m = row[0], ids = row.filter(Boolean);
+  if(!HAS_WD || ids.length < 3 || !byId[m]) return '';
+  const w = wikiOf(row).find(t => t.modality && t.members && t.members[0] === byId[m].name);
+  if(w) return MOD_KIND[w.modality] || w.modality;
+  const anom = {}, atk = {};
+  const add = (o, k, v) => { o[k] = (o[k] || 0) + (isNaN(v) ? 1 : v); };
+  synergy(row).items.forEach(it => {
+    if(it.g === m || it.st === 'off' || !it.recv.includes(m)) return;
+    const k = it.e.kind, v = pctOf(it.value);
+    const a = ANOM_KINDS.find(x => k === x + 'ダメージ') || (k === '結霜効果を厳霜効果に強化' ? '結霜効果' : '');
+    if(a){ if(doesApply(m, a, ids)) add(anom, a, v); return; }
+    if(k === '異常効果の上限'){ (it.hit && it.hit.length ? it.hit : it.e.targets || []).filter(x => doesApply(m, x, ids)).forEach(x => add(anom, x, v)); return; }
+    const t = ATK_TYPES.find(x => k === x + 'ダメージ');
+    if(t && gate(it.g, it.e, m, ids).st === 'on') add(atk, t, v);
+  });
+  const top = o => Object.keys(o).sort((x, y) => o[y] - o[x])[0];
+  return top(anom) || top(atk) || '';
+}
+function teamTitle(row){
+  const m = row[0]; if(!m) return '';
+  const k = titleKind(row); if(!k) return teamOf(m);
+  const M = nm(m), K = term(k);
+  return tx(`${M}の${k}`, `${M}${/s$/.test(M) ? "'" : "'s"} ${K}`, { zh:`${M}的${K}`, ko:`${M}의 ${K}`, es:`${K} de ${M}` });
+}
 const teamNo = n => tx(`編成${n}`, `Team ${n}`, { zh:`队伍${n}`, ko:`팀 ${n}`, es:`Equipo ${n}` });
 function titleHTML(row){
   const n = noteOf(row), ids = row.filter(Boolean), w = HAS_WD ? wikiOf(row) : [];
@@ -2880,16 +2949,25 @@ function landFx(s){
 }
 
 let dockSig = '';
+function dockShow(d){
+  const on = d.querySelector('.dchip.on'); if(!on || d.scrollWidth <= d.clientWidth) return;
+  const l = on.offsetLeft - 24, r = on.offsetLeft + on.offsetWidth + 160 - d.clientWidth;
+  if(l < d.scrollLeft) d.scrollLeft = l; else if(r > d.scrollLeft) d.scrollLeft = r;
+}
 function renderDock(){
   const d = $('#aDock'), sig = teams.map(r => r[0] || '-').join(',');
   if(sig === dockSig && d.firstChild){
     d.querySelectorAll('.dchip[data-k]').forEach(b => b.classList.toggle('on', +b.dataset.k === team));
+    dockShow(d);
     return;
   }
   dockSig = sig;
   d.innerHTML = teams.map((r,i) => `<button class="dchip${i===team?' on':''}" data-k="${i}" aria-label="${teamNo(i + 1)}"><span class="ic${r[0]?'':' none'}" style="${r[0] && IMG[r[0]] ? `background-image:url(${IMG[r[0]].icon})` : ''}"></span>${pad2(i+1)}<b>${r[0] ? nm(r[0]) : tx('空き', 'Empty')}</b></button>`).join('')
     + `<button class="dchip add" id="addRow" aria-label="${tx('編成を足す', 'Add team')}" title="${teams.length >= MAX_TEAMS ? tx(`編成は${MAX_TEAMS}まで作れます`, `Up to ${MAX_TEAMS} teams`, { zh:`最多可创建${MAX_TEAMS}个队伍`, ko:`팀은 ${MAX_TEAMS}개까지 만들 수 있습니다`, es:`Hasta ${MAX_TEAMS} equipos` }) : tx('編成を足す', 'Add team')}" ${teams.length >= MAX_TEAMS ? 'disabled' : ''}>＋</button>`;
   d.querySelectorAll('.dchip[data-k]').forEach(b => b.onclick = () => { if(+b.dataset.k !== team) showTeam(+b.dataset.k); });
+  if(!d.dataset.wheel){ d.dataset.wheel = '1';
+    d.addEventListener('wheel', e => { if(d.scrollWidth > d.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)){ d.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive:false }); }
+  requestAnimationFrame(() => dockShow(d));
   $('#addRow').onclick = () => { if(teams.length < MAX_TEAMS){ teams.push([null,null,null]); showTeam(teams.length - 1); } };
 }
 
@@ -2998,7 +3076,7 @@ function openSuggest(){
   SG = suggest(m);
   const u = usage(), cur = keyOf(row);
   const mem = (id, i) => {
-    const away = i === 0 ? [] : (u[id] || []).filter(r => r !== team);
+    const away = i === 0 || (u[id] || []).filter(r => r !== team).length < capOf(id) ? [] : (u[id] || []).filter(r => r !== team);
     return `<div class="sg-m"><i class="ic" style="--ec:${elVar(byId[id])};${IMG[id] ? `background-image:url(${IMG[id].icon})` : ''}"></i><span><b>${nm(id)}</b><small>${SLOT_LABELS[i]}${away.length ? `<br><i>${tx(`編成${away[0] + 1}から移す`, `From team ${away[0] + 1}`, { zh:`从队伍${away[0] + 1}移来`, ko:`팀 ${away[0] + 1}에서 이동`, es:`Desde el equipo ${away[0] + 1}` })}</i>` : ''}</small></span></div>`;
   };
   const card = (x, i) => {
@@ -3170,6 +3248,10 @@ function infoOf(id){
     ? (on.length ? `${pick.s === 0 ? `With ${N} as main DPS` : `Adding ${N}`}: ${on.join(', ')}${L.length > 3 ? ', and more' : ''}.` : `Adding ${N} brings no new effects.`)
     : (on.length ? `${N}を${pick.s === 0 ? 'メインにすると' : '入れると'}、${on.join('、')}${L.length > 3 ? 'など' : ''}が乗ります。` : `${N}を入れても、新しく乗る効果はありません。`);
   if(g.lost.length) t += tx(`${fxLabel(g.lost[0], g.W)}は乗りません（${g.lost[0].why}）。`, ` ${fxLabel(g.lost[0], g.W)} is inactive (${g.lost[0].why}).`, { zh:`${fxLabel(g.lost[0], g.W)}不生效（${g.lost[0].why}）。`, ko:` ${fxLabel(g.lost[0], g.W)}: 적용되지 않습니다(${g.lost[0].why}).`, es:` ${fxLabel(g.lost[0], g.W)}: no se aplica (${g.lost[0].why}).` });
+  if(MX && capOf(id) > 1){ const n = (usage()[id] || []).length;
+    t += tx(`2つの編成まで入れられます（いま${n}つ）。`, ` Can join up to two teams (now in ${n}).`, { zh:`最多可加入2个队伍（现在${n}个）。`, ko:` 최대 2개 팀에 넣을 수 있습니다(현재 ${n}개).`, es:` Puede estar hasta en dos equipos (ahora en ${n}).` }); }
+  if(MX && MX_BOOST[id]) t += tx(`${mxName()}で最終ダメージが${MX_BOOST[id].final_dmg}%上がります。`, ` Final DMG +${MX_BOOST[id].final_dmg}% in ${mxName()}.`,
+    { zh:`在${mxName()}中最终伤害提高${MX_BOOST[id].final_dmg}%。`, ko:` ${mxName()}에서 최종 피해가 ${MX_BOOST[id].final_dmg}% 오릅니다.`, es:` Daño final +${MX_BOOST[id].final_dmg} % en ${mxName()}.` });
   return t;
 }
 let HAND_ROWS = 2;
@@ -3193,11 +3275,13 @@ function renderHandHead(){
   const ab = $('#hChips').querySelector('[data-all]'); if(ab) ab.onclick = () => { pf.all = !pf.all; renderHandHead(); dealHand(true); };
   $('#hClear').disabled = !teams[team][pick.s];
 }
+const mxMarks = id => !MX ? '' : (capOf(id) > 1 ? `<span class="u mx2">${tx('2回', '×2', { zh:'2次', ko:'2회', es:'×2' })}</span>` : '')
+  + (MX_BOOST[id] ? `<span class="u bst">${tx('強化', 'Buff', { zh:'强化', ko:'강화', es:'Mejora' })}</span>` : '');
 function cardHTML(id){
   const c = byId[id], row = teams[team], s = pick.s, u = usage(), used = u[id] || [];
   const others = row.filter((x,i) => x && i !== s);
   const label = row[s] === id ? tx('この枠', 'This slot') : used.length ? tx('編成' + used.map(x => x+1).join('・'), 'Team ' + used.map(x => x+1).join('·'), { zh:'队伍' + used.map(x => x+1).join('・'), ko:'팀 ' + used.map(x => x+1).join('·'), es:'Equipo ' + used.map(x => x+1).join('·') }) : lacks(id) ? NOT_OWNED() : '';
-  return `<div class="hp ph" data-c="${id}" data-z="1.35" data-fy=".36"></div>${gainHTML(id)}<div class="hs"><b>${nm(id)}</b><span class="col">${mateOf(id) ? `<span class="u mt">${tx('相性◎', '◎')}</span>` : ''}${label ? `<span class="u${row[s]===id?' cur':''}">${label}</span>` : ''}</span></div>`;
+  return `<div class="hp ph" data-c="${id}" data-z="1.35" data-fy=".36"></div>${gainHTML(id)}<div class="hs"><b>${nm(id)}</b><span class="col">${mateOf(id) ? `<span class="u mt">${tx('相性◎', '◎')}</span>` : ''}${label ? `<span class="u${row[s]===id?' cur':''}">${label}</span>` : ''}${mxMarks(id)}</span></div>`;
 }
 function dealHand(quick){
   const box = $('#hCards');
@@ -3287,10 +3371,21 @@ async function pickChar(id){
   busy = false;
 }
 function place(id, at){
+  if(MX) return placeMx(id, at);
   let from = null;
   teams.forEach((row,r) => row.forEach((x,s) => { if(x === id) from = {r,s}; }));
   if(from){ const t = teams[at.r][at.s]; teams[at.r][at.s] = teams[from.r][from.s]; teams[from.r][from.s] = t; }
   else teams[at.r][at.s] = id;
+}
+function placeMx(id, at){
+  const row = teams[at.r], inRow = row.indexOf(id);
+  if(inRow >= 0){ const t = row[at.s]; row[at.s] = id; row[inRow] = t; return; }
+  const used = usage()[id] || [];
+  if(used.length < capOf(id)){ row[at.s] = id; return; }
+  let from = null;
+  teams.forEach((r0,r) => r0.forEach((x,s) => { if(x === id && r !== at.r) from = {r,s}; }));
+  const t = row[at.s]; row[at.s] = id;
+  teams[from.r][from.s] = t && !teams[from.r].includes(t) ? t : null;
 }
 $('#aSub1').onclick = () => openHand(1);
 $('#aSub2').onclick = () => openHand(2);
@@ -3361,7 +3456,7 @@ function setLang(l){
   LANG = l; try { localStorage.setItem(LANG_KEY, l); } catch(e){}
   try { const u = new URL(location.href); if(u.searchParams.has('lang')){ u.searchParams.set('lang', l); history.replaceState(history.state, '', u.href); } } catch(e){}
   const noteOn = $('#npanel').classList.contains('on'), sgOn = noteOn && $('#npanel').dataset.mode === 'sg';
-  applyStatic(); renderLang(); renderPresets(); closeHand(); dockSig = '';
+  applyStatic(); applyMode(); renderLang(); renderPresets(); closeHand(); dockSig = '';
   if(app.classList.contains('roster')) renderRoster();
   if($('#detail').classList.contains('on') && $('#dbox').dataset.id) openDetail($('#dbox').dataset.id);
   else if($('#detail').classList.contains('on') && $('#dbox').dataset.about) openAbout();
@@ -3391,7 +3486,7 @@ $('#delSaved').onclick = () => {
 };
 $('#copyBtn').onclick = async () => {
   closeMenu();
-  const text = teams.map((row,r) => tx(`編成${r+1} `, `Team ${r+1}: `, { zh:`队伍${r+1} `, ko:`팀 ${r+1}: `, es:`Equipo ${r+1}: ` }) + row.map((id,s) => `${SLOT_LABELS[s]} ${id ? nm(id) : tx('空き', 'Empty')}`).join(tx('／', ' / '))).join('\n');
+  const text = (MX ? `[${mxName()}]\n` : '') + teams.map((row,r) => tx(`編成${r+1} `, `Team ${r+1}: `, { zh:`队伍${r+1} `, ko:`팀 ${r+1}: `, es:`Equipo ${r+1}: ` }) + row.map((id,s) => `${SLOT_LABELS[s]} ${id ? nm(id) : tx('空き', 'Empty')}`).join(tx('／', ' / '))).join('\n');
   try { await navigator.clipboard.writeText(text); toast(tx('編成をテキストでコピーしました', 'Copied teams as text')); }
   catch(e){ toast(tx('コピーできませんでした', "Couldn't copy")); }
 };
@@ -3513,12 +3608,10 @@ function openAbout(){
     <button class="dclose" id="dclose" aria-label="${tx('閉じる', 'Close')}"><svg width="16" height="16"><use href="#i-close"/></svg></button>
     <div class="dbody about">
       <h2 class="dname">${tx('このツールについて', 'About this tool')}</h2>
-      <p>${tx('このツールは、鳴潮のファンが個人で作った非公式のツールです。KURO GAMESとは関係がありません。', 'This is an unofficial tool made by a Wuthering Waves fan. It is not affiliated with KURO GAMES.')}</p>
+      <p>${tx('このツールは、鳴潮のファンが個人で作った非公式のツールです。KURO GAMESとは関係がありません。', 'This is an unofficial tool made by a Wuthering Waves fan. It is not affiliated with KURO GAMES.')}${sentSep()}${tx('鳴潮のキャラクター、名称、画像の権利は、KURO GAMESに帰属します。', 'Wuthering Waves characters, names, and images belong to KURO GAMES.')}</p>
       <p class="betaabout">${tx('このツールはベータ版で、制作者は画面、機能、データを予告なく変えることがあります。制作者は鳴潮Wikiの数値をもとに効果を計算しているので、画面の数字がゲームの中の数値と違うことがあります。更新のあとに、登録した手持ちや保存した編成を入れ直していただく場合があります。', 'This tool is in beta, and the author may change its screens, features, and data without notice. The author calculates effects from wiki values, so the numbers on screen may differ from those in the game. After an update, you may need to enter your roster or saved teams again.')}</p>
-      <p>${tx('鳴潮のキャラクター、名称、画像の権利は、KURO GAMESに帰属します。', 'Wuthering Waves characters, names, and images belong to KURO GAMES.')}</p>
       <p>${tx('性能のデータは、2026年12月時点の鳴潮Wiki（wikiwiki.jp/w-w）の情報をもとに、制作者が要約したものです。誤りを含むことがあります。', 'The kit data is summarized by the author from the Japanese Wuthering Waves wiki (wikiwiki.jp/w-w), a fan wiki, as of December 2026, and may contain errors.')}</p>
-      <p>${tx('登録した手持ち、保存した編成、演出の設定は、このブラウザの中にだけ保存し、どこにも送りません。このツールは、文字の形（フォント）をGoogle Fontsから読み込みます。', 'Your roster, saved teams, and motion setting are stored only in this browser and are never sent anywhere. Fonts are loaded from Google Fonts.')}</p>
-      <p>${tx('このツールは、使う人の数を知るために、Googleアナリティクスを使っています。Googleアナリティクスは、Cookieを使って、開いたページ、ブラウザと端末の種類、おおよその地域をGoogleに送ります。登録した手持ちと編成は送りません。広告のためのCookieは使わず、欧州経済領域（EEA）、イギリス、スイスからのアクセスでは、Cookieを使いません。Googleがこのデータをどう扱うかは、<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Googleの説明</a>にあります。', 'To learn how many people use it, this tool uses Google Analytics. Google Analytics uses cookies to send Google the pages you open, your browser and device type, and your approximate region. Your roster and teams are not sent. No advertising cookies are used, and visits from the EEA, the UK, and Switzerland use no cookies. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses this data</a>.')}</p>
+      <p class="fine">${tx('登録した手持ち、保存した編成、演出の設定は、このブラウザの中にだけ保存し、どこにも送りません。このツールは、文字の形（フォント）をGoogle Fontsから読み込みます。', 'Your roster, saved teams, and motion setting are stored only in this browser and are never sent anywhere. Fonts are loaded from Google Fonts.')}${sentSep()}${tx('このツールは、使う人の数を知るために、Googleアナリティクスを使っています。Googleアナリティクスは、Cookieを使って、開いたページ、端末の種類、おおよその地域をGoogleに送ります。広告のためのCookieは使わず、欧州経済領域（EEA）、イギリス、スイスではCookieを使いません（<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Googleの説明</a>）。', 'To count users, this tool uses Google Analytics, which uses cookies to send Google the pages you open, your device type, and your approximate region. No advertising cookies are used, and no cookies at all in the EEA, the UK, or Switzerland (<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses this data</a>).')}</p>
       <p>${tx('感想や誤りの連絡は、Xの<a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a>までお寄せください。<a href="https://x.com/hashtag/%E9%B3%B4%E6%BD%AE%E7%B7%A8%E6%88%90%E8%88%9E%E5%8F%B0" target="_blank" rel="noopener">#鳴潮編成舞台</a>を付けてポストしてもらえたら、見に行きます。', 'For feedback or corrections, please contact <a href="https://x.com/coffee_echo_ww" target="_blank" rel="noopener">@coffee_echo_ww</a> on X. Post with <a href="https://x.com/hashtag/WuWaTeamStage" target="_blank" rel="noopener">#WuWaTeamStage</a> and I\'ll come check it out.')}</p>
       <p class="bye">${tx('それでは、良い旅を。', 'Journey well.')}</p>
       <p class="src">${verL()}</p>
@@ -3526,7 +3619,44 @@ function openAbout(){
   $('#dclose').onclick = closeDetail;
   $('#detail').classList.add('on'); $('#scrim').classList.add('on');
 }
+const sentSep = () => (LANG === 'ja' || LANG === 'zh') ? '' : ' ';
 $('#aboutBtn').onclick = openAbout;
+function applyMode(){
+  app.classList.toggle('mx', MX);
+  const b = $('#mxBtn'); b.hidden = !MXD; b.setAttribute('aria-pressed', String(MX)); b.textContent = mxName();
+  b.title = MX ? tx('通常モードに戻す', 'Back to normal mode', { zh:'切换回普通模式', ko:'일반 모드로 돌아가기', es:'Volver al modo normal' })
+               : tx(`${mxName()}モードにする`, `Switch to ${mxName()} mode`, { zh:`切换到${mxName()}模式`, ko:`${mxName()} 모드로 전환`, es:`Cambiar al modo ${mxName()}` });
+  $('#mmx').hidden = !MXD;
+  $('#mmxL').textContent = tx('モード', 'Mode', { zh:'模式', ko:'모드', es:'Modo' });
+  $('#mmx').setAttribute('aria-label', $('#mmxL').textContent);
+  const [off, on] = $('#mmx').querySelectorAll('button');
+  off.textContent = tx('通常', 'Normal', { zh:'普通', ko:'일반', es:'Normal' }); on.textContent = mxName();
+  off.setAttribute('aria-pressed', String(!MX)); on.setAttribute('aria-pressed', String(MX));
+  $('#mxTag').textContent = mxName();
+}
+function setMode(on){
+  if(on === MX || !MXD || busy) return;
+  saveCurrent(); closeHand(); closeNote(); closeMenu(); closeTMenu();
+  const keep = { teams, presetKey, team };
+  MX = on;
+  try { localStorage.setItem(MX_KEY, on ? 'matrix' : 'normal'); } catch(e){}
+  saved = loadSaved();
+  if(mxOther){ teams = mxOther.teams; presetKey = mxOther.presetKey; team = mxOther.team; }
+  else { const m = mxLoad(keep.teams, keep.presetKey); teams = m.teams; presetKey = m.presetKey; team = 0; }
+  mxOther = keep;
+  curSig = JSON.stringify(teams);
+  if(team >= teams.length) team = 0;
+  applyMode(); renderPresets(); dockSig = '';
+  if(app.classList.contains('roster')) renderRoster(); else showTeam(team);
+  toast(on ? tx(`${mxName()}モードにしました。2回出撃できる共鳴者とクライシス担当は、2つの編成に入れられます。通常の編成はそのまま残ります。`,
+      `${mxName()} mode on. Resonators that can deploy twice and the crisis Resonator can join two teams. Your normal teams are kept.`,
+      { zh:`已切换到${mxName()}模式。可出战2次的共鸣者和危机角色可加入2个队伍。普通模式的队伍会保留。`, ko:`${mxName()} 모드로 바꿨습니다. 2회 출격할 수 있는 공명자와 위기 담당은 2개 팀에 넣을 수 있습니다. 일반 팀은 그대로 남습니다.`,
+        es:`Modo ${mxName()} activado. Los Resonadores que salen dos veces y el de crisis pueden estar en dos equipos. Tus equipos normales se conservan.` })
+    : tx(`通常モードに戻しました。${mxName()}の編成はそのまま残ります。`, `Back to normal mode. Your ${mxName()} teams are kept.`,
+      { zh:`已切换回普通模式。${mxName()}的队伍会保留。`, ko:`일반 모드로 돌아왔습니다. ${mxName()} 팀은 그대로 남습니다.`, es:`Modo normal. Tus equipos de ${mxName()} se conservan.` }));
+}
+$('#mxBtn').onclick = () => setMode(!MX);
+document.querySelectorAll('[data-mx]').forEach(b => b.onclick = () => setMode(b.dataset.mx === 'on'));
 
 const SHOT_W = 1200, SHOT_H = 675;
 const CJK_FONT = () => ({ zh:"'Noto Sans SC', ", ko:"'Noto Sans KR', " }[LANG] || '');
@@ -3567,22 +3697,30 @@ function drawCover(ctx, im, x, y, w, h, m, faceAt){
   ctx.drawImage(im, dx, dy, dw, dh);
 }
 function rrect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
-function shotCanvas(){
-  const cv = document.createElement('canvas'); cv.width = SHOT_W * 2; cv.height = SHOT_H * 2;
+function shotCanvas(h){
+  h = h || SHOT_H;
+  const cv = document.createElement('canvas'); cv.width = SHOT_W * 2; cv.height = h * 2;
   const ctx = cv.getContext('2d'); ctx.scale(2, 2); ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#0a0e15'; ctx.fillRect(0, 0, SHOT_W, SHOT_H);
+  ctx.fillStyle = '#0a0e15'; ctx.fillRect(0, 0, SHOT_W, h);
   return [cv, ctx];
 }
-function shotFooter(ctx, left, x, short){
+function mxPill(ctx, x, y){
+  if(!MX) return;
+  const t = mxName(); ctx.font = `700 13px ${F_BODY}`; const w = ctx.measureText(t).width + 22;
+  ctx.fillStyle = '#c9364f'; rrect(ctx, x, y - 16, w, 23, 11.5); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.fillText(t, x + 11, y);
+}
+function shotFooter(ctx, left, x, short, h){
+  const fy = (h || SHOT_H) - 23;
   ctx.fillStyle = '#6c7580'; ctx.font = `500 13px ${F_BODY}`; ctx.textAlign = 'left';
   const right = tx('ベータ版・非公式のファンツール　出典：鳴潮Wiki', 'Beta · Unofficial fan-made tool · Source: wikiwiki.jp/w-w');
   const x0 = x || 520, maxW = SHOT_W - 30 - ctx.measureText(right).width - 24 - x0;
   let t = left;
   if(short && ctx.measureText(t).width > maxW) t = short;
   if(ctx.measureText(t).width > maxW){ while(t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1); t = t.trimEnd() + '…'; }
-  ctx.fillText(t, x0, 652);
+  ctx.fillText(t, x0, fy);
   ctx.textAlign = 'right';
-  ctx.fillText(right, SHOT_W - 30, 652);
+  ctx.fillText(right, SHOT_W - 30, fy);
   ctx.textAlign = 'left';
 }
 async function teamShot(k, withImg){
@@ -3605,7 +3743,8 @@ async function teamShot(k, withImg){
   ctx.font = `700 15px ${F_BODY}`; const tw = ctx.measureText(tag).width;
   ctx.fillStyle = col; ctx.fillRect(30, 614, tw + 24, 30); ctx.fillStyle = '#0b1220'; ctx.fillText(tag, 42, 635);
   const X = 520, W = SHOT_W - X - 30;
-  ctx.fillStyle = col; ctx.font = `700 16px ${F_NUM}`; ctx.letterSpacing = '5px'; ctx.fillText(`TEAM ${pad2(k + 1)}`, X, 58); ctx.letterSpacing = '0px';
+  ctx.fillStyle = col; ctx.font = `700 16px ${F_NUM}`; ctx.letterSpacing = '5px'; ctx.fillText(`TEAM ${pad2(k + 1)}`, X, 58);
+  const teamW = ctx.measureText(`TEAM ${pad2(k + 1)}`).width; ctx.letterSpacing = '0px'; mxPill(ctx, X + teamW + 14, 58);
   const title = n ? n.title : teamOf(m);
   ctx.fillStyle = '#f4f6f8'; ctx.font = `700 36px ${F_BODY}`; ctx.fillText(fitText(ctx, title, W), X, 102);
   const lead = n ? (n.gen ? n.lead : n.aim) : (ids.length < 3 ? tx('あと1人入れると、乗る効果を計算します。', 'Add one more to calculate the effects.') : '');
@@ -3656,34 +3795,65 @@ async function teamShot(k, withImg){
 }
 async function allShot(withImg){
   try { await document.fonts.ready; } catch(e){}
-  const [cv, ctx] = shotCanvas();
-  const ims = {};
-  if(withImg) await Promise.all(uniq(teams.flat().filter(Boolean)).map(async id => { ims[id] = IMG[id] ? await loadImg(IMG[id].icon) : null; }));
-  ctx.fillStyle = '#f4f6f8'; ctx.font = `700 34px ${F_BODY}`; ctx.fillText(tx('編成一覧', 'Team lineup'), 40, 66);
-  ctx.fillStyle = '#8a939c'; ctx.font = `500 14px ${F_BODY}`; ctx.fillText(tx(`${teams.length}つの編成`, `${teams.length} teams`, { zh:`${teams.length}个队伍`, ko:`팀 ${teams.length}개`, es:`${teams.length} equipos` }), 44, 92);
-  const top = 112, rh = Math.min(104, (626 - top) / teams.length), d = Math.min(64, rh - 22);
+  const n = teams.length, rows = Math.ceil(n / 5), one = rows === 1;
+  const y0 = 78, gap = 14, rowH = 260, H = rows <= 2 ? SHOT_H : y0 + rows * rowH + (rows - 1) * gap + 63;
+  const [cv, ctx] = shotCanvas(H);
+  const mainOf = row => row[0] || row.find(Boolean);
+  const art = {}, hero = {};
+  if(withImg){
+    await Promise.all(uniq(teams.flat().filter(Boolean)).map(async id => { art[id] = IMG[id] ? await loadImg(IMG[id].art) : null; }));
+    await Promise.all(uniq(teams.map(mainOf).filter(Boolean)).map(async id => { hero[id] = !IMG[id] ? null : (one && IMG[id].hd && await loadImg(IMG[id].hd)) || art[id]; }));
+  }
+  const t = tx('編成一覧', 'Team lineup'), cnt = tx(`${n}つの編成`, `${n} teams`, { zh:`${n}个队伍`, ko:`팀 ${n}개`, es:`${n} equipos` });
+  ctx.fillStyle = '#f4f6f8'; ctx.font = `700 30px ${F_BODY}`; ctx.fillText(t, 40, 56);
+  const tw = ctx.measureText(t).width;
+  ctx.fillStyle = '#8a939c'; ctx.font = `500 14px ${F_BODY}`; ctx.fillText(cnt, 40 + tw + 14, 54);
+  mxPill(ctx, 40 + tw + 14 + ctx.measureText(cnt).width + 14, 54);
+  const cols = one ? Math.max(n, 4) : 5, gw = SHOT_W - 80;
+  const cw = (gw - gap * (cols - 1)) / cols, ch = one ? 612 - y0 : rows <= 2 ? (612 - y0 - gap) / 2 : rowH;
+  const x0 = 40 + (one ? (gw - (n * cw + (n - 1) * gap)) / 2 : 0);
+  const colOf = id => id ? cssCol(colorOf(id)) : '#4b535c', nameOf = id => id ? nm(id) : tx('空き', 'Empty');
+  const fade = (x, y, w, h, from, a) => { const g = ctx.createLinearGradient(0, y + h * from, 0, y + h); g.addColorStop(0, 'rgba(10,14,21,0)'); g.addColorStop(1, `rgba(10,14,21,${a})`); ctx.fillStyle = g; ctx.fillRect(x, y, w, h); };
+  const tile = (id, x, y, w, h) => {
+    const cl = colOf(id);
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    ctx.fillStyle = id ? cl : '#2a303a'; ctx.globalAlpha = id ? .25 : 1; ctx.fillRect(x, y, w, h); ctx.globalAlpha = 1;
+    if(id && art[id]) drawCover(ctx, art[id], x, y, w, h, IMG[id], .36);
+    fade(x, y, w, h, .5, .92);
+    ctx.fillStyle = '#eef1f4'; ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 6;
+    ctx.fillText(fitName(ctx, nameOf(id), w - 12, 700, one ? 13 : 10.5), x + 6, y + h - 8); ctx.shadowBlur = 0;
+    ctx.fillStyle = cl; ctx.fillRect(x, y + h - 3, w, 3);
+    ctx.restore();
+  };
   teams.forEach((row, k) => {
-    const y = top + k * rh, col = cssCol(colorOf(row[0]));
-    ctx.fillStyle = 'rgba(241,241,236,.045)'; rrect(ctx, 30, y + 4, SHOT_W - 60, rh - 8, 6); ctx.fill();
-    ctx.fillStyle = col; ctx.fillRect(30, y + 4, 6, rh - 8);
-    ctx.fillStyle = col; ctx.font = `700 15px ${F_NUM}`; ctx.letterSpacing = '4px'; ctx.fillText(`TEAM ${pad2(k + 1)}`, 54, y + rh / 2 + 5); ctx.letterSpacing = '0px';
-    row.forEach((id, s) => {
-      const x = 170 + s * 200, cy = y + rh / 2;
-      ctx.save(); ctx.beginPath(); ctx.arc(x + d / 2, cy, d / 2, 0, Math.PI * 2); ctx.closePath();
-      ctx.fillStyle = id ? cssCol(colorOf(id)) : '#2a303a'; ctx.globalAlpha = id ? .35 : 1; ctx.fill(); ctx.globalAlpha = 1; ctx.clip();
-      if(id && ims[id]) ctx.drawImage(ims[id], x, cy - d / 2, d, d);
-      ctx.restore();
-      ctx.strokeStyle = id ? cssCol(colorOf(id)) : '#4b535c'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x + d / 2, cy, d / 2, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = '#8a939c'; ctx.font = `500 11px ${F_BODY}`; ctx.fillText(SLOT_LABELS[s], x + d + 10, cy - 8);
-      ctx.fillStyle = '#f1f1ec'; ctx.fillText(fitName(ctx, id ? nm(id) : tx('空き', 'Empty'), 200 - d - 18, 700, 16), x + d + 10, cy + 13);
-    });
-    const n = noteOf(row), ids = row.filter(Boolean);
-    const title = n ? n.title : ids.length ? teamOf(row[0] || ids[0]) : tx('空いている編成', 'Empty team');
-    const big = n ? n.big : (ids.length === 3 && HAS_WD ? synBig(synergy(row)) : []);
-    ctx.fillStyle = '#f4f6f8'; ctx.font = `700 18px ${F_BODY}`; ctx.fillText(fitText(ctx, title, 1150 - 790), 790, y + rh / 2 - (big && big.length ? 4 : -6));
-    if(big && big.length){ ctx.fillStyle = col; ctx.font = `700 14px ${F_BODY}`; ctx.fillText(fitText(ctx, `${big[0][0]}　${big[0][1]}`, 1150 - 790), 790, y + rh / 2 + 18); }
+    const x = x0 + (k % cols) * (cw + gap), y = y0 + Math.floor(k / cols) * (ch + gap), m = mainOf(row), col = colOf(m);
+    const band = one ? 50 : 32, th = one ? 176 : 86, ah = ch - band - th - 3, tw2 = (cw - 3) / 2;
+    ctx.save(); rrect(ctx, x, y, cw, ch, 10); ctx.clip();
+    ctx.fillStyle = '#151a22'; ctx.fillRect(x, y, cw, ch);
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, cw, ah); ctx.clip();
+    if(m){ ctx.fillStyle = col; ctx.globalAlpha = .22; ctx.fillRect(x, y, cw, ah); ctx.globalAlpha = 1; }
+    if(m && hero[m]) drawCover(ctx, hero[m], x, y, cw, ah, IMG[m], one ? .3 : .38);
+    ctx.restore();
+    fade(x, y, cw, ah, .45, .9);
+    tile(row[1], x, y + ah + 3, tw2, th);
+    tile(row[2], x + tw2 + 3, y + ah + 3, tw2, th);
+    ctx.fillStyle = '#10151c'; ctx.fillRect(x, y + ch - band, cw, band);
+    ctx.fillStyle = col; ctx.fillRect(x, y, cw, 5);
+    ctx.restore();
+    ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 10;
+    ctx.fillStyle = col; ctx.font = `700 ${one ? 40 : 24}px ${F_NUM}`; ctx.fillText(pad2(k + 1), x + 12, y + (one ? 48 : 30));
+    const p = 12, W = cw - p * 2;
+    ctx.fillStyle = '#ffffff'; ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 8;
+    ctx.fillText(fitName(ctx, nameOf(m), W, 700, one ? 26 : 17), x + p, y + ah - (one ? 12 : 8)); ctx.shadowBlur = 0;
+    const nt = noteOf(row), ids = row.filter(Boolean), b = (nt ? nt.big : (ids.length === 3 && HAS_WD ? synBig(synergy(row)) : [])) || [];
+    if(b.length){
+      const by = y + ch - (one ? 16 : 10), ns = one ? 24 : 16;
+      ctx.fillStyle = col; ctx.font = `700 ${ns}px ${F_NUM}`; ctx.fillText(b[0][0], x + p, by);
+      const bw = ctx.measureText(b[0][0]).width; ctx.fillStyle = '#c9d0d7'; ctx.font = `500 ${one ? 12 : 10}px ${F_BODY}`;
+      ctx.fillText(fitText(ctx, b[0][1], W - bw - 7), x + p + bw + 7, by - Math.round(ns * .14));
+    }
   });
-  shotFooter(ctx, appName(), 44);
+  shotFooter(ctx, appName(), 44, undefined, H);
   return cv;
 }
 const toBlob = cv => new Promise((res, rej) => { try { cv.toBlob(b => b ? res(b) : rej(new Error('blob')), 'image/png'); } catch(e){ rej(e); } });
@@ -3725,6 +3895,23 @@ async function openShot(kind){
 }
 $('#shotAll').onclick = () => openShot('all');
 
+function mxDetail(id){
+  if(!MX) return '';
+  const b = MX_BOOST[id], out = [];
+  if(id === MX_CRISIS) out.push(tx(`${mxName()}のクライシス担当（Ver${MXD.crisis.ver}）なので、2つの編成に入れられます。`, `This is the ${mxName()} crisis Resonator (Ver ${MXD.crisis.ver}), so it can join two teams.`,
+    { zh:`是${mxName()}的危机角色（Ver${MXD.crisis.ver}），可加入2个队伍。`, ko:`${mxName()}의 위기 담당(Ver${MXD.crisis.ver})이므로 2개 팀에 넣을 수 있습니다.`, es:`Es el Resonador de crisis de ${mxName()} (Ver ${MXD.crisis.ver}), así que puede estar en dos equipos.` }));
+  else if(MX_TWICE.has(id)) out.push(tx(`${mxName()}では2回出撃できるので、2つの編成に入れられます。`, `In ${mxName()}, this Resonator can deploy twice, so it can join two teams.`,
+    { zh:`在${mxName()}中可出战2次，因此可加入2个队伍。`, ko:`${mxName()}에서는 2회 출격할 수 있어 2개 팀에 넣을 수 있습니다.`, es:`En ${mxName()} puede salir dos veces, así que puede estar en dos equipos.` }));
+  if(b){
+    const fin = tx('最終ダメージ', 'Final DMG', { zh:'最终伤害', ko:'최종 피해', es:'Daño final' });
+    out.push(tx(`${mxName()}（${MXD.cycle}）で、${fin}が${b.final_dmg}%上がります。`, `In ${mxName()}, ${fin} +${b.final_dmg}%.`,
+      { zh:`在${mxName()}中，${fin}提高${b.final_dmg}%。`, ko:`${mxName()}에서 ${fin}가 ${b.final_dmg}% 오릅니다.`, es:`En ${mxName()}, ${fin} +${b.final_dmg} %.` }));
+    if(b.team){ const k = kindL(b.team.kind);
+      out.push(tx(`共鳴解放を発動すると、チーム内の${k}も${b.team.value}%上がります（${b.team.sec}秒）。`, `After Resonance Liberation, the team's ${k} +${b.team.value}% (${b.team.sec}s).`,
+        { zh:`发动共鸣解放后，队伍内的${k}也提高${b.team.value}%（${b.team.sec}秒）。`, ko:`공명 해방을 발동하면 팀 내 ${k}도 ${b.team.value}% 오릅니다(${b.team.sec}초).`, es:`Tras la Liberación de resonancia, ${k} del equipo +${b.team.value} % (${b.team.sec} s).` })); }
+  }
+  return out.length ? `<p class="mxinfo">${out.join(sentSep())}</p>` : '';
+}
 function openDetail(id){
   const c = byId[id]; const im = IMG[id]; const u = usage();
   const mates = (c.mates||[]).filter(m => byId[m]);
@@ -3746,6 +3933,7 @@ function openDetail(id){
       <div class="dmeta">${elTag(c.el)}<span>${c.weapon ? wpName(c) : tx('武器種未確認', 'Weapon type unknown')}</span><span class="star${c.star}">${'★'.repeat(c.star)}</span>${c.ver?`<span>${tx('実装 Ver', 'Released in Ver')}${c.ver}</span>`:''}<span>${ROLE[c.role]}</span></div>
       <h2 class="dname">${N}</h2>
       <p class="dline">${(E && E.role_text) || (EN() && c.line_en) || (LX() && c.line_lx && c.line_lx[LANG]) || c.line || ''}</p>
+      ${mxDetail(id)}
       ${sec(tx('手持ちの登録', 'Your roster'), regHTML(c) + (inTeams ? `<p style="margin-top:6px;color:var(--muted);font-size:.84rem">${tx(`いま開いている編成では${inTeams}に入っています。`, `In the open plan, this Resonator is in ${inTeams}.`, { zh:`在当前打开的方案中，此共鸣者位于${inTeams}。`, ko:`지금 열린 안에서는 ${inTeams}에 들어 있습니다.`, es:`En el plan abierto, este Resonador está en ${inTeams}.` })}</p>` : ''))}
       ${sec(tx('戦闘スタイル', 'Combat style'), c.tags && c.tags.length ? `<div class="tagrow">${c.tags.map(t => `<span class="tag">${tagL(t)}</span>`).join('')}</div>` : '')}
       ${sec(tx('終奏スキル', 'Outro Skill'), c.outro ? `<p>${(E && E.outro) || c.outro}</p>` : '')}
@@ -3782,7 +3970,7 @@ document.addEventListener('keydown', e => {
   }
 });
 
-applyStatic(); renderLang();
+applyStatic(); applyMode(); renderLang();
 renderPresets();
 showTeam(0, 'switch');
 showBetaOnce();

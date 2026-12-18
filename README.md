@@ -24,7 +24,6 @@ https://coffee-echo-ww.github.io/wuwa-team-stage/
 - このツールはベータ版で、制作者は画面、機能、データを予告なく変えることがあります
 - 制作者は鳴潮Wikiの数値をもとに効果を計算しているので、画面の数字がゲームの中の数値と違うことがあります
 - 更新のあとに、登録した手持ちや保存した編成を入れ直していただく場合があります
-- ベータ版のあいだは、検索エンジンに載らないよう、ページに印（noindex）を入れています
 
 ## データと権利
 
@@ -68,7 +67,6 @@ An unofficial team-building tool made by a Wuthering Waves fan. It is not affili
 - This tool is in beta, and the author may change its screens, features, and data without notice
 - The author calculates effects from wiki values, so the numbers on screen may differ from those in the game
 - After an update, you may need to enter your roster or saved teams again
-- During the beta, the page asks search engines not to index it (noindex)
 
 ### Data and rights
 
