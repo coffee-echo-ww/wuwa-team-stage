@@ -117,12 +117,51 @@ select.pill option{background:#0b1220;color:var(--fg)}
 .A-name span{display:inline-block;margin:12px 8px 0 0;padding:3px 14px;background:var(--c);color:#0b0d11;font-weight:700;font-size:15px;text-shadow:none;transition:background-color .6s}
 .A-name span.st{background:#f4f6f8}
 .A-name span.st.wait{background:rgba(10,12,16,.82);color:#f4f6f8;box-shadow:inset 0 0 0 2px #f4f6f8}
+.A-name span.st.sup{background:var(--mx);color:#fff}
+.dsep{flex:none;width:1px;height:38px;margin:0 6px;background:var(--line-strong)}
+.dchip.sup{gap:8px;padding:0 14px 0 12px;background:#1d151a;box-shadow:inset 0 0 0 1.5px rgba(201,54,79,.8);color:#f1c9d0}
+.dchip.sup:hover{background:#2a1a21}
+.dchip.sup .sl{display:flex;flex-direction:column;align-items:flex-start;gap:1px;font-family:var(--f-body);font-size:10.5px;font-weight:700;line-height:1.15;color:#ff9aa9;white-space:nowrap}
+.dchip.sup .sl em{font-style:normal;font-family:var(--f-num);font-size:16px;color:#fff}
+.dchip.sup .si{display:flex}
+.dchip.sup .si i{width:30px;height:30px;margin-left:-7px;border-radius:50%;background:#2a303a center/cover;box-shadow:0 0 0 2px #1d151a}
+.dchip.sup .si i:first-child{margin-left:0}
+.dchip.sup .si i.none{background:#1d151a;box-shadow:inset 0 0 0 1.5px #56616c,0 0 0 2px #1d151a}
+.dchip.sp .ic{box-shadow:0 0 0 3px var(--mx)}
+.detail .box.sup{grid-template-columns:1fr;width:min(980px,100%)}
+.supb .supx{margin:6px 0 14px;font-size:.92rem;line-height:1.75;color:#d7dce1}
+.suprows{display:grid;gap:10px}
+.suprow{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center;padding:12px 16px;border-radius:6px;background:#141820;box-shadow:inset 3px 0 0 rgba(201,54,79,.45)}
+.suprow.on{background:#1d161b;box-shadow:inset 3px 0 0 var(--mx)}
+.suph b{display:block;margin-bottom:8px;font-size:15px;color:#ff9aa9}
+.suph label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+.suph select{max-width:100%;padding:6px 8px;border:1px solid var(--line-strong);border-radius:6px;background:#1c2028;color:#e6eaee;font:inherit;font-size:13px}
+.sslots{display:flex;gap:12px}
+.sslotw{position:relative}
+.sslot{position:relative;display:grid;place-items:center;width:92px;height:116px;padding:0;border:0;border-radius:6px;overflow:hidden;background:#1c2028;box-shadow:inset 0 0 0 1px var(--line-strong);color:#6b7580;cursor:pointer;font:inherit}
+.sslot .ph{position:absolute;inset:0}
+.sslot b{position:absolute;left:0;right:0;bottom:0;padding:16px 4px 5px;background:linear-gradient(rgba(6,9,15,0),rgba(6,9,15,.92));color:#fff;font-size:11.5px;line-height:1.25;text-align:center}
+.sslot .sw{font-size:28px;font-weight:300}
+.sslot.on{box-shadow:0 0 0 2px var(--mx),0 0 0 5px rgba(201,54,79,.3)}
+.sx{position:absolute;top:-7px;right:-7px;z-index:2;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:#2a303a;box-shadow:0 0 0 1px var(--line-strong);color:#e6eaee;font-size:14px;line-height:1;cursor:pointer}
+.sx:hover{background:var(--mx);color:#fff}
+.sgh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:20px 0 10px;font-size:14px;color:#e6eaee}
+.sgh span{font-size:12px;font-weight:400;color:var(--muted)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.scand{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 7px;border:0;border-radius:6px;background:#161a21;color:#e6eaee;cursor:pointer;font:inherit}
+.scand:hover{background:#222833}
+.scand b{font-size:11.5px;font-weight:600;line-height:1.25;text-align:center}
+.scand small{font-size:10.5px;line-height:1.2;text-align:center;color:var(--muted)}
+.scand small.s{font-weight:700;color:#ff9aa9}
+.scand.cur{box-shadow:inset 0 0 0 1.5px var(--mx)}
+.scand:disabled{opacity:.35;cursor:default}
 .A-mx{position:absolute;left:744px;top:26px;z-index:3;display:none;padding:3px 11px;border-radius:999px;background:var(--mx);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
 #app.mx.port .mbtn{box-shadow:inset 0 0 0 2px var(--mx)}
 .mxbtn{background:rgba(10,12,16,.8);color:#aab3bc;font-size:13px;padding:5px 14px;box-shadow:inset 0 0 0 1px var(--line-strong)}
 .mxbtn[aria-pressed="true"]{background:var(--mx);color:#fff;font-weight:700;box-shadow:none}
 .hcard .u.mx2{background:var(--mx);color:#fff;font-weight:700}
 .hcard .u.bst{background:#e8eef4;color:#10141a;font-weight:700}
+.hcard .u.sup{background:var(--mx);color:#fff;font-weight:700}
 .mxinfo{margin:6px 0 0;padding:8px 12px;border-radius:4px;background:rgba(201,54,79,.12);box-shadow:inset 3px 0 0 var(--mx);font-size:.86rem;line-height:1.7}
 .A-no{position:absolute;left:640px;top:30px;font-family:var(--f-num);font-weight:700;line-height:.8;overflow:hidden;padding-bottom:6px}
 .A-no small{display:block;font-size:16px;letter-spacing:.4em;color:var(--c);margin-bottom:10px;transition:color .6s}
@@ -432,6 +471,13 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 #app.port .dchip{flex:none;height:46px;font-size:15px;padding:0 12px 0 4px}
 #app.port .dchip .ic{width:38px;height:38px}
 #app.port .dchip.add{width:46px}
+#app.port .dchip.sup{padding:0 10px 0 9px;gap:6px}
+#app.port .dchip.sup .sl{font-size:9.5px}
+#app.port .dchip.sup .sl em{font-size:14px}
+#app.port .dchip.sup .si i{width:26px;height:26px}
+#app.port .suprow{grid-template-columns:1fr;gap:10px;padding:10px 12px}
+#app.port .sslots{gap:9px}
+#app.port .sslot{width:84px;height:106px}
 #app.port .npanel{left:0;width:auto;bottom:64px;padding:54px 16px 24px}
 #app.port .npanel h3{font-size:20px}
 #app.port .npanel .aim{font-size:14px}
@@ -543,13 +589,13 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 
 <script src="data/chars.js"></script>
 <script>
-const APP_VERSION = 'v0.36';
+const APP_VERSION = 'v0.38';
 const APP_NAME_JA = '鳴潮　編成舞台', APP_NAME_EN = 'Wuthering Waves Team Stage';
 const APP_NAME_LX = { zh:'鸣潮　配队舞台', ko:'명조 팀 스테이지', es:'Escenario de equipos de Wuthering Waves' };
 const appName = () => tx(APP_NAME_JA, APP_NAME_EN, APP_NAME_LX);
 const verL = () => tx(`${APP_NAME_JA} ${APP_VERSION}（ベータ版）　${UPDATED}更新`, `${APP_NAME_EN} ${APP_VERSION} (beta), updated ${UPDATED}`,
   { zh:`${APP_NAME_LX.zh} ${APP_VERSION}（测试版）　${UPDATED}更新`, ko:`${APP_NAME_LX.ko} ${APP_VERSION} (베타) ${UPDATED} 업데이트`, es:`${APP_NAME_LX.es} ${APP_VERSION} (beta), actualizado el ${UPDATED}` });
-const UPDATED = '2026/12/17';
+const UPDATED = '2026/12/23';
 
 const LANGS = [{k:'ja', label:'日本語'}, {k:'en', label:'English'}, {k:'zh', label:'简体中文'}, {k:'ko', label:'한국어'}, {k:'es', label:'Español'}];
 const LANG_KEY = 'wuwa_stage_lang';
@@ -747,7 +793,7 @@ const I18N = {
   'このブラウザではコピーできませんでした。「画像を保存」を使ってください':['此浏览器无法复制。请使用“保存图片”','이 브라우저에서는 복사할 수 없습니다. "이미지 저장"을 사용해 주세요','No se pudo copiar aquí. Usa «Guardar imagen»']
 };
 const TERMS = window.WUWA_TERMS || {};
-const TERM_EN_EXTRA = { 震撃協和:'Tune Rupture', 密集協和:'Tune Strain', 音骸スキル:'Echo Skill', 異常効果:'Negative Status',
+const TERM_EN_EXTRA = { 震撃協和:'Tune Rupture', 密集協和:'Tune Strain', 恒定協和:'Tune Concord', 音骸スキル:'Echo Skill', 異常効果:'Negative Status',
   同奏:'Unison', 同奏増幅:'Unison Boon', ハック:'Hack', 斉爆:'Fusion Burst', 結霜:'Glacio Chafe', 音骸:'Echo', 電磁:'Electro Flare' };
 const termEn = ja => TERM_EN_EXTRA[ja] || (TERMS[ja] && TERMS[ja].en) || ja;
 const anomEn = a => termEn(a).replace(/ Effect$/, '');
@@ -766,11 +812,11 @@ function nameOf(c){
 }
 const joinEn = a => a.length <= 2 ? a.join(' and ') : a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1];
 const TERM_LX = {
-  zh:{ 震撃協和:'震谐', 密集協和:'集谐', 音骸スキル:'声骸技能', 異常効果:'异常效应', 同奏:'同奏', 同奏増幅:'同奏增幅', ハック:'骇破', 斉爆:'聚爆', 結霜:'霜渐', 音骸:'声骸', 電磁:'电磁',
+  zh:{ 演算力支援:'算力支援', 震撃協和:'震谐', 密集協和:'集谐', 恒定協和:'恒谐', 音骸スキル:'声骸技能', 異常効果:'异常效应', 同奏:'同奏', 同奏増幅:'同奏增幅', ハック:'骇破', 斉爆:'聚爆', 結霜:'霜渐', 音骸:'声骸', 電磁:'电磁',
     変奏スキル:'变奏技能', 不協和:'偏谐', 不協和値:'偏谐值', 協和破壊:'谐度破坏', オフセット効果:'偏移效应', 仮想訓練:'模拟领域', 周期挑戦:'周期挑战', 組織長:'残星会会长', ロシュミットの弔鐘:'洛施密特的丧钟' },
-  ko:{ 震撃協和:'조화 파동', 密集協和:'조화 밀집', 音骸スキル:'에코 어빌리티', 異常効果:'이상효과', 同奏:'합일', 同奏増幅:'합일 증폭', ハック:'해킹', 斉爆:'불꽃', 結霜:'서리', 音骸:'에코', 電磁:'전자',
-    通常攻撃:'일반 공격', ダメージアップ:'피해 보너스', アンナ:'안나', ルシェル:'루시엘' },
-  es:{ 震撃協和:'Impacto de Tonalidad', 密集協和:'Tensión de Tonalidad', 音骸スキル:'Habilidad de Eco', 異常効果:'Efecto Negativo', 同奏:'Unísono', 同奏増幅:'Amplificación de Unísono', ハック:'hackeo',
+  ko:{ 演算力支援:'연산 지원', 震撃協和:'조화 파동', 密集協和:'조화 밀집', 恒定協和:'조화 유지', 音骸スキル:'에코 어빌리티', 異常効果:'이상효과', 同奏:'합일', 同奏増幅:'합일 증폭', ハック:'해킹', 斉爆:'불꽃', 結霜:'서리', 音骸:'에코', 電磁:'전자',
+    通常攻撃:'일반 공격', ダメージアップ:'피해 보너스', ルシェル:'루시엘' },
+  es:{ 震撃協和:'Impacto de Tonalidad', 密集協和:'Tensión de Tonalidad', 恒定協和:'Concordia de Tonalidad', 音骸スキル:'Habilidad de Eco', 異常効果:'Efecto Negativo', 同奏:'Unísono', 同奏増幅:'Amplificación de Unísono', ハック:'hackeo',
     斉爆:'Estallido de fusión', 結霜:'Rozadura gélida', 音骸:'Eco', 電磁:'Llamarada eléctrica' }
 };
 const termLx = ja => {
@@ -818,9 +864,6 @@ const ROLE_LX = { zh:{ main:'主输出', sub:'副输出', support:'治疗・辅�
 const ROLE = new Proxy({}, { get:(o, k) => (LANG === 'ja' ? ROLE_JA : EN() ? ROLE_EN : ROLE_LX[LANG])[k] });
 
 const PRE = [
-  { id:'anna', name:'アンナ', el:null, weapon:null, star:5, role:'unknown', ver:'4.0',
-    line:'実装前のため、性能は未確認です。V4.0前半に実装される予定です。', line_en:'Not released yet, so the kit is unknown. Planned for V4.0 Phase 1.',
-    line_lx:{ zh:'尚未实装，性能未确认。预计于V4.0上半实装。', ko:'아직 출시되지 않아 성능은 확인되지 않았습니다. V4.0 전반에 출시될 예정입니다.', es:'Aún no ha salido, así que su kit no está confirmado. Saldrá en la primera fase de la V4.0.' } },
   { id:'luchelle', name:'ルシェル', el:null, weapon:null, star:5, role:'unknown', ver:'4.0',
     line:'実装前のため、性能は未確認です。V4.0後半に実装される予定です。', line_en:'Not released yet, so the kit is unknown. Planned for V4.0 Phase 2.',
     line_lx:{ zh:'尚未实装，性能未确认。预计于V4.0下半实装。', ko:'아직 출시되지 않아 성능은 확인되지 않았습니다. V4.0 후반에 출시될 예정입니다.', es:'Aún no ha salido, así que su kit no está confirmado. Saldrá en la segunda fase de la V4.0.' } }
@@ -903,18 +946,6 @@ const NOTES = {
     ],
     order:'ショアキーパー、漂泊者（気動）、ユーノの順に出します。ショアキーパーの共鳴解放のあと、漂泊者（気動）とユーノの変奏スキルで2回になるためです。',
     memo:'漂泊者（気動）は風蝕効果を自分では付けられないので、この編成では、漂泊者（気動）の終奏の風蝕効果の上限アップは使われません。Wikiが、ユーノを主役にした編成でダメージを最も上げる相方に挙げているのは、リンネーです。'
-  },
-  'anna,lily,luchelle':{
-    aim:'アンナ（V4.0前半）とルシェル（V4.0後半）が実装されたら組める編成です。2人は実装前で性能が未確認のため、ここではリリーの効果を書いています。',
-    points:[
-      {h:'リリーの終奏で、全員の全ダメージが30秒、25%上がる',
-       d:'リリーは固有スキルで、出場中のキャラのHPが50%以上なら、被ダメージを10%減らします。'},
-      {h:'リリーの夢の花で、全員の攻撃力が最大28%上がる',
-       d:'リリーが共鳴解放を出したあと、味方が変奏スキルを出すたびに1スタック増えます。攻撃力は1スタックで最大7%、4スタックで最大28%上がり、効果は25秒続きます。'},
-      {h:'同奏と音骸スキルで戦うキャラは、色褪せた夢も受け取れる',
-       d:'リリーの終奏のあと、出場中のキャラは、同奏増幅のスタックに応じて攻撃力が最大28%上がり、音骸スキルの会心率が最大10%、会心ダメージが最大20%上がります。アンナとルシェルがこの効果を使えるかは、実装後にわかります。'}
-    ],
-    order:'リリーを最初に出します。Wikiは、リリーは変奏スキルなしでも約6.5秒で終奏まで出せるので、1番目に出すキャラに向いているとしています。'
   },
   'encore,sanhua,verina':{
     aim:'通常攻撃で戦うアンコに、散華とヴェリーナのバフを重ねる編成です。',
@@ -1022,10 +1053,6 @@ const STAGE = {
     ['25%','会心ダメージ（最大）','ショアキーパーの星域。会心率も12.5%上がる'],
     ['15%','全員の全ダメージ','ショアキーパーの終奏（30秒）'],
     ['26%','気動ダメージ','漂泊者（気動）の血の盟約（調律ランク5）'] ] },
-  'anna,lily,luchelle':{ big:[
-    ['25%','全員の全ダメージ','リリーの終奏（30秒）'],
-    ['28%','全員の攻撃力（最大）','リリーの夢の花（25秒）'],
-    ['未確認','アンナとルシェルの性能','実装前のため、性能は未確認'] ] },
   'encore,sanhua,verina':{ big:[
     ['38%','アンコの通常攻撃ダメージ','散華の終奏（14秒）'],
     ['15%','全員の全ダメージ','ヴェリーナの終奏（30秒）'],
@@ -1113,18 +1140,6 @@ const NOTES_EN = {
     order:"The Shorekeeper, then Rover (Aero), then Iuno. After The Shorekeeper's Resonance Liberation, the Intro Skills of Rover (Aero) and Iuno make the two needed.",
     memo:"Rover (Aero) can't apply Aero Erosion alone, so the cap increase from Rover (Aero)'s Outro Skill goes unused here. The wiki names Lynae as the partner who raises an Iuno team's damage the most."
   },
-  'anna,lily,luchelle':{
-    aim:'A team buildable once Anna (V4.0 Phase 1) and Lucielle (V4.0 Phase 2) are released. Their kits are unknown until release, so this covers Lily\'s effects.',
-    points:[
-      {h:"Lily's Outro Skill raises the whole team's All DMG by 25% for 30s",
-       d:"Lily's Inherent Skill reduces DMG taken by 10% while the active Resonator's HP is at 50% or more."},
-      {h:"Lily's flower buff raises the whole team's ATK by up to 28%",
-       d:"After Lily's Resonance Liberation, each ally Intro Skill adds a stack. ATK rises by up to 7% per stack and up to 28% at 4 stacks, lasting 25s."},
-      {h:"Resonators who fight with Echo Skills get a second buff",
-       d:"After Lily's Outro Skill, the active Resonator gains up to 28% ATK based on their amplification stacks, plus up to 10% Echo Skill Crit. Rate and up to 20% Echo Skill Crit. DMG. Whether Anna and Lucielle can use it will be known after release."}
-    ],
-    order:"Lily goes first. The wiki says Lily reaches her Outro Skill in about 6.5s without an Intro Skill, which suits the first slot."
-  },
   'encore,sanhua,verina':{
     aim:'Encore fights with Basic Attacks while Sanhua and Verina stack their buffs on her.',
     points:[
@@ -1208,10 +1223,6 @@ const STAGE_EN = {
     ['25%','Crit. DMG (max)',"The Shorekeeper's star field. Crit. Rate +12.5% too"],
     ['15%','Team All DMG',"The Shorekeeper's Outro Skill (30s)"],
     ['26%','Aero DMG',"Rover (Aero)'s weapon (Rank 5)"] ] },
-  'anna,lily,luchelle':{ big:[
-    ['25%','Team All DMG',"Lily's Outro Skill (30s)"],
-    ['28%','Team ATK (max)',"Lily's flower buff (25s)"],
-    ['TBD',"Anna's and Lucielle's kits",'Unknown until release'] ] },
   'encore,sanhua,verina':{ big:[
     ['38%',"Encore's Basic Attack DMG","Sanhua's Outro Skill (14s)"],
     ['15%','Team All DMG',"Verina's Outro Skill (30s)"],
@@ -1298,18 +1309,6 @@ const NOTES_LX = {
     ],
     order:'按守岸人、漂泊者（气动）、尤诺的顺序。守岸人共鸣解放后，漂泊者（气动）和尤诺的变奏技能正好凑齐所需的两次。',
     memo:'漂泊者（气动）无法独自施加风蚀效应，因此这里用不上漂泊者（气动）延奏技能的上限提高。Wiki认为最能提高尤诺队伍伤害的搭档是琳奈。'
-  },
-  'anna,lily,luchelle':{
-    aim:'安娜（V4.0上半）和露希尔（V4.0下半）实装后才能组成的队伍。两人的性能在实装前未知，因此这里说明莉莉的效果。',
-    points:[
-      {h:'莉莉的延奏技能使全队的全属性伤害提高25%，持续30秒',
-       d:'莉莉的固有技能会在在场共鸣者的生命值为50%以上时，使受到的伤害降低10%。'},
-      {h:'莉莉的花之增益使全队的攻击最多提高28%',
-       d:'莉莉的共鸣解放后，队友每使用一次变奏技能就叠加1层。每层攻击最多提高7%，4层时最多28%，持续25秒。'},
-      {h:'以声骸技能作战的共鸣者还能获得第二个增益',
-       d:'莉莉的延奏技能后，在场共鸣者会根据增幅层数获得最多28%的攻击，以及最多10%的声骸技能暴击和最多20%的声骸技能暴击伤害。安娜和露希尔能否利用这个效果，要等实装后才知道。'}
-    ],
-    order:'莉莉先出场。据Wiki所说，莉莉不靠变奏技能约6.5秒就能用出延奏技能，适合第一个出场。'
   },
   'encore,sanhua,verina':{
     aim:'安可以普攻作战，散华和维里奈为她叠加增益。',
@@ -1438,18 +1437,6 @@ const NOTES_LX = {
     order:'파수인, 방랑자(기류), 유노 순서입니다. 파수인의 공명 해방 뒤 방랑자(기류)와 유노의 변주 스킬이 필요한 두 번을 채웁니다.',
     memo:'방랑자(기류)는 혼자서 풍식효과를 부여할 수 없으므로, 여기서는 방랑자(기류)의 반주 스킬이 주는 상한 증가를 쓰지 못합니다. 위키는 유노 팀의 피해를 가장 크게 올리는 파트너로 린네를 꼽습니다.'
   },
-  'anna,lily,luchelle':{
-    aim:'안나(V4.0 전반)와 루시엘(V4.0 후반)이 출시되면 만들 수 있는 팀입니다. 두 사람의 성능은 출시 전이라 알 수 없으므로 릴리의 효과를 설명합니다.',
-    points:[
-      {h:'릴리의 반주 스킬이 30초 동안 팀 전체의 모든 속성 피해를 25% 올립니다',
-       d:'릴리의 고유 스킬은 필드 위 공명자의 HP가 50% 이상일 때 받는 피해를 10% 줄입니다.'},
-      {h:'릴리의 꽃 버프가 팀 전체의 공격력을 최대 28% 올립니다',
-       d:'릴리의 공명 해방 후 아군이 변주 스킬을 쓸 때마다 1중첩이 쌓입니다. 중첩마다 공격력이 최대 7%, 4중첩에서 최대 28% 오르며 25초 동안 유지됩니다.'},
-      {h:'에코 어빌리티로 싸우는 공명자는 두 번째 버프도 받습니다',
-       d:'릴리의 반주 스킬 후 필드 위 공명자는 증폭 중첩에 따라 공격력이 최대 28% 오르고, 에코 어빌리티의 크리티컬이 최대 10%, 크리티컬 피해가 최대 20% 오릅니다. 안나와 루시엘이 이 효과를 쓸 수 있는지는 출시 후에 알 수 있습니다.'}
-    ],
-    order:'릴리가 먼저 나갑니다. 위키에 따르면 릴리는 변주 스킬 없이 약 6.5초 만에 반주 스킬에 도달하므로 첫 번째 자리에 맞습니다.'
-  },
   'encore,sanhua,verina':{
     aim:'앙코가 일반 공격으로 싸우고, 산화와 벨리나가 그녀에게 버프를 쌓습니다.',
     points:[
@@ -1577,18 +1564,6 @@ const NOTES_LX = {
     order:'La Guardacostas, luego el Errante (Aero) y después Iuno. Tras la Liberación de resonancia de La Guardacostas, las Habilidades Intro del Errante (Aero) y de Iuno suman las dos necesarias.',
     memo:'El Errante (Aero) no puede aplicar Erosión eólica por sí solo, así que aquí no se aprovecha el aumento de límite de su Habilidad Outro. La wiki nombra a Lynae como la compañera que más aumenta el daño de un equipo de Iuno.'
   },
-  'anna,lily,luchelle':{
-    aim:'Un equipo que se podrá formar cuando salgan Anna (primera fase de la V4.0) y Lucielle (segunda fase de la V4.0). Sus kits no se conocen hasta su salida, así que aquí se explican los efectos de Lily.',
-    points:[
-      {h:'La Habilidad Outro de Lily aumenta un 25% todo el daño del equipo durante 30 s',
-       d:'La Habilidad inherente de Lily reduce un 10% el daño recibido mientras el Resonador en campo tiene un 50% de PS o más.'},
-      {h:'La mejora floral de Lily aumenta hasta un 28% el ATQ de todo el equipo',
-       d:'Tras la Liberación de resonancia de Lily, cada Habilidad Intro de un aliado añade una carga. El ATQ sube hasta un 7% por carga y hasta un 28% con 4 cargas, durante 25 s.'},
-      {h:'Los Resonadores que luchan con Habilidades de Eco reciben una segunda mejora',
-       d:'Tras la Habilidad Outro de Lily, el Resonador en campo gana hasta un 28% de ATQ según sus cargas de amplificación, además de hasta un 10% de Prob. CRIT y hasta un 20% de Daño CRIT en Habilidades de Eco. Se sabrá tras su salida si Anna y Lucielle pueden aprovecharlo.'}
-    ],
-    order:'Lily sale primero. La wiki dice que Lily llega a su Habilidad Outro en unos 6,5 s sin Habilidad Intro, lo que encaja con el primer puesto.'
-  },
   'encore,sanhua,verina':{
     aim:'Encore lucha con Ataques básicos mientras Sanhua y Verina le acumulan mejoras.',
     points:[
@@ -1674,10 +1649,6 @@ const STAGE_LX = {
     ['25%','暴击伤害（最大）','守岸人的星域。暴击也提高12.5%'],
     ['15%','全队的全属性伤害','守岸人的延奏技能（30秒）'],
     ['26%','气动伤害','漂泊者（气动）的武器（谐振5阶）'] ] },
-  'anna,lily,luchelle':{ big:[
-    ['25%','全队的全属性伤害','莉莉的延奏技能（30秒）'],
-    ['28%','全队的攻击（最大）','莉莉的花之增益（25秒）'],
-    ['待定','安娜和露希尔的性能','实装前未知'] ] },
   'encore,sanhua,verina':{ big:[
     ['38%','安可的普攻伤害','散华的延奏技能（14秒）'],
     ['15%','全队的全属性伤害','维里奈的延奏技能（30秒）'],
@@ -1720,10 +1691,6 @@ const STAGE_LX = {
     ['25%','크리티컬 피해(최대)','파수인의 성역. 크리티컬도 12.5% 증가'],
     ['15%','팀 전체의 모든 속성 피해','파수인의 반주 스킬(30초)'],
     ['26%','기류 피해','방랑자(기류)의 무기(5단계)'] ] },
-  'anna,lily,luchelle':{ big:[
-    ['25%','팀 전체의 모든 속성 피해','릴리의 반주 스킬(30초)'],
-    ['28%','팀 전체의 공격력(최대)','릴리의 꽃 버프(25초)'],
-    ['미정','안나와 루시엘의 성능','출시 전이라 알 수 없음'] ] },
   'encore,sanhua,verina':{ big:[
     ['38%','앙코의 일반 공격 피해','산화의 반주 스킬(14초)'],
     ['15%','팀 전체의 모든 속성 피해','벨리나의 반주 스킬(30초)'],
@@ -1766,10 +1733,6 @@ const STAGE_LX = {
     ['25%','Daño CRIT (máx.)','Campo estelar de La Guardacostas. También +12,5% de Prob. CRIT'],
     ['15%','Todo el daño del equipo','Habilidad Outro de La Guardacostas (30 s)'],
     ['26%','Daño Aero','Arma del Errante (Aero) (rango 5)'] ] },
-  'anna,lily,luchelle':{ big:[
-    ['25%','Todo el daño del equipo','Habilidad Outro de Lily (30 s)'],
-    ['28%','ATQ del equipo (máx.)','Mejora floral de Lily (25 s)'],
-    ['Pendiente','Kits de Anna y Lucielle','Se conocerán tras su salida'] ] },
   'encore,sanhua,verina':{ big:[
     ['38%','Daño de Ataque básico de Encore','Habilidad Outro de Sanhua (14 s)'],
     ['15%','Todo el daño del equipo','Habilidad Outro de Verina (30 s)'],
@@ -1802,6 +1765,34 @@ const MX_TWICE = new Set(MXD ? MXD.twice.map(n => NAME_ID[n]).filter(Boolean) : 
 const MX_CRISIS = MXD && MXD.crisis ? NAME_ID[MXD.crisis.name] || null : null;
 const MX_BOOST = Object.fromEntries(MXD ? MXD.boosted.map(b => [NAME_ID[b.name], b]).filter(x => x[0]) : []);
 let MX = (() => { try { return !!MXD && localStorage.getItem(MX_KEY) === 'matrix'; } catch(e){ return false; } })();
+const MX_SUP = MXD && MXD.support || null, SUP_KEY = 'wuwa_stage_matrix_support_v1';
+const SUP_N = MX_SUP ? MX_SUP.uses : 0, SUP_SIZE = MX_SUP ? MX_SUP.size : 3;
+const SUP_POOL = MX_SUP && MX_SUP.pool ? new Set(MX_SUP.pool.map(n => NAME_ID[n]).filter(Boolean)) : null;
+const supOk = id => !!byId[id] && byId[id].star === MX_SUP.rarity && (!SUP_POOL || SUP_POOL.has(id));
+const supBlank = () => Array.from({ length:SUP_N }, () => ({ ids:Array(SUP_SIZE).fill(null), to:null }));
+function supFix(v, t){
+  const out = supBlank(), inTeam = new Set(t.flat().filter(Boolean)), seen = new Set();
+  if(!Array.isArray(v)) return out;
+  v.slice(0, SUP_N).forEach((x, k) => {
+    if(!x || !Array.isArray(x.ids)) return;
+    let rov = false;
+    x.ids.slice(0, SUP_SIZE).forEach((id, i) => {
+      if(!id || !supOk(id) || inTeam.has(id) || seen.has(id)) return;
+      if(id.startsWith('rover_')){ if(rov) return; rov = true; }
+      seen.add(id); out[k].ids[i] = id;
+    });
+    out[k].to = Number.isInteger(x.to) && x.to >= 0 && x.to < t.length && !out.some((o, j) => j < k && o.to === x.to) ? x.to : null;
+  });
+  return out;
+}
+function supLoad(t){ try { return supFix(JSON.parse(localStorage.getItem(SUP_KEY)), t); } catch(e){ return supBlank(); } }
+const supCopy = () => sup.map(x => ({ ids:x.ids.slice(), to:x.to }));
+const supAny = () => sup.some(x => x.ids.some(Boolean) || x.to != null);
+const supOf = id => sup.findIndex(x => x.ids.includes(id));
+const supTo = r => sup.findIndex(x => x.to === r);
+const supName = k => term('演算力支援') + (SUP_N > 1 ? (LANG === 'ja' || LANG === 'zh' ? '' : ' ') + (k + 1) : '');
+const supFx = () => { const n = MX_SUP.final_dmg; return tx(`敵が受ける最終ダメージ+${n}%`, `Enemies take ${n}% more total DMG`, { zh:`敌人受到的最终伤害+${n}%`, ko:`적이 받는 최종 피해 +${n}%`, es:`Los enemigos reciben un ${n} % más de daño total` }); };
+const supParen = t => tx(`（${t}）`, ` (${t})`, { zh:`（${t}）`, ko:` (${t})`, es:` (${t})` });
 const capOf = id => MX && (MX_TWICE.has(id) || id === MX_CRISIS) ? 2 : 1;
 const mxName = () => term('終焉マトリクス').replace(/\s*\([A-Za-z]+\)$/, '');
 let saved = loadSaved();
@@ -1828,9 +1819,11 @@ function mxLoad(base, baseKey){
 let mxOther = null;
 if(MX){ const m = mxLoad(teams, presetKey); mxOther = { teams, presetKey, team:0 }; teams = m.teams; presetKey = m.presetKey; }
 let curSig = JSON.stringify(teams);
+let sup = MX && SUP_N ? supLoad(teams) : supBlank(), supSig = JSON.stringify(sup), supOut = -1;
 function saveCurrent(){
-  const sig = JSON.stringify(teams); if(sig === curSig) return;
-  curSig = sig; try { localStorage.setItem(MX ? MX_CUR_KEY : CUR_KEY, sig); } catch(e){}
+  const sig = JSON.stringify(teams);
+  if(sig !== curSig){ curSig = sig; try { localStorage.setItem(MX ? MX_CUR_KEY : CUR_KEY, sig); } catch(e){} }
+  if(MX && SUP_N){ const s2 = JSON.stringify(sup); if(s2 !== supSig){ supSig = s2; try { localStorage.setItem(SUP_KEY, s2); } catch(e){} } }
 }
 setInterval(saveCurrent, 1500);
 addEventListener('pagehide', saveCurrent);
@@ -2030,6 +2023,13 @@ function gate(g, e, r, ids){
   const atk = ATK_TYPES.find(t => k === t + 'ダメージ');
   if(atk){
     if(!s) return none;
+    if(n.team_lacks && s.deals.includes(atk)){
+      const L = n.team_lacks, who = ids.filter(x => x !== g && (L.applies.some(a => doesApply(x, a, ids)) || (synOf(x) || {traits:[]}).traits.includes(L.trait)));
+      if(who.length){
+        const W = joinL(who.map(nm)), M = term(L.applies[0]);
+        return {st:'off', why:tx(`${nm(g)}は${W}に合わせて${M}のモダリティを使う`, `${nm(g)} uses the ${M} modality to match ${W}`, { zh:`${nm(g)}为配合${W}使用${M}模式`, ko:`${kj(nm(g), '은')} ${W}에 맞춰 ${M} 모드를 사용함`, es:`${nm(g)} usa la modalidad de ${M} para combinar con ${W}` })};
+      }
+    }
     if(s.deals[0] === atk) return {st:'on'};
     if(s.deals.includes(atk)) return {st:'part', why:tx(`${atk}ダメージは、${rn}の主なダメージではない`, `${termEn(atk)} DMG isn't ${rn}'s main damage`, LX() && { zh:`${term(atk)}伤害不是${rn}的主要伤害`, ko:`${term(atk)} 피해는 ${rn}의 주된 피해가 아님`, es:`El daño de ${term(atk)} no es el principal de ${rn}` })};
     return {st:'off', why:s.deals.length ? tx(`${rn}の主なダメージは${s.deals.map(d => d + 'ダメージ').join('と')}`, `${rn}'s main damage is ${joinEn(s.deals.map(d => termEn(d) + ' DMG'))}`, LX() && { zh:`${rn}的主要伤害是${joinL(s.deals.map(d => term(d) + '伤害'))}`, ko:`${rn}의 주된 피해는 ${joinL(s.deals.map(d => term(d) + ' 피해'))}`, es:`El daño principal de ${rn} es ${joinL(s.deals.map(d => 'daño de ' + term(d)))}` })
@@ -2285,7 +2285,7 @@ function toast(msg){
 }
 const keyOf = row => row.filter(Boolean).slice().sort().join(',');
 const NOTE_MAIN = { 'aemeath,lynae,mornye':'aemeath', 'chisa,hiyuki,lucilla':'hiyuki', 'chisa,hiyuki,hoho':'hiyuki', 'hiyuki,hoho,lynae':'hiyuki',
-  'iuno,rover_aero,shorekeeper':'iuno', 'anna,lily,luchelle':'anna', 'encore,sanhua,verina':'encore', 'aemeath,lynae,shorekeeper':'aemeath',
+  'iuno,rover_aero,shorekeeper':'iuno', 'encore,sanhua,verina':'encore', 'aemeath,lynae,shorekeeper':'aemeath',
   'iuno,rover_aero,verina':'iuno', 'baizhi,hiyuki,sanhua':'hiyuki', 'lynae,sanhua,verina':'lynae' };
 const noteRaw = row => {
   const k = keyOf(row);
@@ -2407,14 +2407,15 @@ function nameHTML(row){
   const pair = (a, b) => tx(`${nm(a)}と${nm(b)}`, `${nm(a)} & ${nm(b)}`, LX() && { [LANG]:joinL([nm(a), nm(b)]) });
   const pairs = HAS_WD ? pairReasons(row).map(x => pair(x.a, x.b)) : [];
   if(!HAS_WD) for(let i=0;i<3;i++) for(let j=i+1;j<3;j++) if(isMate(row[i], row[j])) pairs.push(pair(row[i], row[j]));
+  const sk = MX ? supTo(team) : -1, supTag = sk >= 0 ? `<span class="st sup">${supName(sk)}${tx('　', ' · ', { zh:'　', ko:' · ', es:' · ' })}${supFx()}</span>` : '';
   const foot = pairs.length ? `<div class="syn">${tx('相性が良い組み合わせ　', 'Good pairs: ')}${pairs.join(tx('、', ', '))}</div>` : '';
-  if(!id) return `${stTag ? `<div>${stTag}</div>` : ''}${foot}`;
+  if(!id) return `${stTag || supTag ? `<div>${stTag}${supTag}</div>` : ''}${foot}`;
   const c = byId[id], nmc = nm(id), n = nmc.length;
   const kn = LANG === 'ko' ? Math.ceil(n * 1.1) : n;
   const fs = PORT ? (LATIN() ? Math.max(30, Math.min(58, Math.floor(390 / (n * .6)))) : kn <= 3 ? 58 : kn <= 4 ? 52 : kn <= 5 ? 46 : 38)
     : LATIN() ? Math.max(52, Math.min(92, Math.floor(560 / (n * .6)))) : kn <= 3 ? 92 : kn <= 4 ? 84 : kn <= 5 ? 76 : kn <= 7 ? 64 : 54;
   const meta = LANG === 'ja' ? `メイン　${elName(c)}${c.weapon ? '・' + c.weapon : ''}` : [SLOT_LABELS[0], elName(c)].concat(c.weapon ? [wpName(c)] : []).join(tx('・', ' · '));
-  return `<b style="font-size:${fs}px">${nmc}</b><div><span>${meta}</span>${stTag}</div>${foot}`;
+  return `<b style="font-size:${fs}px">${nmc}</b><div><span>${meta}</span>${stTag}${supTag}</div>${foot}`;
 }
 const chooseL = s => tx(`${SLOT_LABELS[s]}を選ぶ`, `Choose ${SLOT_LABELS[s]}`, { zh:`选择${SLOT_LABELS[s]}`, ko:`${SLOT_LABELS[s]} 선택`, es:`Elegir ${SLOT_LABELS[s].toLowerCase()}` });
 function subInner(row, s){
@@ -2484,7 +2485,7 @@ const NODATA = id => {
   const t = line.split('。')[0];
   return `${nm(id)}は、${t}${/[るすくぐむぶぬつういた]$/.test(t) ? 'キャラです' : 'です'}。`;
 };
-const APPLY_KINDS = ['結霜効果','虚滅効果','風蝕効果','電磁効果','騒光効果','斉爆効果','震撃協和','密集協和','ハック'];
+const APPLY_KINDS = ['結霜効果','虚滅効果','風蝕効果','電磁効果','騒光効果','斉爆効果','震撃協和','密集協和','恒定協和','ハック'];
 const applyName = x => x === 'ハック' ? 'ハック・オフセット' : /効果$/.test(x) ? x : x + 'のオフセット';
 const toMain = (it, m) => it.st !== 'off' && it.recv.includes(m);
 
@@ -2889,7 +2890,8 @@ function runCounts(delay, instant){
 }
 const IC_IMG = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></g></svg>';
 const IC_SUG = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="currentColor"/></svg>';
-const canSuggest = row => !!row[0] && HAS_WD && !!synOf(row[0]);
+const inSuggest = id => !!synOf(id) && WD[id].suggest !== false;
+const canSuggest = row => !!row[0] && HAS_WD && inSuggest(row[0]);
 const IC_DOTS = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></svg>';
 function toolsHTML(row){
   return (canSuggest(row) ? `<button class="tbtn" id="tSug">${IC_SUG}${tx('おすすめ編成', 'Suggestions')}</button>` : '')
@@ -2955,20 +2957,28 @@ function dockShow(d){
   if(l < d.scrollLeft) d.scrollLeft = l; else if(r > d.scrollLeft) d.scrollLeft = r;
 }
 function renderDock(){
-  const d = $('#aDock'), sig = teams.map(r => r[0] || '-').join(',');
+  const d = $('#aDock'), sig = teams.map(r => r[0] || '-').join(',') + (MX && SUP_N ? '|' + JSON.stringify(sup) : '');
   if(sig === dockSig && d.firstChild){
     d.querySelectorAll('.dchip[data-k]').forEach(b => b.classList.toggle('on', +b.dataset.k === team));
     dockShow(d);
     return;
   }
   dockSig = sig;
-  d.innerHTML = teams.map((r,i) => `<button class="dchip${i===team?' on':''}" data-k="${i}" aria-label="${teamNo(i + 1)}"><span class="ic${r[0]?'':' none'}" style="${r[0] && IMG[r[0]] ? `background-image:url(${IMG[r[0]].icon})` : ''}"></span>${pad2(i+1)}<b>${r[0] ? nm(r[0]) : tx('空き', 'Empty')}</b></button>`).join('')
-    + `<button class="dchip add" id="addRow" aria-label="${tx('編成を足す', 'Add team')}" title="${teams.length >= MAX_TEAMS ? tx(`編成は${MAX_TEAMS}まで作れます`, `Up to ${MAX_TEAMS} teams`, { zh:`最多可创建${MAX_TEAMS}个队伍`, ko:`팀은 ${MAX_TEAMS}개까지 만들 수 있습니다`, es:`Hasta ${MAX_TEAMS} equipos` }) : tx('編成を足す', 'Add team')}" ${teams.length >= MAX_TEAMS ? 'disabled' : ''}>＋</button>`;
+  d.innerHTML = teams.map((r,i) => `<button class="dchip${i===team?' on':''}${MX && supTo(i) >= 0 ? ' sp' : ''}" data-k="${i}" aria-label="${teamNo(i + 1)}"><span class="ic${r[0]?'':' none'}" style="${r[0] && IMG[r[0]] ? `background-image:url(${IMG[r[0]].icon})` : ''}"></span>${pad2(i+1)}<b>${r[0] ? nm(r[0]) : tx('空き', 'Empty')}</b></button>`).join('')
+    + `<button class="dchip add" id="addRow" aria-label="${tx('編成を足す', 'Add team')}" title="${teams.length >= MAX_TEAMS ? tx(`編成は${MAX_TEAMS}まで作れます`, `Up to ${MAX_TEAMS} teams`, { zh:`最多可创建${MAX_TEAMS}个队伍`, ko:`팀은 ${MAX_TEAMS}개까지 만들 수 있습니다`, es:`Hasta ${MAX_TEAMS} equipos` }) : tx('編成を足す', 'Add team')}" ${teams.length >= MAX_TEAMS ? 'disabled' : ''}>＋</button>` + supDockHTML();
   d.querySelectorAll('.dchip[data-k]').forEach(b => b.onclick = () => { if(+b.dataset.k !== team) showTeam(+b.dataset.k); });
+  d.querySelectorAll('.dchip[data-sup]').forEach(b => b.onclick = () => openSupport(+b.dataset.sup));
   if(!d.dataset.wheel){ d.dataset.wheel = '1';
     d.addEventListener('wheel', e => { if(d.scrollWidth > d.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)){ d.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive:false }); }
   requestAnimationFrame(() => dockShow(d));
   $('#addRow').onclick = () => { if(teams.length < MAX_TEAMS){ teams.push([null,null,null]); showTeam(teams.length - 1); } };
+}
+
+function supDockHTML(){
+  if(!MX || !SUP_N) return '';
+  return `<span class="dsep" aria-hidden="true"></span>` + sup.map((x, k) => `<button class="dchip sup" data-sup="${k}" aria-label="${supName(k)}${x.to != null ? supParen(teamNo(x.to + 1)) : ''}" title="${supName(k)}">`
+    + `<span class="sl">${term('演算力支援')}<em>${SUP_N > 1 ? k + 1 : ''}${x.to != null ? ` → ${pad2(x.to + 1)}` : ''}</em></span>`
+    + `<span class="si">${x.ids.map(id => `<i class="${id ? '' : 'none'}" style="${id && IMG[id] ? `background-image:url(${IMG[id].icon})` : ''}"></i>`).join('')}</span></button>`).join('');
 }
 
 const SG_MAX = 3;
@@ -2990,8 +3000,8 @@ function sgOrder(m, a, b){
   return [m, a, b];
 }
 function suggest(m){
-  if(!HAS_WD || !m || !synOf(m)) return [];
-  const pool = HAND().map(c => c.id).filter(id => id !== m && synOf(id) && !(isRover(m) && isRover(id)));
+  if(!HAS_WD || !m || !inSuggest(m)) return [];
+  const pool = HAND().map(c => c.id).filter(id => id !== m && inSuggest(id) && !(isRover(m) && isRover(id)) && !(MX && supOf(id) >= 0));
   const own = new Set(pool), out = [], seen = new Set();
   const ok = (a, b) => a !== b && !(isRover(a) && isRover(b));
   const push = x => { const k = keyOf(x.row); if(seen.has(k) || out.length >= SG_MAX) return; seen.add(k); out.push(x); };
@@ -3134,6 +3144,7 @@ function closeNote(){ $('#npanel').classList.remove('on'); }
 function moveTeam(d){
   const k = team + d; if(k < 0 || k >= teams.length) return;
   [teams[k], teams[team]] = [teams[team], teams[k]];
+  if(MX) sup.forEach(x => { if(x.to === k) x.to = team; else if(x.to === team) x.to = k; });
   dockSig = ''; showTeam(k, 'none');
   anim($('#aNo'), [{transform:`translateY(${d < 0 ? 110 : -110}%)`}, {transform:'none'}], {duration:520, easing:EASE});
 }
@@ -3141,6 +3152,7 @@ function delTeam(){
   const ids = teams[team].filter(Boolean);
   if(ids.length && !confirm(tx(`編成${team + 1}（${ids.map(nm).join('、')}）を消しますか？`, `Delete team ${team + 1} (${ids.map(nm).join(', ')})?`, { zh:`要删除队伍${team + 1}（${ids.map(nm).join('、')}）吗？`, ko:`${kj(`팀 ${team + 1}`, '을')} 삭제할까요? (${ids.map(nm).join(', ')})`, es:`¿Eliminar el equipo ${team + 1} (${ids.map(nm).join(', ')})?` }))) return;
   teams.splice(team, 1);
+  if(MX) sup.forEach(x => { if(x.to === team) x.to = null; else if(x.to > team) x.to--; });
   if(!teams.length) teams.push([null,null,null]);
   dockSig = ''; showTeam(Math.min(team, teams.length - 1));
   toast(tx('編成を消しました', 'Team deleted'));
@@ -3248,7 +3260,10 @@ function infoOf(id){
     ? (on.length ? `${pick.s === 0 ? `With ${N} as main DPS` : `Adding ${N}`}: ${on.join(', ')}${L.length > 3 ? ', and more' : ''}.` : `Adding ${N} brings no new effects.`)
     : (on.length ? `${N}を${pick.s === 0 ? 'メインにすると' : '入れると'}、${on.join('、')}${L.length > 3 ? 'など' : ''}が乗ります。` : `${N}を入れても、新しく乗る効果はありません。`);
   if(g.lost.length) t += tx(`${fxLabel(g.lost[0], g.W)}は乗りません（${g.lost[0].why}）。`, ` ${fxLabel(g.lost[0], g.W)} is inactive (${g.lost[0].why}).`, { zh:`${fxLabel(g.lost[0], g.W)}不生效（${g.lost[0].why}）。`, ko:` ${fxLabel(g.lost[0], g.W)}: 적용되지 않습니다(${g.lost[0].why}).`, es:` ${fxLabel(g.lost[0], g.W)}: no se aplica (${g.lost[0].why}).` });
-  if(MX && capOf(id) > 1){ const n = (usage()[id] || []).length;
+  const sk = MX ? supOf(id) : -1;
+  if(sk >= 0) t += tx(`いまは${supName(sk)}に入っています。入れると、支援から外します。`, ` Now in ${supName(sk)}. Adding them removes them from the support.`,
+    { zh:`目前在${supName(sk)}中。加入队伍后会从支援中移出。`, ko:` 지금은 ${supName(sk)}에 들어 있습니다. 넣으면 지원에서 뺍니다.`, es:` Ahora está en ${supName(sk)}. Si lo añades, sale del apoyo.` });
+  else if(MX && capOf(id) > 1){ const n = (usage()[id] || []).length;
     t += tx(`2つの編成まで入れられます（いま${n}つ）。`, ` Can join up to two teams (now in ${n}).`, { zh:`最多可加入2个队伍（现在${n}个）。`, ko:` 최대 2개 팀에 넣을 수 있습니다(현재 ${n}개).`, es:` Puede estar hasta en dos equipos (ahora en ${n}).` }); }
   if(MX && MX_BOOST[id]) t += tx(`${mxName()}で最終ダメージが${MX_BOOST[id].final_dmg}%上がります。`, ` Final DMG +${MX_BOOST[id].final_dmg}% in ${mxName()}.`,
     { zh:`在${mxName()}中最终伤害提高${MX_BOOST[id].final_dmg}%。`, ko:` ${mxName()}에서 최종 피해가 ${MX_BOOST[id].final_dmg}% 오릅니다.`, es:` Daño final +${MX_BOOST[id].final_dmg} % en ${mxName()}.` });
@@ -3280,8 +3295,8 @@ const mxMarks = id => !MX ? '' : (capOf(id) > 1 ? `<span class="u mx2">${tx('2�
 function cardHTML(id){
   const c = byId[id], row = teams[team], s = pick.s, u = usage(), used = u[id] || [];
   const others = row.filter((x,i) => x && i !== s);
-  const label = row[s] === id ? tx('この枠', 'This slot') : used.length ? tx('編成' + used.map(x => x+1).join('・'), 'Team ' + used.map(x => x+1).join('·'), { zh:'队伍' + used.map(x => x+1).join('・'), ko:'팀 ' + used.map(x => x+1).join('·'), es:'Equipo ' + used.map(x => x+1).join('·') }) : lacks(id) ? NOT_OWNED() : '';
-  return `<div class="hp ph" data-c="${id}" data-z="1.35" data-fy=".36"></div>${gainHTML(id)}<div class="hs"><b>${nm(id)}</b><span class="col">${mateOf(id) ? `<span class="u mt">${tx('相性◎', '◎')}</span>` : ''}${label ? `<span class="u${row[s]===id?' cur':''}">${label}</span>` : ''}${mxMarks(id)}</span></div>`;
+  const sk = MX ? supOf(id) : -1, label = row[s] === id ? tx('この枠', 'This slot') : sk >= 0 ? supName(sk) : used.length ? tx('編成' + used.map(x => x+1).join('・'), 'Team ' + used.map(x => x+1).join('·'), { zh:'队伍' + used.map(x => x+1).join('・'), ko:'팀 ' + used.map(x => x+1).join('·'), es:'Equipo ' + used.map(x => x+1).join('·') }) : lacks(id) ? NOT_OWNED() : '';
+  return `<div class="hp ph" data-c="${id}" data-z="1.35" data-fy=".36"></div>${gainHTML(id)}<div class="hs"><b>${nm(id)}</b><span class="col">${mateOf(id) ? `<span class="u mt">${tx('相性◎', '◎')}</span>` : ''}${label ? `<span class="u${row[s]===id?' cur':sk >= 0?' sup':''}">${label}</span>` : ''}${mxMarks(id)}</span></div>`;
 }
 function dealHand(quick){
   const box = $('#hCards');
@@ -3365,12 +3380,13 @@ async function pickChar(id){
   }
   handEls[id].style.visibility = 'hidden';
   closeHand();
-  const done = () => { place(id, {r:team, s}); applyChanges(before, s); toast(tx(`${nm(id)}を入れました`, `Added ${nm(id)}`, { zh:`已加入${nm(id)}`, ko:`${kj(nm(id), '을')} 넣었습니다`, es:`${nm(id)} añadido al equipo` })); };
+  const done = () => { place(id, {r:team, s}); applyChanges(before, s); toast(supOut >= 0 ? tx(`${nm(id)}を${supName(supOut)}から外して入れました`, `Moved ${nm(id)} from ${supName(supOut)} to the team`, { zh:`已将${nm(id)}从${supName(supOut)}移入队伍`, ko:`${kj(nm(id), '을')} ${supName(supOut)}에서 빼고 넣었습니다`, es:`${nm(id)} pasa de ${supName(supOut)} al equipo` }) : tx(`${nm(id)}を入れました`, `Added ${nm(id)}`, { zh:`已加入${nm(id)}`, ko:`${kj(nm(id), '을')} 넣었습니다`, es:`${nm(id)} añadido al equipo` })); };
   if(s === 0){ setTimeout(done, RM ? 0 : FX.flyMs * .6); await fly(id, from, {cx:g.cx, cy:g.cy, rot:0, s:g.s}, true); }
   else { await fly(id, from, {cx:g.cx, cy:g.cy, rot:0, s:g.s}, false); done(); }
   busy = false;
 }
 function place(id, at){
+  supOut = -1;
   if(MX) return placeMx(id, at);
   let from = null;
   teams.forEach((row,r) => row.forEach((x,s) => { if(x === id) from = {r,s}; }));
@@ -3378,6 +3394,8 @@ function place(id, at){
   else teams[at.r][at.s] = id;
 }
 function placeMx(id, at){
+  supOut = supOf(id);
+  if(supOut >= 0){ const x = sup[supOut]; x.ids[x.ids.indexOf(id)] = null; }
   const row = teams[at.r], inRow = row.indexOf(id);
   if(inRow >= 0){ const t = row[at.s]; row[at.s] = id; row[inRow] = t; return; }
   const used = usage()[id] || [];
@@ -3460,12 +3478,14 @@ function setLang(l){
   if(app.classList.contains('roster')) renderRoster();
   if($('#detail').classList.contains('on') && $('#dbox').dataset.id) openDetail($('#dbox').dataset.id);
   else if($('#detail').classList.contains('on') && $('#dbox').dataset.about) openAbout();
+  else if($('#detail').classList.contains('on') && $('#dbox').dataset.sup) renderSupport();
   showTeam(team, 'enter'); if(sgOn) openSuggest(); else if(noteOn) openNote();
 }
 $('#preset').onchange = e => {
   if(presetKey === 'c' && !confirm(tx('前回の続きの編成を、選んだ編成に置き換えます。前回の続きを残すには、先にメニューの「この編成を保存」を押してください。置き換えますか？', 'This replaces the teams you left off with. To keep them, first choose "Save these teams" in the menu. Replace them?'))){ e.target.value = 'c'; return; }
   presetKey = e.target.value; const i = +presetKey.slice(1);
   teams = clone(presetKey[0] === 'p' ? PRESETS[i].teams : saved[i].teams);
+  if(MX) sup = supFix(presetKey[0] === 's' ? saved[i].support : sup.map(x => ({ ids:x.ids, to:null })), teams);
   renderPresets(); closeHand(); dockSig = '';
   showTeam(0);
 };
@@ -3474,7 +3494,7 @@ $('#saveBtn').onclick = () => {
   const d = new Date();
   const name = prompt(tx('保存する名前を入れてください', 'Name for these teams'), tx(`${d.getMonth()+1}/${d.getDate()}の案`, `${d.getMonth()+1}/${d.getDate()} plan`, { zh:`${d.getMonth()+1}/${d.getDate()}的方案`, ko:`${d.getMonth()+1}/${d.getDate()} 안`, es:`Plan del ${d.getDate()}/${d.getMonth()+1}` }));
   if(!name) return;
-  saved.push({ name, teams: clone(teams) });
+  saved.push(Object.assign({ name, teams: clone(teams) }, MX && supAny() ? { support: supCopy() } : {}));
   if(writeSaved()){ presetKey = 's' + (saved.length-1); renderPresets(); toast(tx('編成を保存しました', 'Teams saved')); }
   else toast(tx('このブラウザでは保存できませんでした', "Couldn't save in this browser"));
 };
@@ -3482,11 +3502,13 @@ $('#delSaved').onclick = () => {
   closeMenu();
   if(presetKey[0] !== 's') return;
   saved.splice(+presetKey.slice(1), 1); writeSaved(); presetKey = 'p0'; teams = clone(PRESETS[0].teams);
+  if(MX) sup = supFix(sup.map(x => ({ ids:x.ids, to:null })), teams);
   renderPresets(); dockSig = ''; showTeam(0); toast(tx('保存した編成を消しました', 'Saved teams deleted'));
 };
 $('#copyBtn').onclick = async () => {
   closeMenu();
-  const text = (MX ? `[${mxName()}]\n` : '') + teams.map((row,r) => tx(`編成${r+1} `, `Team ${r+1}: `, { zh:`队伍${r+1} `, ko:`팀 ${r+1}: `, es:`Equipo ${r+1}: ` }) + row.map((id,s) => `${SLOT_LABELS[s]} ${id ? nm(id) : tx('空き', 'Empty')}`).join(tx('／', ' / '))).join('\n');
+  const text = (MX ? `[${mxName()}]\n` : '') + teams.map((row,r) => tx(`編成${r+1} `, `Team ${r+1}: `, { zh:`队伍${r+1} `, ko:`팀 ${r+1}: `, es:`Equipo ${r+1}: ` }) + row.map((id,s) => `${SLOT_LABELS[s]} ${id ? nm(id) : tx('空き', 'Empty')}`).join(tx('／', ' / '))).join('\n')
+    + (MX ? sup.map((x, k) => x.ids.some(Boolean) ? '\n' + supName(k) + (x.to != null ? supParen(teamNo(x.to + 1)) : '') + tx(' ', ': ', { zh:' ', ko:': ', es:': ' }) + x.ids.filter(Boolean).map(nm).join(tx('、', ', ', { zh:'、', ko:', ', es:', ' })) : '').join('') : '');
   try { await navigator.clipboard.writeText(text); toast(tx('編成をテキストでコピーしました', 'Copied teams as text')); }
   catch(e){ toast(tx('コピーできませんでした', "Couldn't copy")); }
 };
@@ -3602,7 +3624,7 @@ function showBetaOnce(){
 function openAbout(){
   closeMenu();
   const box = $('#dbox');
-  box.dataset.id = ''; box.dataset.about = '1'; box.classList.remove('shot'); box.classList.add('about');
+  box.dataset.id = ''; box.dataset.about = '1'; box.dataset.sup = ''; box.classList.remove('shot', 'sup'); box.classList.add('about');
   box.style.setProperty('--c', 'var(--gold)');
   box.innerHTML = `
     <button class="dclose" id="dclose" aria-label="${tx('閉じる', 'Close')}"><svg width="16" height="16"><use href="#i-close"/></svg></button>
@@ -3644,6 +3666,7 @@ function setMode(on){
   if(mxOther){ teams = mxOther.teams; presetKey = mxOther.presetKey; team = mxOther.team; }
   else { const m = mxLoad(keep.teams, keep.presetKey); teams = m.teams; presetKey = m.presetKey; team = 0; }
   mxOther = keep;
+  if(MX){ sup = supLoad(teams); supSig = JSON.stringify(sup); }
   curSig = JSON.stringify(teams);
   if(team >= teams.length) team = 0;
   applyMode(); renderPresets(); dockSig = '';
@@ -3705,10 +3728,21 @@ function shotCanvas(h){
   return [cv, ctx];
 }
 function mxPill(ctx, x, y){
-  if(!MX) return;
+  if(!MX) return x;
   const t = mxName(); ctx.font = `700 13px ${F_BODY}`; const w = ctx.measureText(t).width + 22;
   ctx.fillStyle = '#c9364f'; rrect(ctx, x, y - 16, w, 23, 11.5); ctx.fill();
   ctx.fillStyle = '#ffffff'; ctx.fillText(t, x + 11, y);
+  return x + w;
+}
+function supPill(ctx, x, y, k){
+  if(!MX || k < 0) return x;
+  ctx.font = `700 13px ${F_BODY}`;
+  let t = supName(k) + tx('　', ' · ', { zh:'　', ko:' · ', es:' · ' }) + supFx();
+  if(x + ctx.measureText(t).width + 22 > SHOT_W - 24) t = `${supName(k)} +${MX_SUP.final_dmg}%`;
+  const w = ctx.measureText(t).width + 22;
+  ctx.strokeStyle = '#c9364f'; ctx.lineWidth = 2; rrect(ctx, x + 1, y - 15, w - 2, 21, 10.5); ctx.stroke();
+  ctx.fillStyle = '#ff9aa9'; ctx.fillText(t, x + 11, y);
+  return x + w;
 }
 function shotFooter(ctx, left, x, short, h){
   const fy = (h || SHOT_H) - 23;
@@ -3744,7 +3778,7 @@ async function teamShot(k, withImg){
   ctx.fillStyle = col; ctx.fillRect(30, 614, tw + 24, 30); ctx.fillStyle = '#0b1220'; ctx.fillText(tag, 42, 635);
   const X = 520, W = SHOT_W - X - 30;
   ctx.fillStyle = col; ctx.font = `700 16px ${F_NUM}`; ctx.letterSpacing = '5px'; ctx.fillText(`TEAM ${pad2(k + 1)}`, X, 58);
-  const teamW = ctx.measureText(`TEAM ${pad2(k + 1)}`).width; ctx.letterSpacing = '0px'; mxPill(ctx, X + teamW + 14, 58);
+  const teamW = ctx.measureText(`TEAM ${pad2(k + 1)}`).width; ctx.letterSpacing = '0px'; supPill(ctx, mxPill(ctx, X + teamW + 14, 58) + 8, 58, supTo(k));
   const title = n ? n.title : teamOf(m);
   ctx.fillStyle = '#f4f6f8'; ctx.font = `700 36px ${F_BODY}`; ctx.fillText(fitText(ctx, title, W), X, 102);
   const lead = n ? (n.gen ? n.lead : n.aim) : (ids.length < 3 ? tx('あと1人入れると、乗る効果を計算します。', 'Add one more to calculate the effects.') : '');
@@ -3809,6 +3843,15 @@ async function allShot(withImg){
   const tw = ctx.measureText(t).width;
   ctx.fillStyle = '#8a939c'; ctx.font = `500 14px ${F_BODY}`; ctx.fillText(cnt, 40 + tw + 14, 54);
   mxPill(ctx, 40 + tw + 14 + ctx.measureText(cnt).width + 14, 54);
+  const SL = MX ? sup.map((x, k) => ({ x, k })).filter(o => o.x.ids.some(Boolean)) : [];
+  SL.forEach((o, j) => {
+    const yy = SL.length === 1 ? 54 : 34 + j * 22, head = supName(o.k) + (o.x.to != null ? ` → ${teamNo(o.x.to + 1)}` : '');
+    const names = o.x.ids.filter(Boolean).map(nm).join(tx('・', ' · ', { zh:'・', ko:' · ', es:' · ' }));
+    ctx.textAlign = 'right'; ctx.font = `500 13px ${F_BODY}`; const nw = ctx.measureText(names).width;
+    ctx.fillStyle = '#c9d0d7'; ctx.fillText(names, SHOT_W - 40, yy);
+    ctx.font = `700 13px ${F_BODY}`; ctx.fillStyle = '#ff9aa9'; ctx.fillText(head, SHOT_W - 40 - nw - 12, yy);
+    ctx.textAlign = 'left';
+  });
   const cols = one ? Math.max(n, 4) : 5, gw = SHOT_W - 80;
   const cw = (gw - gap * (cols - 1)) / cols, ch = one ? 612 - y0 : rows <= 2 ? (612 - y0 - gap) / 2 : rowH;
   const x0 = 40 + (one ? (gw - (n * cw + (n - 1) * gap)) / 2 : 0);
@@ -3852,6 +3895,14 @@ async function allShot(withImg){
       const bw = ctx.measureText(b[0][0]).width; ctx.fillStyle = '#c9d0d7'; ctx.font = `500 ${one ? 12 : 10}px ${F_BODY}`;
       ctx.fillText(fitText(ctx, b[0][1], W - bw - 7), x + p + bw + 7, by - Math.round(ns * .14));
     }
+    const sk = MX ? supTo(k) : -1;
+    if(sk >= 0){
+      const fs = one ? 13 : 10.5, hh = one ? 24 : 18, px = one ? 9 : 6;
+      ctx.shadowBlur = 0; ctx.font = `700 ${fs}px ${F_BODY}`;
+      const t = fitText(ctx, `${supName(sk)} +${MX_SUP.final_dmg}%`, cw - (one ? 96 : 60)), w = ctx.measureText(t).width + px * 2;
+      ctx.fillStyle = '#c9364f'; rrect(ctx, x + cw - w - 8, y + 13, w, hh, hh / 2); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.fillText(t, x + cw - w - 8 + px, y + 13 + hh * .5 + fs * .36);
+    }
   });
   shotFooter(ctx, appName(), 44, undefined, H);
   return cv;
@@ -3869,7 +3920,7 @@ async function openShot(kind){
   shotUrl = URL.createObjectURL(blob);
   const file = kind === 'team' ? `編成舞台_${teams[team].filter(Boolean).map(id => byId[id].name).join('_')}.png` : '編成舞台_編成一覧.png';
   const box = $('#dbox');
-  box.dataset.id = ''; box.dataset.about = ''; box.classList.remove('about'); box.classList.add('shot');
+  box.dataset.id = ''; box.dataset.about = ''; box.dataset.sup = ''; box.classList.remove('about', 'sup'); box.classList.add('shot');
   box.style.setProperty('--c', colorOf(teams[team][0]));
   box.innerHTML = `
     <button class="dclose" id="dclose" aria-label="${tx('閉じる', 'Close')}"><svg width="16" height="16"><use href="#i-close"/></svg></button>
@@ -3897,10 +3948,12 @@ $('#shotAll').onclick = () => openShot('all');
 
 function mxDetail(id){
   if(!MX) return '';
-  const b = MX_BOOST[id], out = [];
-  if(id === MX_CRISIS) out.push(tx(`${mxName()}のクライシス担当（Ver${MXD.crisis.ver}）なので、2つの編成に入れられます。`, `This is the ${mxName()} crisis Resonator (Ver ${MXD.crisis.ver}), so it can join two teams.`,
+  const b = MX_BOOST[id], out = [], sk = supOf(id);
+  if(sk >= 0) out.push(tx(`${supName(sk)}に選んでいます。疲労度をすべて使うので、編成には入れられません。`, `Chosen for ${supName(sk)}. Their Vigor is used up, so they can't join a team.`,
+    { zh:`已选为${supName(sk)}。疲劳已全部消耗，无法加入队伍。`, ko:`${supName(sk)}에 골랐습니다. 피로도를 모두 쓰므로 팀에 넣을 수 없습니다.`, es:`Elegido para ${supName(sk)}. Gasta todo su vigor, así que no puede estar en un equipo.` }));
+  if(sk < 0 && id === MX_CRISIS) out.push(tx(`${mxName()}のクライシス担当（Ver${MXD.crisis.ver}）なので、2つの編成に入れられます。`, `This is the ${mxName()} crisis Resonator (Ver ${MXD.crisis.ver}), so it can join two teams.`,
     { zh:`是${mxName()}的危机角色（Ver${MXD.crisis.ver}），可加入2个队伍。`, ko:`${mxName()}의 위기 담당(Ver${MXD.crisis.ver})이므로 2개 팀에 넣을 수 있습니다.`, es:`Es el Resonador de crisis de ${mxName()} (Ver ${MXD.crisis.ver}), así que puede estar en dos equipos.` }));
-  else if(MX_TWICE.has(id)) out.push(tx(`${mxName()}では2回出撃できるので、2つの編成に入れられます。`, `In ${mxName()}, this Resonator can deploy twice, so it can join two teams.`,
+  else if(sk < 0 && MX_TWICE.has(id)) out.push(tx(`${mxName()}では2回出撃できるので、2つの編成に入れられます。`, `In ${mxName()}, this Resonator can deploy twice, so it can join two teams.`,
     { zh:`在${mxName()}中可出战2次，因此可加入2个队伍。`, ko:`${mxName()}에서는 2회 출격할 수 있어 2개 팀에 넣을 수 있습니다.`, es:`En ${mxName()} puede salir dos veces, así que puede estar en dos equipos.` }));
   if(b){
     const fin = tx('最終ダメージ', 'Final DMG', { zh:'最终伤害', ko:'최종 피해', es:'Daño final' });
@@ -3919,7 +3972,7 @@ function openDetail(id){
   const allM = mates.concat(back);
   const inTeams = (u[id]||[]).map(r => tx(`編成${r+1}`, `team ${r+1}`, { zh:`队伍${r+1}`, ko:`팀 ${r+1}`, es:`el equipo ${r+1}` })).join(tx('、', ', '));
   const N = nameOf(c), E = enOf(id);
-  $('#dbox').dataset.id = id; $('#dbox').dataset.about = ''; $('#dbox').classList.remove('about', 'shot');
+  $('#dbox').dataset.id = id; $('#dbox').dataset.about = ''; $('#dbox').dataset.sup = ''; $('#dbox').classList.remove('about', 'shot', 'sup');
   const sec = (t, body) => body ? `<div class="dsec"><h4>${t}</h4>${body}</div>` : '';
   const ul = a => a && a.length ? `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>` : '';
   $('#dbox').style.setProperty('--c', elVar(c));
@@ -3947,6 +4000,82 @@ function openDetail(id){
   $('#dbox').querySelectorAll('[data-go]').forEach(b => b.onclick = () => openDetail(b.dataset.go));
   $('#detail').classList.add('on'); $('#scrim').classList.add('on');
   $('#dbox').querySelector('.dbody').scrollTop = 0;
+}
+let supPick = { k:0, i:0 };
+function openSupport(k){
+  if(!MX || !SUP_N || busy) return;
+  closeMenu(); closeHand(); closeNote(); closeTMenu();
+  const e = sup[k].ids.indexOf(null); supPick = { k, i:e >= 0 ? e : 0 };
+  renderSupport(true);
+  $('#detail').classList.add('on'); $('#scrim').classList.add('on');
+  requestAnimationFrame(() => placeAll($('#dbox')));
+}
+function renderSupport(top){
+  const box = $('#dbox'), body = box.querySelector('.dbody'), keep = top ? [0, 0] : [body ? body.scrollTop : 0, box.scrollTop];
+  const { k:pk, i:pi } = supPick, u = usage(), n = MX_SUP.final_dmg;
+  box.dataset.id = ''; box.dataset.about = ''; box.dataset.sup = '1';
+  box.classList.remove('about', 'shot'); box.classList.add('sup');
+  box.style.setProperty('--c', '#c9364f');
+  const sep = tx('、', ', ', { zh:'、', ko:', ', es:', ' });
+  const opts = (x, k) => `<option value="">${tx('まだ選んでいない', 'Not chosen yet', { zh:'尚未选择', ko:'아직 고르지 않음', es:'Sin elegir' })}</option>`
+    + teams.map((r, t) => { const o = sup.findIndex((y, j) => j !== k && y.to === t), parts = (r[0] ? [nm(r[0])] : []).concat(o >= 0 ? [supName(o)] : []);
+        return `<option value="${t}"${x.to === t ? ' selected' : ''}${o >= 0 ? ' disabled' : ''}>${teamNo(t + 1)}${parts.length ? supParen(parts.join(sep)) : ''}</option>`; }).join('');
+  const slotL = (k, i) => tx(`${supName(k)}の${i + 1}人目`, `${supName(k)}, slot ${i + 1}`, { zh:`${supName(k)}第${i + 1}位`, ko:`${supName(k)} ${i + 1}번째`, es:`${supName(k)}, puesto ${i + 1}` });
+  const rows = sup.map((x, k) => `<div class="suprow${k === pk ? ' on' : ''}"><div class="suph"><b>${supName(k)}</b>`
+    + `<label>${tx('支援する編成', 'Team to support', { zh:'支援的队伍', ko:'지원할 팀', es:'Equipo que recibe el apoyo' })}<select data-k="${k}">${opts(x, k)}</select></label></div>`
+    + `<div class="sslots">${x.ids.map((id, i) => `<div class="sslotw"><button class="sslot${k === pk && i === pi ? ' on' : ''}" data-k="${k}" data-i="${i}" aria-label="${slotL(k, i)}${id ? tx('　', ': ', { zh:'：', ko:': ', es:': ' }) + nm(id) : ''}">`
+    + (id ? `<span class="ph" data-c="${id}" data-z="1.35" data-fy=".34"></span><b>${nm(id)}</b>` : `<span class="sw">＋</span>`) + `</button>`
+    + (id ? `<button class="sx" data-k="${k}" data-i="${i}" aria-label="${tx('この枠を空ける', 'Clear slot', { zh:'清空此位置', ko:'이 칸 비우기', es:'Vaciar casilla' })}">×</button>` : '') + `</div>`).join('')}</div></div>`).join('');
+  const rowRov = sup[pk].ids.find((x, j) => j !== pi && x && x.startsWith('rover_'));
+  const cands = HAND().filter(c => supOk(c.id)).sort((a, b) => relOf(a) - relOf(b)).map(c => {
+    const id = c.id, sk = supOf(id), used = u[id] || [], blocked = id.startsWith('rover_') && rowRov && rowRov !== id;
+    const st = sk >= 0 ? `<small class="s">${supName(sk)}</small>` : used.length ? `<small>${teamNo(used.map(x => x + 1).join(tx('・', '·', { zh:'・', ko:'·', es:'·' })))}</small>` : '';
+    return `<button class="scand${sk === pk ? ' cur' : ''}" data-id="${id}"${blocked ? ' disabled' : ''}>${ringHTML(c, 46)}<b>${nm(id)}</b>${st}</button>`;
+  }).join('');
+  box.innerHTML = `
+    <button class="dclose" id="dclose" aria-label="${tx('閉じる', 'Close')}"><svg width="16" height="16"><use href="#i-close"/></svg></button>
+    <div class="dbody supb">
+      <h2 class="dname">${term('演算力支援')}</h2>
+      <p class="supx">${tx(`疲労度を使っていない星5の共鳴者を3人選ぶと、3人の疲労度をすべて使って、選んだ編成を支援します。支援を受けた編成では、敵が受ける最終ダメージが${n}%上がります。${mxName()}の1つの段階で、2回まで使えます。`,
+        `Choose three 5-Star Resonators with full Vigor. All their Vigor is consumed, and the team you pick gets support: enemies take ${n}% more total DMG. You can use it twice per ${mxName()} phase.`,
+        { zh:`选择3名未消耗疲劳的5星共鸣者，消耗3人的全部疲劳，即可支援所选队伍。受到支援的队伍中，敌人受到的最终伤害提高${n}%。${mxName()}的每个阶段可使用2次。`,
+          ko:`피로도를 쓰지 않은 5성 공명자 3명을 고르면, 3명의 피로도를 모두 써서 고른 팀을 지원합니다. 지원을 받은 팀에서는 적이 받는 최종 피해가 ${n}% 오릅니다. ${mxName()}의 한 단계에서 2회까지 쓸 수 있습니다.`,
+          es:`Elige tres Resonadores de 5★ con todo su vigor. Se gasta todo su vigor y el equipo que elijas recibe apoyo: los enemigos reciben un ${n} % más de daño total. Se puede usar dos veces por fase de ${mxName()}.` })}`
+        + `${sentSep()}${tx('支援に選んだ共鳴者は、疲労度を使い切るので、どの編成にも入れられません。編成にいる共鳴者を選ぶと、その編成から外します。', "Resonators chosen for support use up their Vigor, so they can't join any team. Choosing one who is in a team removes them from that team.",
+        { zh:'被选为支援的共鸣者会耗尽疲劳，无法加入任何队伍。选择已在队伍中的共鸣者时，会将其移出该队伍。', ko:'지원에 고른 공명자는 피로도를 모두 쓰므로 어느 팀에도 넣을 수 없습니다. 팀에 있는 공명자를 고르면 그 팀에서 뺍니다.', es:'Los Resonadores elegidos para el apoyo gastan todo su vigor, así que no pueden estar en ningún equipo. Si eliges uno que está en un equipo, se quita de ese equipo.' })}</p>
+      <div class="suprows">${rows}</div>
+      <h3 class="sgh">${ROSTER ? tx('迎えた星5の共鳴者', 'Owned 5-Star Resonators', { zh:'已拥有的5星共鸣者', ko:'보유한 5성 공명자', es:'Resonadores de 5★ que tienes' }) : tx('星5の共鳴者', '5-Star Resonators', { zh:'5星共鸣者', ko:'5성 공명자', es:'Resonadores de 5★' })}`
+        + `<span>${tx(`赤い枠の${slotL(pk, pi)}に入れます`, `Adds to ${slotL(pk, pi)} (red frame)`, { zh:`加入红框中的${slotL(pk, pi)}`, ko:`빨간 테두리의 ${slotL(pk, pi)}에 넣습니다`, es:`Se añade a ${slotL(pk, pi)} (marco rojo)` })}</span></h3>
+      <div class="sgrid">${cands}</div>
+      ${cands ? '' : `<p class="fxnote">${tx('迎えた星5の共鳴者がいません。', "You don't own any 5-Star Resonators.", { zh:'没有已拥有的5星共鸣者。', ko:'보유한 5성 공명자가 없습니다.', es:'No tienes Resonadores de 5★.' })}</p>`}
+      <p class="fxnote">${tx(`${n}%は、乗る効果の計算に入れていません。`, `The ${n}% is not included in the effect calculation.`, { zh:`${n}%不计入生效效果的计算。`, ko:`${n}%는 적용 효과 계산에 넣지 않았습니다.`, es:`El ${n} % no se suma al cálculo de efectos.` })}</p>
+    </div>`;
+  $('#dclose').onclick = closeDetail;
+  box.querySelectorAll('.sslot').forEach(b => b.onclick = () => { supPick = { k:+b.dataset.k, i:+b.dataset.i }; renderSupport(); });
+  box.querySelectorAll('.sx').forEach(b => b.onclick = () => { const k = +b.dataset.k, i = +b.dataset.i; sup[k].ids[i] = null; supPick = { k, i }; supDone(); });
+  box.querySelectorAll('select[data-k]').forEach(el => el.onchange = () => {
+    const k = +el.dataset.k; sup[k].to = el.value === '' ? null : +el.value; supPick = { k, i:supPick.k === k ? supPick.i : 0 };
+    supDone(sup[k].to == null ? '' : tx(`${supName(k)}で${teamNo(sup[k].to + 1)}を支援します`, `${supName(k)} supports ${teamNo(sup[k].to + 1)}`, { zh:`${supName(k)}将支援${teamNo(sup[k].to + 1)}`, ko:`${supName(k)}: ${teamNo(sup[k].to + 1)} 지원`, es:`${supName(k)} apoya al ${teamNo(sup[k].to + 1)}` }));
+  });
+  box.querySelectorAll('.scand').forEach(b => b.onclick = () => supSet(b.dataset.id));
+  const b2 = box.querySelector('.dbody'); if(b2) b2.scrollTop = keep[0]; box.scrollTop = keep[1];
+  placeAll(box);
+}
+function supSet(id){
+  const { k, i } = supPick, x = sup[k];
+  if(x.ids[i] === id) return;
+  const was = supOf(id), used = (usage()[id] || []).slice();
+  if(was >= 0) sup[was].ids[sup[was].ids.indexOf(id)] = null;
+  if(used.length) teams.forEach(r => r.forEach((y, s) => { if(y === id) r[s] = null; }));
+  x.ids[i] = id;
+  const e = x.ids.indexOf(null); if(e >= 0) supPick = { k, i:e };
+  const tn = used.length ? teamNo(used.map(r => r + 1).join(tx('・', '·', { zh:'・', ko:'·', es:'·' }))) : '';
+  supDone(used.length ? tx(`${nm(id)}を${tn}から外して、${supName(k)}に入れました`, `Moved ${nm(id)} from ${tn} to ${supName(k)}`, { zh:`已将${nm(id)}从${tn}移入${supName(k)}`, ko:`${kj(nm(id), '을')} ${tn}에서 빼고 ${supName(k)}에 넣었습니다`, es:`${nm(id)} pasa del ${tn} a ${supName(k)}` })
+    : tx(`${nm(id)}を${supName(k)}に入れました`, `Added ${nm(id)} to ${supName(k)}`, { zh:`已将${nm(id)}加入${supName(k)}`, ko:`${kj(nm(id), '을')} ${supName(k)}에 넣었습니다`, es:`${nm(id)} añadido a ${supName(k)}` }));
+}
+function supDone(msg){
+  saveCurrent(); renderSupport(); dockSig = ''; showTeam(team, 'none');
+  if(msg) toast(msg);
 }
 function closeDetail(){ $('#detail').classList.remove('on'); $('#scrim').classList.remove('on'); if(!app.classList.contains('roster')) refreshAfterReg(); }
 $('#detail').onclick = e => { if(e.target.id === 'detail') closeDetail(); };
