@@ -589,7 +589,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 
 <script src="data/chars.js"></script>
 <script>
-const APP_VERSION = 'v0.38';
+const APP_VERSION = 'v0.39';
 const APP_NAME_JA = '鳴潮　編成舞台', APP_NAME_EN = 'Wuthering Waves Team Stage';
 const APP_NAME_LX = { zh:'鸣潮　配队舞台', ko:'명조 팀 스테이지', es:'Escenario de equipos de Wuthering Waves' };
 const appName = () => tx(APP_NAME_JA, APP_NAME_EN, APP_NAME_LX);
@@ -1985,9 +1985,16 @@ const applyL = a => a === 'anomaly' ? { zh:'异常效应', ko:'이상효과', es
 const orLx = a => orL(a.map(applyL));
 const noneApplies = (x, g) => ({ zh:`${g ? `除${g}外，` : ''}没有角色施加${x}`, ko:`${g ? `${g} 외에 ` : ''}${kj(x, '을')} 부여하는 캐릭터가 없음`, es:`Nadie${g ? ` aparte de ${g}` : ''} aplica ${x}` });
 
+function modeOf(id, ids){
+  const M = (synOf(id) || {}).modes; if(!M) return { mode:'', who:[] };
+  const who = ids.filter((x, i) => { const s = synOf(x);
+    return x !== id && s && (i === 0 || !(M.main_only || []).includes(byId[x].name)) && (s.applies.includes(M.pick) || s.traits.includes(M.trait)); });
+  return { mode: who.length ? M.pick : M.else, who };
+}
 function doesApply(id, what, ids){
   const s = synOf(id); if(!s) return false;
   if(what === 'anomaly') return ANOM.some(a => doesApply(id, a, ids));
+  if(s.modes && (what === s.modes.pick || what === s.modes.else)) return modeOf(id, ids).mode === what;
   if(s.applies.includes(what)) return true;
   if(what === '風蝕効果' && s.applies.includes('風蝕効果*'))
     return ids.some(o => o !== id && CONVERTIBLE.some(a => (synOf(o) || {applies:[]}).applies.includes(a)));
@@ -2023,10 +2030,10 @@ function gate(g, e, r, ids){
   const atk = ATK_TYPES.find(t => k === t + 'ダメージ');
   if(atk){
     if(!s) return none;
-    if(n.team_lacks && s.deals.includes(atk)){
-      const L = n.team_lacks, who = ids.filter(x => x !== g && (L.applies.some(a => doesApply(x, a, ids)) || (synOf(x) || {traits:[]}).traits.includes(L.trait)));
-      if(who.length){
-        const W = joinL(who.map(nm)), M = term(L.applies[0]);
+    if(n.mode && s.deals.includes(atk)){
+      const { mode, who } = modeOf(g, ids);
+      if(mode !== n.mode){
+        const W = joinL(who.map(nm)), M = term(mode);
         return {st:'off', why:tx(`${nm(g)}は${W}に合わせて${M}のモダリティを使う`, `${nm(g)} uses the ${M} modality to match ${W}`, { zh:`${nm(g)}为配合${W}使用${M}模式`, ko:`${kj(nm(g), '은')} ${W}에 맞춰 ${M} 모드를 사용함`, es:`${nm(g)} usa la modalidad de ${M} para combinar con ${W}` })};
       }
     }
@@ -2075,7 +2082,7 @@ function synergy(row){
       const why = st === 'off' ? main.why : st === 'part' ? (got.find(x => x.st === 'part') || {}).why : '';
       const hit = (res.find(x => x.hit) || {}).hit;
       const base = {g, gi, e, st, why, hit, all:res.map(x => x.id), value:valOf(e)};
-      const up = e.bonus ? got.filter(x => e.bonus.receiver_applies.some(a => doesApply(x.id, a, ids))).map(x => x.id) : [];
+      const up = e.bonus && (!e.bonus.mode || modeOf(g, ids).mode === e.bonus.mode) ? got.filter(x => e.bonus.receiver_applies.some(a => doesApply(x.id, a, ids))).map(x => x.id) : [];
       const rest = got.map(x => x.id).filter(x => !up.includes(x));
       if(up.length) items.push(Object.assign({}, base, {key:`${g}|${ei}b`, recv:up, value:e.bonus.value, bonusOf:e.value}));
       if(rest.length || !up.length) items.push(Object.assign({}, base, {key:`${g}|${ei}`, recv:rest}));
