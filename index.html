@@ -589,7 +589,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 
 <script src="data/chars.js"></script>
 <script>
-const APP_VERSION = 'v0.40';
+const APP_VERSION = 'v0.41';
 const APP_NAME_JA = '鳴潮　編成舞台', APP_NAME_EN = 'Wuthering Waves Team Stage';
 const APP_NAME_LX = { zh:'鸣潮　配队舞台', ko:'명조 팀 스테이지', es:'Escenario de equipos de Wuthering Waves' };
 const appName = () => tx(APP_NAME_JA, APP_NAME_EN, APP_NAME_LX);
@@ -1768,7 +1768,14 @@ let MX = (() => { try { return !!MXD && localStorage.getItem(MX_KEY) === 'matrix
 const MX_SUP = MXD && MXD.support || null, SUP_KEY = 'wuwa_stage_matrix_support_v1';
 const SUP_N = MX_SUP ? MX_SUP.uses : 0, SUP_SIZE = MX_SUP ? MX_SUP.size : 3;
 const SUP_POOL = MX_SUP && MX_SUP.pool ? new Set(MX_SUP.pool.map(n => NAME_ID[n]).filter(Boolean)) : null;
-const supOk = id => !!byId[id] && byId[id].star === MX_SUP.rarity && (!SUP_POOL || SUP_POOL.has(id));
+const SUP_NO = MX_SUP && MX_SUP.exclude || [], SUP_NO_ID = new Set(SUP_NO.map(n => NAME_ID[n]).filter(Boolean)), SUP_NO_ROV = SUP_NO.includes('漂泊者');
+const supOk = id => !!byId[id] && byId[id].star === MX_SUP.rarity && (!SUP_POOL || SUP_POOL.has(id)) && !SUP_NO_ID.has(id) && !(SUP_NO_ROV && id.startsWith('rover_'));
+const supNoText = () => {
+  const L = SUP_NO.map(n => n === '漂泊者' ? term(n) : nm(NAME_ID[n]));
+  const list = (and2, and3) => L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + (L.length > 2 ? and3 : and2) + L[L.length - 1];
+  return tx(`${L.join('、')}は、支援に選べません。`, `${list(' and ', ', and ')} can't be chosen for support.`,
+    { zh:`${L.join('、')}无法被选为支援。`, ko:`${kj(L.join(', '), '은')} 지원에 고를 수 없습니다.`, es:`${list(' y ', ' y ')} no se ${L.length > 1 ? 'pueden' : 'puede'} elegir para el apoyo.` });
+};
 const supBlank = () => Array.from({ length:SUP_N }, () => ({ ids:Array(SUP_SIZE).fill(null), to:null }));
 function supFix(v, t){
   const out = supBlank(), inTeam = new Set(t.flat().filter(Boolean)), seen = new Set();
@@ -4049,12 +4056,12 @@ function renderSupport(top){
           ko:`피로도를 쓰지 않은 5성 공명자 3명을 고르면, 3명의 피로도를 모두 써서 고른 팀을 지원합니다. 지원을 받은 팀에서는 적이 받는 최종 피해가 ${n}% 오릅니다. ${mxName()}의 한 단계에서 2회까지 쓸 수 있습니다.`,
           es:`Elige tres Resonadores de 5★ con todo su vigor. Se gasta todo su vigor y el equipo que elijas recibe apoyo: los enemigos reciben un ${n} % más de daño total. Se puede usar dos veces por fase de ${mxName()}.` })}`
         + `${sentSep()}${tx('支援に選んだ共鳴者は、疲労度を使い切るので、どの編成にも入れられません。編成にいる共鳴者を選ぶと、その編成から外します。', "Resonators chosen for support use up their Vigor, so they can't join any team. Choosing one who is in a team removes them from that team.",
-        { zh:'被选为支援的共鸣者会耗尽疲劳，无法加入任何队伍。选择已在队伍中的共鸣者时，会将其移出该队伍。', ko:'지원에 고른 공명자는 피로도를 모두 쓰므로 어느 팀에도 넣을 수 없습니다. 팀에 있는 공명자를 고르면 그 팀에서 뺍니다.', es:'Los Resonadores elegidos para el apoyo gastan todo su vigor, así que no pueden estar en ningún equipo. Si eliges uno que está en un equipo, se quita de ese equipo.' })}</p>
+        { zh:'被选为支援的共鸣者会耗尽疲劳，无法加入任何队伍。选择已在队伍中的共鸣者时，会将其移出该队伍。', ko:'지원에 고른 공명자는 피로도를 모두 쓰므로 어느 팀에도 넣을 수 없습니다. 팀에 있는 공명자를 고르면 그 팀에서 뺍니다.', es:'Los Resonadores elegidos para el apoyo gastan todo su vigor, así que no pueden estar en ningún equipo. Si eliges uno que está en un equipo, se quita de ese equipo.' })}${SUP_NO.length ? sentSep() + supNoText() : ''}</p>
       <div class="suprows">${rows}</div>
       <h3 class="sgh">${ROSTER ? tx('迎えた星5の共鳴者', 'Owned 5-Star Resonators', { zh:'已拥有的5星共鸣者', ko:'보유한 5성 공명자', es:'Resonadores de 5★ que tienes' }) : tx('星5の共鳴者', '5-Star Resonators', { zh:'5星共鸣者', ko:'5성 공명자', es:'Resonadores de 5★' })}`
         + `<span>${tx(`赤い枠の${slotL(pk, pi)}に入れます`, `Adds to ${slotL(pk, pi)} (red frame)`, { zh:`加入红框中的${slotL(pk, pi)}`, ko:`빨간 테두리의 ${slotL(pk, pi)}에 넣습니다`, es:`Se añade a ${slotL(pk, pi)} (marco rojo)` })}</span></h3>
       <div class="sgrid">${cands}</div>
-      ${cands ? '' : `<p class="fxnote">${tx('迎えた星5の共鳴者がいません。', "You don't own any 5-Star Resonators.", { zh:'没有已拥有的5星共鸣者。', ko:'보유한 5성 공명자가 없습니다.', es:'No tienes Resonadores de 5★.' })}</p>`}
+      ${cands ? '' : `<p class="fxnote">${tx('支援に選べる星5の共鳴者を、まだ迎えていません。', "You don't own any 5-Star Resonators who can be chosen for support.", { zh:'没有可选为支援的已拥有5星共鸣者。', ko:'보유한 5성 공명자 중 지원에 고를 수 있는 공명자가 없습니다.', es:'No tienes Resonadores de 5★ que puedas elegir para el apoyo.' })}</p>`}
       <p class="fxnote">${tx(`${n}%は、乗る効果の計算に入れていません。`, `The ${n}% is not included in the effect calculation.`, { zh:`${n}%不计入生效效果的计算。`, ko:`${n}%는 적용 효과 계산에 넣지 않았습니다.`, es:`El ${n} % no se suma al cálculo de efectos.` })}</p>
     </div>`;
   $('#dclose').onclick = closeDetail;
